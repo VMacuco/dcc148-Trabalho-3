@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://dxo7trkvr3hms"]
+
+[ext_resource type="Script" uid="uid://cewhljtddniyo" path="res://levels/dungeon/dungeon_generator.gd" id="1_b571b"]
+[ext_resource type="Resource" uid="uid://c82yxlgi6fhim" path="res://levels/dungeon/data/dungeon_config.tres" id="2_eu48m"]
+[ext_resource type="Script" uid="uid://dc01vhpfxtq7q" path="res://levels/dungeon/debug_fly_cam.gd" id="3_drm44"]
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_h0jfm"]
+geometry_parsed_geometry_type = 1
+
+[sub_resource type="Environment" id="Environment_drm44"]
+ambient_light_color = Color(1, 1, 1, 1)
+
+[node name="Dungeon" type="Node3D" unique_id=1736181632]
+
+[node name="DungeonGenerator" type="Node3D" parent="." unique_id=623556534]
+script = ExtResource("1_b571b")
+config = ExtResource("2_eu48m")
+
+[node name="NavRegion" type="NavigationRegion3D" parent="DungeonGenerator" unique_id=312092321]
+navigation_mesh = SubResource("NavigationMesh_h0jfm")
+
+[node name="Shell" type="Node3D" parent="DungeonGenerator/NavRegion" unique_id=769529076]
+
+[node name="Rooms" type="Node3D" parent="DungeonGenerator/NavRegion" unique_id=1624304502]
+
+[node name="Ceiling" type="Node3D" parent="DungeonGenerator" unique_id=1248186510]
+
+[node name="Doors" type="Node3D" parent="DungeonGenerator" unique_id=198850983]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1851481764 node_paths=PackedStringArray("generator")]
+environment = SubResource("Environment_drm44")
+script = ExtResource("3_drm44")
+generator = NodePath("../DungeonGenerator")

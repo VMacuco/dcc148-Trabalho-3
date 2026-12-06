@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="DungeonConfig" format=3 uid="uid://c82yxlgi6fhim"]
+
+[ext_resource type="PackedScene" uid="uid://3yk4eh5wcqrc" path="res://levels/dungeon/dugeon_modules/arch.tscn" id="1_bpmj3"]
+[ext_resource type="Script" uid="uid://0ol3qwkw68gj" path="res://levels/dungeon/room_data.gd" id="1_j05wt"]
+[ext_resource type="Script" uid="uid://b8ejfwrjh884j" path="res://levels/dungeon/dungeon_config.gd" id="2_mcjkq"]
+[ext_resource type="PackedScene" uid="uid://d3k0d83c1t6bx" path="res://levels/dungeon/dugeon_modules/ceiling.tscn" id="2_oxwre"]
+[ext_resource type="PackedScene" uid="uid://be4xmhtjmwy2b" path="res://levels/dungeon/dugeon_modules/door.tscn" id="3_iuwhs"]
+[ext_resource type="Resource" uid="uid://csft6104npggj" path="res://levels/dungeon/data/exit_room.tres" id="4_163mj"]
+[ext_resource type="PackedScene" uid="uid://5wuckexxmqp6" path="res://levels/dungeon/dugeon_modules/floor.tscn" id="5_163mj"]
+[ext_resource type="Resource" uid="uid://d2b3xxtrv2kkd" path="res://levels/dungeon/data/room_test.tres" id="7_5j6na"]
+[ext_resource type="Resource" uid="uid://cbajoydgp76rh" path="res://levels/dungeon/data/spawn_room.tres" id="9_p5rux"]
+[ext_resource type="PackedScene" uid="uid://d1bpw78wwsox7" path="res://levels/dungeon/dugeon_modules/wall.tscn" id="10_rxwnx"]
+
+[resource]
+script = ExtResource("2_mcjkq")
+room_pool = Array[ExtResource("1_j05wt")]([ExtResource("7_5j6na")])
+spawn_room = ExtResource("9_p5rux")
+exit_room = ExtResource("4_163mj")
+floor_scene = ExtResource("5_163mj")
+ceiling_scene = ExtResource("2_oxwre")
+wall_scene = ExtResource("10_rxwnx")
+arch_wall_scene = ExtResource("1_bpmj3")
+door_scene = ExtResource("3_iuwhs")
+floor_offset = Vector3(0, 0.125, 0)
+ceiling_offset = Vector3(0, 0.125, 0)
+wall_offset = Vector3(-2, 0, 0.25)
+arch_offset = Vector3(-2, 0, 0.25)
+metadata/_custom_type_script = "uid://b8ejfwrjh884j"

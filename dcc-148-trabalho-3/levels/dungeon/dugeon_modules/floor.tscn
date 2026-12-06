@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://5wuckexxmqp6"]
+
+[ext_resource type="PackedScene" uid="uid://g81jqjqsygyy" path="res://assets/models/environment/Modular Dungeon/MOD_09_Floor_Standard.glb" id="1_bpnai"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_h0jfm"]
+size = Vector3(4, 0.25, 4)
+
+[node name="Node3D" type="Node3D" unique_id=2121111809]
+
+[node name="Cenji Dungeon" parent="." unique_id=1142184046 instance=ExtResource("1_bpnai")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 2)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=361525803]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=787041051]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.125, 0)
+shape = SubResource("BoxShape3D_h0jfm")

@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="RoomData" format=3 uid="uid://cbajoydgp76rh"]
+
+[ext_resource type="Script" uid="uid://0ol3qwkw68gj" path="res://levels/dungeon/room_data.gd" id="1_iq52q"]
+[ext_resource type="PackedScene" uid="uid://bmhralkv734rf" path="res://levels/dungeon/rooms/spawn_room.tscn" id="1_xjeak"]
+
+[resource]
+script = ExtResource("1_iq52q")
+scene = ExtResource("1_xjeak")
+metadata/_custom_type_script = "uid://0ol3qwkw68gj"

@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://dsclhbdml6hhr"]
+
+[ext_resource type="PackedScene" uid="uid://dljorc3c7630i" path="res://assets/models/environment/Modular Dungeon/MOD_05_Archway.glb" id="1_srtnl"]
+[ext_resource type="PackedScene" uid="uid://dqdyvkif30jmb" path="res://assets/models/environment/Modular Dungeon/PROP_06_WallTorch.glb" id="2_yv6hx"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_h0jfm"]
+size = Vector3(1, 3, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3pm27"]
+size = Vector3(2.553955, 3.6795654, 1)
+
+[node name="exit_room" type="Node3D" unique_id=1431845382]
+
+[node name="ExitPortal" type="Node3D" parent="." unique_id=1420532402]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="ExitPortal" unique_id=1730528613]
+
+[node name="Cenji Dungeon" parent="ExitPortal/StaticBody3D" unique_id=1145604050 instance=ExtResource("1_srtnl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -7)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ExitPortal/StaticBody3D" unique_id=2031624875]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2404845, 1.0961711, -7.3198605)
+shape = SubResource("BoxShape3D_h0jfm")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="ExitPortal/StaticBody3D" unique_id=276054298]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6772637, 1.4842732, -7.31116)
+shape = SubResource("BoxShape3D_h0jfm")
+
+[node name="Cenji Dungeon2" parent="ExitPortal/StaticBody3D" unique_id=1937784184 instance=ExtResource("2_yv6hx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4086866, 1.2580769, -6.900155)
+
+[node name="Cenji Dungeon3" parent="ExitPortal/StaticBody3D" unique_id=30026425 instance=ExtResource("2_yv6hx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.566633, 1.2580769, -6.900155)
+
+[node name="Light" type="Node3D" parent="." unique_id=200428363]
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Light" unique_id=1540414677]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3039389, 2.2626677, -6.5979304)
+light_color = Color(1, 0.54901963, 0.14117648, 1)
+omni_range = 6.268108
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="Light" unique_id=662900851]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.585302, 2.2626677, -6.5979304)
+light_color = Color(1, 0.54901963, 0.14117648, 1)
+omni_range = 6.6514444
+
+[node name="ExitTrigger" type="Area3D" parent="." unique_id=144605044]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.0436497, 0, -7.2955875)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ExitTrigger" unique_id=889394535]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06262207, 1.8397827, 0)
+shape = SubResource("BoxShape3D_3pm27")

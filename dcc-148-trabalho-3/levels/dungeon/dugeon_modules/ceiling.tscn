@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://d3k0d83c1t6bx"]
+
+[ext_resource type="PackedScene" uid="uid://dvk2wkl8h0cq5" path="res://assets/models/environment/Modular Dungeon/MOD_12_Ceiling_Standard.glb" id="1_fotak"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_h0jfm"]
+size = Vector3(4, 0.25, 4)
+
+[node name="Ceiling" type="Node3D" unique_id=744960679]
+
+[node name="Cenji Dungeon" parent="." unique_id=1803746339 instance=ExtResource("1_fotak")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 2)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=452606237]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1397330259]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.125, 0)
+shape = SubResource("BoxShape3D_h0jfm")

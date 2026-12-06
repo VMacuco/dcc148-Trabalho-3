@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://bmhralkv734rf"]
+
+[ext_resource type="PackedScene" uid="uid://djh7v6pde8c6d" path="res://assets/models/environment/Modular Dungeon/PROP_07_Brazier.glb" id="4_djeaf"]
+[ext_resource type="PackedScene" uid="uid://c385xp8y1op55" path="res://assets/models/environment/Modular Dungeon/PROP_10_IronCage.glb" id="5_uihi8"]
+[ext_resource type="PackedScene" uid="uid://cog3dqs1gq0vc" path="res://assets/models/environment/Modular Dungeon/PROP_14_Skull.glb" id="6_jqlwf"]
+[ext_resource type="PackedScene" uid="uid://b4rbvwx503mny" path="res://assets/models/environment/Modular Dungeon/PROP_12_BonePile.glb" id="7_dwvad"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_h0jfm"]
+size = Vector3(1.8745117, 2.2617188, 1.8549805)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_h0jfm"]
+height = 1.5
+radius = 0.6
+
+[node name="spawn_room" type="Node3D" unique_id=1488145423]
+
+[node name="PlayerSpawn" type="Marker3D" parent="." unique_id=2098208634]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1, -4)
+
+[node name="Props" type="Node3D" parent="." unique_id=1939294693]
+
+[node name="Cell" type="Node3D" parent="Props" unique_id=1521612159]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Props/Cell" unique_id=899968250]
+
+[node name="Cenji Dungeon" parent="Props/Cell/StaticBody3D" unique_id=1465066115 instance=ExtResource("5_uihi8")]
+transform = Transform3D(-0.7325429, 0, -0.6807209, 0, 1, 0, 0.6807209, 0, -0.7325429, 6.049, 0, -1.677)
+
+[node name="Cenji Dungeon2" parent="Props/Cell/StaticBody3D/Cenji Dungeon" unique_id=1046991030 instance=ExtResource("7_dwvad")]
+transform = Transform3D(-0.7325429, 0, 0.6807209, 0, 1, 0, -0.6807209, 0, -0.7325429, -0.03377676, 0.17832643, 0.34927487)
+
+[node name="Cenji Dungeon3" parent="Props/Cell/StaticBody3D/Cenji Dungeon" unique_id=1793523777 instance=ExtResource("6_jqlwf")]
+transform = Transform3D(0.9802712, 0, 0.19765729, 0, 1, 0, -0.19765729, 0, 0.9802712, 0.1375432, 0.17514822, 0.029405355)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Props/Cell/StaticBody3D" unique_id=995167385]
+transform = Transform3D(-0.69591284, 0, 0.71812636, 0, 1, 0, -0.71812636, 0, -0.69591284, 6.0792236, 1.1849139, -1.7004325)
+shape = SubResource("BoxShape3D_h0jfm")
+
+[node name="Brazeiro" type="Node3D" parent="Props" unique_id=1224359999]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Props/Brazeiro" unique_id=242251618]
+
+[node name="Cenji Dungeon" parent="Props/Brazeiro/StaticBody3D" unique_id=774722031 instance=ExtResource("4_djeaf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9772992, 0, -6.099949)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Props/Brazeiro/StaticBody3D" unique_id=535109330]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.027, 0.75, -6.142)
+shape = SubResource("CylinderShape3D_h0jfm")
+
+[node name="Light" type="Node3D" parent="." unique_id=172046238]
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Light" unique_id=1717775546]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9911304, 1.1944418, -6.1262593)
+light_color = Color(1, 0.54901963, 0.14117648, 1)
+light_energy = 3.693
+light_size = 0.376
+omni_range = 15.048503
