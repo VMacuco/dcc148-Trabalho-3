@@ -1,0 +1,140 @@
+[gd_scene format=3 uid="uid://bc8avngyom3iy"]
+
+[ext_resource type="PackedScene" uid="uid://bcpv1vsxchch0" path="res://assets/models/environment/Modular Dungeon/MOD_01_Wall_Straight.glb" id="1_hpnox"]
+[ext_resource type="PackedScene" uid="uid://c7w85oap3pgnp" path="res://assets/models/environment/Modular Dungeon/MOD_02_Wall_TorchMount.glb" id="2_xfdvf"]
+[ext_resource type="PackedScene" uid="uid://cjwfd7ppuhf1v" path="res://assets/models/environment/Modular Dungeon/MOD_04_Wall_Doorway.glb" id="3_u5q5i"]
+[ext_resource type="PackedScene" uid="uid://dljorc3c7630i" path="res://assets/models/environment/Modular Dungeon/MOD_05_Archway.glb" id="4_ngvbf"]
+[ext_resource type="PackedScene" uid="uid://44otmajvje5i" path="res://assets/models/environment/Modular Dungeon/MOD_06_Door_Closed.glb" id="5_nfxvv"]
+[ext_resource type="PackedScene" uid="uid://dwn82j78b4sj" path="res://assets/models/environment/Modular Dungeon/MOD_07_Door_Open.glb" id="6_k3o3r"]
+[ext_resource type="PackedScene" uid="uid://cc3kxmf8dw3x1" path="res://assets/models/environment/Modular Dungeon/MOD_08_IronGate.glb" id="7_co8p1"]
+[ext_resource type="PackedScene" uid="uid://g81jqjqsygyy" path="res://assets/models/environment/Modular Dungeon/MOD_09_Floor_Standard.glb" id="8_tq5e2"]
+[ext_resource type="PackedScene" uid="uid://3xytbtf26pd6" path="res://assets/models/environment/Modular Dungeon/MOD_10_Floor_Cracked.glb" id="9_2hydk"]
+[ext_resource type="PackedScene" uid="uid://dac0ski8t8dpe" path="res://assets/models/environment/Modular Dungeon/MOD_11_Floor_CornerVariation.glb" id="10_fqkom"]
+[ext_resource type="PackedScene" uid="uid://dvk2wkl8h0cq5" path="res://assets/models/environment/Modular Dungeon/MOD_12_Ceiling_Standard.glb" id="11_gt1eo"]
+[ext_resource type="PackedScene" uid="uid://bia2jno5wrade" path="res://assets/models/environment/Modular Dungeon/MOD_13_Stairs_Straight.glb" id="12_62raj"]
+[ext_resource type="PackedScene" uid="uid://bbfqlksfspawx" path="res://assets/models/environment/Modular Dungeon/MOD_14_Stairs_Corner.glb" id="13_qxa7u"]
+[ext_resource type="PackedScene" uid="uid://coijqy0sowiyk" path="res://assets/models/environment/Modular Dungeon/MOD_15_Pillar_Stone.glb" id="14_25fkx"]
+[ext_resource type="PackedScene" uid="uid://upvsaj8w025v" path="res://assets/models/environment/Modular Dungeon/MOD_16_Pillar_Broken.glb" id="15_dyh2b"]
+[ext_resource type="PackedScene" uid="uid://crxal8r4dgo8v" path="res://assets/models/environment/Modular Dungeon/MOD_17_Wall_InnerCorner.glb" id="16_dd3mg"]
+[ext_resource type="PackedScene" uid="uid://dd0cs6q7jyccn" path="res://assets/models/environment/Modular Dungeon/MOD_18_Wall_OuterCorner.glb" id="17_2t6qt"]
+[ext_resource type="PackedScene" uid="uid://dy2130rupxw4k" path="res://assets/models/environment/Modular Dungeon/PROP_01_WoodenCrate.glb" id="18_h581b"]
+[ext_resource type="PackedScene" uid="uid://cbmyefcdahcfd" path="res://assets/models/environment/Modular Dungeon/PROP_02_Barrel.glb" id="19_cx5au"]
+[ext_resource type="PackedScene" uid="uid://dp63tkukgrbta" path="res://assets/models/environment/Modular Dungeon/PROP_03_SackPile.glb" id="20_xg8ec"]
+[ext_resource type="PackedScene" uid="uid://dktpdxelb1w6g" path="res://assets/models/environment/Modular Dungeon/PROP_04_WoodenTable.glb" id="21_5p80m"]
+[ext_resource type="PackedScene" uid="uid://c4w52ktrxdjb3" path="res://assets/models/environment/Modular Dungeon/PROP_05_WoodenBench.glb" id="22_een4o"]
+[ext_resource type="PackedScene" uid="uid://dqdyvkif30jmb" path="res://assets/models/environment/Modular Dungeon/PROP_06_WallTorch.glb" id="23_fy808"]
+[ext_resource type="PackedScene" uid="uid://djh7v6pde8c6d" path="res://assets/models/environment/Modular Dungeon/PROP_07_Brazier.glb" id="24_mqg6h"]
+[ext_resource type="PackedScene" uid="uid://dpbc84acpjdld" path="res://assets/models/environment/Modular Dungeon/PROP_08_HangingChain.glb" id="25_64w1n"]
+[ext_resource type="PackedScene" uid="uid://ddpxt464hxcga" path="res://assets/models/environment/Modular Dungeon/PROP_09_Shackles.glb" id="26_e5sbv"]
+[ext_resource type="PackedScene" uid="uid://c385xp8y1op55" path="res://assets/models/environment/Modular Dungeon/PROP_10_IronCage.glb" id="27_7vfr1"]
+[ext_resource type="PackedScene" uid="uid://bml7w4mucak60" path="res://assets/models/environment/Modular Dungeon/PROP_11_TreasureChest.glb" id="28_22u1k"]
+[ext_resource type="PackedScene" uid="uid://b4rbvwx503mny" path="res://assets/models/environment/Modular Dungeon/PROP_12_BonePile.glb" id="29_lfyxl"]
+[ext_resource type="PackedScene" uid="uid://brsx6rwhbwfay" path="res://assets/models/environment/Modular Dungeon/PROP_13_SkeletonRemains.glb" id="30_1dtn5"]
+[ext_resource type="PackedScene" uid="uid://cog3dqs1gq0vc" path="res://assets/models/environment/Modular Dungeon/PROP_14_Skull.glb" id="31_wwnf5"]
+[ext_resource type="PackedScene" uid="uid://ciuy3wg1idfo0" path="res://assets/models/environment/Modular Dungeon/PROP_15_SpikeTrap.glb" id="32_p5yx5"]
+[ext_resource type="PackedScene" uid="uid://0i1genc5qx16" path="res://assets/models/environment/Modular Dungeon/PROP_16_WeaponRack.glb" id="33_1pgrd"]
+[ext_resource type="PackedScene" uid="uid://dvd7w6dfbxnpj" path="res://assets/models/environment/Modular Dungeon/PROP_17_RubblePile.glb" id="34_bq8yd"]
+
+[node name="props" type="Node3D" unique_id=326028900]
+
+[node name="Cenji Dungeon" parent="." unique_id=2002205809 instance=ExtResource("1_hpnox")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4029202, 0, 1.7182765)
+
+[node name="Cenji Dungeon2" parent="." unique_id=338242077 instance=ExtResource("2_xfdvf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2461753, -0.23069, 1.2365603)
+
+[node name="Cenji Dungeon3" parent="." unique_id=711804358 instance=ExtResource("3_u5q5i")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.900309, 0, 1.5544958)
+
+[node name="Cenji Dungeon4" parent="." unique_id=1145604050 instance=ExtResource("4_ngvbf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.388686, 4.7683716e-07, 1.8364086)
+
+[node name="Cenji Dungeon5" parent="." unique_id=1762104874 instance=ExtResource("5_nfxvv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.174712, -4.7683716e-07, 1.4857569)
+
+[node name="Cenji Dungeon6" parent="." unique_id=1354325142 instance=ExtResource("6_k3o3r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.378386, 0, 1.8571157)
+
+[node name="Cenji Dungeon7" parent="." unique_id=509257409 instance=ExtResource("7_co8p1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4157093, 0, 6.520296)
+
+[node name="Cenji Dungeon8" parent="." unique_id=1142184046 instance=ExtResource("8_tq5e2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.041782, 0, 8.847001)
+
+[node name="Cenji Dungeon9" parent="." unique_id=1999603680 instance=ExtResource("9_2hydk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.037522, 0, 11.681469)
+
+[node name="Cenji Dungeon10" parent="." unique_id=1412757645 instance=ExtResource("10_fqkom")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9624325, 0, 10.072317)
+
+[node name="Cenji Dungeon11" parent="." unique_id=1803746339 instance=ExtResource("11_gt1eo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.3929114, 0, 9.580088)
+
+[node name="Cenji Dungeon12" parent="." unique_id=1939754916 instance=ExtResource("12_62raj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.944106, 0, -9.672882)
+
+[node name="Cenji Dungeon13" parent="." unique_id=502144960 instance=ExtResource("13_qxa7u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.146211, 0, -12.314051)
+
+[node name="Cenji Dungeon14" parent="." unique_id=979251346 instance=ExtResource("14_25fkx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7618939, 0, -10.7775135)
+
+[node name="Cenji Dungeon15" parent="." unique_id=1694332889 instance=ExtResource("15_dyh2b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.829346, 0, -10.055817)
+
+[node name="Cenji Dungeon16" parent="." unique_id=253096059 instance=ExtResource("16_dd3mg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.823854, 4.7683716e-07, 5.5896606)
+
+[node name="Cenji Dungeon17" parent="." unique_id=784921984 instance=ExtResource("17_2t6qt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.450226, 9.536743e-07, 11.636536)
+
+[node name="Cenji Dungeon18" parent="." unique_id=1406174468 instance=ExtResource("18_h581b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.379643, 0, 9.4005165)
+
+[node name="Cenji Dungeon19" parent="." unique_id=1651661217 instance=ExtResource("19_cx5au")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.921756, 0, 13.128101)
+
+[node name="Cenji Dungeon20" parent="." unique_id=2086577240 instance=ExtResource("20_xg8ec")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.410991, 0, 14.285973)
+
+[node name="Cenji Dungeon21" parent="." unique_id=837002807 instance=ExtResource("21_5p80m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.100796, 0, 17.805565)
+
+[node name="Cenji Dungeon22" parent="." unique_id=683428730 instance=ExtResource("22_een4o")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.466189, 0, 15.525133)
+
+[node name="Cenji Dungeon23" parent="." unique_id=1937784184 instance=ExtResource("23_fy808")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.62424, 0, 14.461771)
+
+[node name="Cenji Dungeon24" parent="." unique_id=774722031 instance=ExtResource("24_mqg6h")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.459425, 9.536743e-07, 18.372583)
+
+[node name="Cenji Dungeon25" parent="." unique_id=1122958010 instance=ExtResource("25_64w1n")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.208169, 0, 15.889838)
+
+[node name="Cenji Dungeon26" parent="." unique_id=636801247 instance=ExtResource("26_e5sbv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.117491, -9.536743e-07, 16.17301)
+
+[node name="Cenji Dungeon27" parent="." unique_id=1465066115 instance=ExtResource("27_7vfr1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2436643, 0, 15.836568)
+
+[node name="Cenji Dungeon28" parent="." unique_id=1387820252 instance=ExtResource("28_22u1k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.765479, 0, 17.569807)
+
+[node name="Cenji Dungeon29" parent="." unique_id=1046991030 instance=ExtResource("29_lfyxl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5896318, 0, 17.899467)
+
+[node name="Cenji Dungeon30" parent="." unique_id=1215180323 instance=ExtResource("30_1dtn5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.436933, 0, 17.628895)
+
+[node name="Cenji Dungeon31" parent="." unique_id=1793523777 instance=ExtResource("31_wwnf5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.376751, 0, 16.619638)
+
+[node name="Cenji Dungeon32" parent="." unique_id=1421812159 instance=ExtResource("32_p5yx5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.115564, 0, 13.9412155)
+
+[node name="Cenji Dungeon33" parent="." unique_id=1882607470 instance=ExtResource("33_1pgrd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.217176, 0, 10.782692)
+
+[node name="Cenji Dungeon34" parent="." unique_id=679014037 instance=ExtResource("34_bq8yd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.810873, 0, 17.64945)
