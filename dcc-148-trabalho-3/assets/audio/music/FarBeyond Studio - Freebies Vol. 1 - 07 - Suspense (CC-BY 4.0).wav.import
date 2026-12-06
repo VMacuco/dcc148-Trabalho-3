@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://ba6b5eshjpn56"
+path="res://.godot/imported/FarBeyond Studio - Freebies Vol. 1 - 07 - Suspense (CC-BY 4.0).wav-572620a9d2cbccfcd9649f82178f980e.sample"
+
+[deps]
+
+source_file="res://assets/audio/music/FarBeyond Studio - Freebies Vol. 1 - 07 - Suspense (CC-BY 4.0).wav"
+dest_files=["res://.godot/imported/FarBeyond Studio - Freebies Vol. 1 - 07 - Suspense (CC-BY 4.0).wav-572620a9d2cbccfcd9649f82178f980e.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2
