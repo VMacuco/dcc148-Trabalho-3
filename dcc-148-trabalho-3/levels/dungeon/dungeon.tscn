@@ -15,6 +15,7 @@ ambient_light_color = Color(1, 1, 1, 1)
 [node name="DungeonGenerator" type="Node3D" parent="." unique_id=623556534]
 script = ExtResource("1_b571b")
 config = ExtResource("2_eu48m")
+show_navmesh = true
 
 [node name="NavRegion" type="NavigationRegion3D" parent="DungeonGenerator" unique_id=312092321]
 navigation_mesh = SubResource("NavigationMesh_h0jfm")

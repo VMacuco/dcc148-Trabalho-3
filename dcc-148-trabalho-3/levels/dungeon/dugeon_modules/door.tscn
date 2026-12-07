@@ -7,10 +7,20 @@ size = Vector3(2.4055939, 3.008545, 0.4102173)
 
 [node name="Door" type="Node3D" unique_id=1091888695]
 
-[node name="AnimatableBody3D" type="AnimatableBody3D" parent="." unique_id=67985144]
+[node name="Body" type="AnimatableBody3D" parent="." unique_id=67985144]
 
-[node name="Cenji Dungeon" parent="AnimatableBody3D" unique_id=1762104874 instance=ExtResource("1_m1uc5")]
+[node name="Cenji Dungeon" parent="Body" unique_id=1762104874 instance=ExtResource("1_m1uc5")]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="AnimatableBody3D" unique_id=1009916265]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Body" unique_id=1009916265]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1551437, 1.6407471, 0.08938599)
 shape = SubResource("BoxShape3D_h0jfm")
+
+[node name="NavigationObstacle3D" type="NavigationObstacle3D" parent="." unique_id=1237178963]
+affect_navigation_mesh = true
+carve_navigation_mesh = true
+
+[node name="NavigationLinkA" type="Marker3D" parent="." unique_id=535430647]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, 1)
+
+[node name="NavigationLinkB" type="Marker3D" parent="." unique_id=1334315418]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -1)

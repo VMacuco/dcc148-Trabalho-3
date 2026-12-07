@@ -5,10 +5,17 @@ extends Node3D
 signal dungeon_generated
 
 const MAX_ATTEMPTS := 50
+const DOOR_BLOCK_THICKNESS := 0.4   # espessura do corte no navmesh (m)
+const DOOR_LINK_DISTANCE := 1.2     # distância do link até o centro da porta (m)
+const DOOR_NAV_LAYER := 2           # bit 2: só agentes que abrem portas usam
 
 @export var config: DungeonConfig
 @export var seed_value := -1           ## -1 = aleatória
 @export var generate_on_ready := true
+@export var show_navmesh := false:
+	set(v):
+		show_navmesh = v
+		_update_navmesh_debug()
 
 @onready var _nav_region: NavigationRegion3D = $NavRegion
 @onready var _shell: Node3D = $NavRegion/Shell
@@ -19,6 +26,7 @@ const MAX_ATTEMPTS := 50
 var layout: DungeonLayout
 var used_seed := 0
 var _room_nodes: Array[Node3D] = []
+var _nav_debug: MeshInstance3D
 
 func _ready() -> void:
 	if generate_on_ready:
@@ -27,7 +35,7 @@ func _ready() -> void:
 
 func generate(requested_seed: int = -1) -> void:
 	_clear()
-	await get_tree().process_frame       # garante que os nós antigos já saíram
+	await get_tree().process_frame
 	var base := requested_seed if requested_seed >= 0 else randi()
 	for attempt in MAX_ATTEMPTS:
 		var candidate := DungeonLayout.new()
@@ -44,11 +52,13 @@ func generate(requested_seed: int = -1) -> void:
 	_build()
 	_nav_region.bake_navigation_mesh(true)
 	await _nav_region.bake_finished
+	_update_navmesh_debug()
 	await get_tree().physics_frame
 	for id in layout.leaves.size():
 		if id != layout.spawn_id and id != layout.exit_id:
 			_spawn_mobs(_room_nodes[id])
 	dungeon_generated.emit()
+
 
 
 func get_player_spawn() -> Marker3D:
@@ -77,8 +87,11 @@ func _build() -> void:
 
 	# 3. arcos e portas nas arestas de porta
 	for key in layout.door_edge_list:
-		_place(config.arch_wall_scene, _shell, _edge_transform(key), config.arch_offset)
-		_place(config.door_scene, _doors, _edge_transform(key), config.door_offset)
+		var t := _edge_transform(key)
+		_place(config.arch_wall_scene, _shell, t, config.arch_offset)
+		var door := _place(config.door_scene, _doors, t, config.door_offset)
+		if door:
+			_add_door_nav(door, t)
 
 		# 4. salas (props, luzes, marcadores)
 	_room_nodes.clear()
@@ -104,12 +117,13 @@ func _build() -> void:
 		_room_nodes.append(room)
 
 
-func _place(scene: PackedScene, parent: Node3D, t: Transform3D, off := Vector3.ZERO) -> void:
+func _place(scene: PackedScene, parent: Node3D, t: Transform3D, off := Vector3.ZERO) -> Node3D:
 	if scene == null:
-		return
+		return null
 	var n := scene.instantiate() as Node3D
 	n.transform = Transform3D(t.basis, t.origin + t.basis * off)
 	parent.add_child(n)
+	return n
 
 
 func _edge_transform(key: Vector3i) -> Transform3D:
@@ -179,3 +193,62 @@ func _report_kit() -> void:
 		print("[kit] %s: pos=%s size=%s  ->  deslocamento sugerido = (%.3f, %.3f, %.3f)"
 			% [p[0], box.position, box.size, -c.x, y, -c.z])
 		root.queue_free()
+	
+
+func _update_navmesh_debug() -> void:
+	if _nav_debug:
+		_nav_debug.queue_free()
+		_nav_debug = null
+	if not show_navmesh or not is_inside_tree() or _nav_region == null:
+		return
+	var nm := _nav_region.navigation_mesh
+	if nm == null or nm.get_polygon_count() == 0:
+		return
+
+	var verts := nm.get_vertices()
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for i in nm.get_polygon_count():
+		var poly := nm.get_polygon(i)
+		for k in range(1, poly.size() - 1):
+			st.add_vertex(verts[poly[0]])
+			st.add_vertex(verts[poly[k]])
+			st.add_vertex(verts[poly[k + 1]])
+
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = Color(0.1, 0.8, 1.0, 0.45)
+	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	mat.no_depth_test = true
+
+	_nav_debug = MeshInstance3D.new()
+	_nav_debug.mesh = st.commit()
+	_nav_debug.material_override = mat
+	_nav_debug.position.y = 0.05
+	_nav_region.add_child(_nav_debug)
+
+func _add_door_nav(door: Node3D, t: Transform3D) -> void:
+	var u := config.unit_meters
+	var h := DOOR_BLOCK_THICKNESS * 0.5
+
+	# corte no navmesh (entra no bake porque está sob o NavRegion)
+	var block := NavigationObstacle3D.new()
+	block.affect_navigation_mesh = true
+	block.avoidance_enabled = false
+	block.height = config.wall_height
+	block.vertices = PackedVector3Array([
+		Vector3(-u * 0.5, 0.0, -h), Vector3(u * 0.5, 0.0, -h),
+		Vector3(u * 0.5, 0.0, h), Vector3(-u * 0.5, 0.0, h)])
+	block.transform = t
+	_shell.add_child(block)
+
+	# link entre os dois lados, filho da porta
+	var link := NavigationLink3D.new()
+	link.name = "NavLink"
+	link.bidirectional = true
+	link.navigation_layers = DOOR_NAV_LAYER
+	link.position = -config.door_offset          # desfaz a correção de pivô da porta
+	link.start_position = Vector3(0.0, 0.0, DOOR_LINK_DISTANCE)
+	link.end_position = Vector3(0.0, 0.0, -DOOR_LINK_DISTANCE)
+	door.add_child(link)

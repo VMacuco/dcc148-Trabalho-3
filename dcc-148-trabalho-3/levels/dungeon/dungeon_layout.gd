@@ -107,7 +107,7 @@ func generate(cfg: DungeonConfig, seed_value: int) -> bool:
 	if not _carve_corridors():
 		return false
 	_build_edges()
-	return true
+	return _validate()
 
 
 # ---------- grafo ----------
@@ -387,3 +387,33 @@ func ascii_map() -> String:
 				row += " "
 		lines.append(row)
 	return "\n".join(lines)
+
+#---------Valição-----------
+func _validate() -> bool:
+	# 1. toda porta tem exatamente uma sala de um lado e corredor do outro
+	for key in door_edge_list:
+		var a := Vector2i(key.x, key.y)
+		var b = a + DIRS[key.z]
+		if room_of.has(a) == room_of.has(b):
+			push_warning("Porta %s sem sala de um dos lados." % [key])
+			return false
+		var outside = b if room_of.has(a) else a
+		if not cells.has(outside):
+			push_warning("Porta %s dá para o vazio (célula %s)." % [key, outside])
+			return false
+
+	# 2. todo corredor termina em outro corredor ou em uma porta
+	for c: Vector2i in cells:
+		for d in DIRS:
+			if (cells[c] & d) == 0:
+				continue
+			var n: Vector2i = c + DIRS[d]
+			if cells.has(n):
+				continue
+			var has_door := door_edges.has(Vector3i(c.x, c.y, d)) \
+				or door_edges.has(Vector3i(n.x, n.y, _opposite(d)))
+			if room_of.has(n) and has_door:
+				continue
+			push_warning("Corredor %s aberto para %s sem sala nem porta." % [c, n])
+			return false
+	return true
