@@ -80,22 +80,27 @@ func _build() -> void:
 		_place(config.arch_wall_scene, _shell, _edge_transform(key), config.arch_offset)
 		_place(config.door_scene, _doors, _edge_transform(key))
 
-	# 4. salas (props, luzes, marcadores)
+		# 4. salas (props, luzes, marcadores)
 	_room_nodes.clear()
 	for id in layout.leaves.size():
 		var data := layout.room_data[id]
 		var rect := layout.room_rects[id]
 		var room := data.scene.instantiate() as Node3D
 		_rooms.add_child(room)
+
+		var guide_offset := Vector3.ZERO
 		var guide := room.get_node_or_null("EditorGuide") as Node3D
 		if guide:
+			# caixa do guia no espaço local da sala
+			var gb: AABB = room.global_transform.affine_inverse() * guide.global_transform * _bounds_of(guide)
+			guide_offset = -Vector3(gb.position.x, 0.0, gb.position.z)
 			if id == layout.spawn_id:
-				var gb := _bounds_of(guide)
 				print("[sala spawn] guia: pos=%s  size=%s" % [gb.position, gb.size])
 			guide.free()
 		else:
 			push_warning("Sala %s sem nó EditorGuide." % data.scene.resource_path.get_file())
-		room.position = Vector3(rect.position.x, 0.0, rect.position.y) * u + data.origin_offset
+
+		room.position = Vector3(rect.position.x, 0.0, rect.position.y) * u + guide_offset + data.origin_offset
 		_room_nodes.append(room)
 
 
