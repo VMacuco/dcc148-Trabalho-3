@@ -6,4 +6,5 @@
 [resource]
 script = ExtResource("1_1fcxi")
 scene = ExtResource("1_nvwch")
+door_slots = Array[Vector3i]([Vector3i(1, 1, 1), Vector3i(1, 1, 4)])
 metadata/_custom_type_script = "uid://0ol3qwkw68gj"

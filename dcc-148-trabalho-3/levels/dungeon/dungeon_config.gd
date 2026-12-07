@@ -31,3 +31,4 @@ extends Resource
 @export var ceiling_offset := Vector3.ZERO
 @export var wall_offset := Vector3.ZERO
 @export var arch_offset := Vector3.ZERO
+@export var door_offset := Vector3.ZERO

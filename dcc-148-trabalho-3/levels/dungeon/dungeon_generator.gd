@@ -78,7 +78,7 @@ func _build() -> void:
 	# 3. arcos e portas nas arestas de porta
 	for key in layout.door_edge_list:
 		_place(config.arch_wall_scene, _shell, _edge_transform(key), config.arch_offset)
-		_place(config.door_scene, _doors, _edge_transform(key))
+		_place(config.door_scene, _doors, _edge_transform(key), config.door_offset)
 
 		# 4. salas (props, luzes, marcadores)
 	_room_nodes.clear()
@@ -108,8 +108,8 @@ func _place(scene: PackedScene, parent: Node3D, t: Transform3D, off := Vector3.Z
 	if scene == null:
 		return
 	var n := scene.instantiate() as Node3D
-	parent.add_child(n)
 	n.transform = Transform3D(t.basis, t.origin + t.basis * off)
+	parent.add_child(n)
 
 
 func _edge_transform(key: Vector3i) -> Transform3D:
@@ -165,6 +165,7 @@ func _report_kit() -> void:
 		["teto", config.ceiling_scene, false],
 		["parede", config.wall_scene, true],
 		["arco", config.arch_wall_scene, true],
+		["porta", config.door_scene, true],
 	]
 	for p in pieces:
 		var scene := p[1] as PackedScene

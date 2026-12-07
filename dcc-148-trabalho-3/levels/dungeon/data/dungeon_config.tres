@@ -25,4 +25,5 @@ floor_offset = Vector3(0, 0.125, 0)
 ceiling_offset = Vector3(0, 0.125, 0)
 wall_offset = Vector3(-2, 0, 0.25)
 arch_offset = Vector3(-2, 0, 0.25)
+door_offset = Vector3(-1.142, -0.05, -0.095)
 metadata/_custom_type_script = "uid://b8ejfwrjh884j"
