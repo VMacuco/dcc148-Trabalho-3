@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="RoomData" format=3 uid="uid://qc584v7wyp1w"]
+
+[ext_resource type="Script" uid="uid://0ol3qwkw68gj" path="res://levels/dungeon/room_data.gd" id="1_0nxoy"]
+[ext_resource type="PackedScene" uid="uid://q1ctixbpid5q" path="res://levels/dungeon/rooms/cells_room.tscn" id="1_cfp6y"]
+
+[resource]
+script = ExtResource("1_0nxoy")
+scene = ExtResource("1_cfp6y")
+size = Vector2i(6, 5)
+door_slots = Array[Vector3i]([Vector3i(2, 4, 4), Vector3i(3, 4, 4), Vector3i(0, 0, 8), Vector3i(0, 5, 2)])
+metadata/_custom_type_script = "uid://0ol3qwkw68gj"

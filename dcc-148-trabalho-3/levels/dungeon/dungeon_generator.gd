@@ -4,10 +4,11 @@ extends Node3D
 
 signal dungeon_generated
 
-const MAX_ATTEMPTS := 50
+const MAX_ATTEMPTS := 100
 const DOOR_BLOCK_THICKNESS := 0.4   # espessura do corte no navmesh (m)
 const DOOR_LINK_DISTANCE := 1.2     # distância do link até o centro da porta (m)
 const DOOR_NAV_LAYER := 2           # bit 2: só agentes que abrem portas usam
+const DOOR_OPENS_FROM_NEGATIVE_Z := false   
 
 @export var config: DungeonConfig
 @export var seed_value := -1           ## -1 = aleatória
@@ -48,6 +49,8 @@ func generate(requested_seed: int = -1) -> void:
 		return
 	print("Seed: %d" % used_seed)
 	print(layout.ascii_map())
+	print("Corredores (origem→destino, id n = letra 'a'+n; spawn=%d, saída=%d): %s"
+		% [layout.spawn_id, layout.exit_id, layout.describe_edges()])
 
 	_build()
 	_nav_region.bake_navigation_mesh(true)
@@ -85,11 +88,16 @@ func _build() -> void:
 	for key in layout.wall_edges:
 		_place(config.wall_scene, _shell, _edge_transform(key), config.wall_offset)
 
-	# 3. arcos e portas nas arestas de porta
+		# 3. arcos e portas nas arestas de porta
 	for key in layout.door_edge_list:
 		var t := _edge_transform(key)
 		_place(config.arch_wall_scene, _shell, t, config.arch_offset)
-		var door := _place(config.door_scene, _doors, t, config.door_offset)
+		# gira a porta 180° quando o lado que abre deve ficar do outro lado da aresta
+		var rotate_door: bool = layout.door_flip.get(key, false) != (not DOOR_OPENS_FROM_NEGATIVE_Z)
+		var tdoor := t
+		if rotate_door:
+			tdoor = Transform3D(t.basis * Basis(Vector3.UP, PI), t.origin)
+		var door := _place(config.door_scene, _doors, tdoor, config.door_offset)
 		if door:
 			_add_door_nav(door, t)
 
@@ -244,11 +252,12 @@ func _add_door_nav(door: Node3D, t: Transform3D) -> void:
 	_shell.add_child(block)
 
 	# link entre os dois lados, filho da porta
+	var s := -1.0 if DOOR_OPENS_FROM_NEGATIVE_Z else 1.0
 	var link := NavigationLink3D.new()
 	link.name = "NavLink"
-	link.bidirectional = true
+	link.bidirectional = false
 	link.navigation_layers = DOOR_NAV_LAYER
 	link.position = -config.door_offset          # desfaz a correção de pivô da porta
-	link.start_position = Vector3(0.0, 0.0, DOOR_LINK_DISTANCE)
-	link.end_position = Vector3(0.0, 0.0, -DOOR_LINK_DISTANCE)
+	link.start_position = Vector3(0.0, 0.0, s * DOOR_LINK_DISTANCE)
+	link.end_position = Vector3(0.0, 0.0, -s * DOOR_LINK_DISTANCE)
 	door.add_child(link)

@@ -66,7 +66,12 @@ var room_of: Dictionary = {}               # Vector2i -> id da sala
 var wall_edges: Array[Vector3i] = []       # (célula, lado 2 ou 4)
 var door_edge_list: Array[Vector3i] = []
 
-var _tree_edges := 0
+# --- sentido das portas (estado inicial: todas fechadas) ---
+var edge_dir: Array[int] = []              # por aresta: 1 = e.x -> e.y, -1 = e.y -> e.x
+var edge_in_tree: Array[bool] = []         # aresta obrigatória (árvore de busca a partir do spawn)
+var carved: Array[bool] = []               # aresta que ganhou corredor de fato
+var door_from_room: Dictionary = {}        # Vector3i(célula da sala, lado) -> true se abre de dentro da sala
+var door_flip: Dictionary = {}             # Vector3i (aresta canônica) -> true se a porta gira 180°
 
 
 func generate(cfg: DungeonConfig, seed_value: int) -> bool:
@@ -96,18 +101,22 @@ func generate(cfg: DungeonConfig, seed_value: int) -> bool:
 
 	# 2. grafo de salas
 	_link_siblings(root)
-	_tree_edges = edges.size()
 	_add_loops(cfg.extra_loops)
 
-	# 3. spawn/saída via Dijkstra, depois salas e corredores
+	# 3. spawn/saída (Dijkstra, sem sentido)
 	if not _pick_spawn_exit(cfg):
 		return false
+
+	# 4. sentido de cada corredor, a partir do spawn
+	_orient_edges()
+
+	# 5. salas e corredores
 	if not _assign_rooms(cfg):
 		return false
 	if not _carve_corridors():
 		return false
 	_build_edges()
-	return _validate()
+	return _validate() and _check_reachability()
 
 
 # ---------- grafo ----------
@@ -200,6 +209,49 @@ func _pick_spawn_exit(cfg: DungeonConfig) -> bool:
 	return spawn_id != -1
 
 
+# ---------- sentido dos corredores ----------
+func _incident(u: int) -> Array[int]:
+	## arestas que tocam a sala u, embaralhadas com o rng da seed
+	var out: Array[int] = []
+	for i in edges.size():
+		if edges[i].x == u or edges[i].y == u:
+			out.append(i)
+	for k in range(out.size() - 1, 0, -1):
+		var j := rng.randi_range(0, k)
+		var tmp := out[k]
+		out[k] = out[j]
+		out[j] = tmp
+	return out
+
+
+func _orient_edges() -> void:
+	## Busca em largura a partir do spawn: as arestas da árvore apontam para longe dele,
+	## então toda sala é alcançável. As demais arestas ganham sentido sorteado.
+	edge_dir.resize(edges.size())
+	edge_dir.fill(0)
+	edge_in_tree.resize(edges.size())
+	edge_in_tree.fill(false)
+	var visited := PackedByteArray()
+	visited.resize(leaves.size())
+	visited[spawn_id] = 1
+	var queue: Array[int] = [spawn_id]
+	while not queue.is_empty():
+		var u: int = queue.pop_front()
+		for i in _incident(u):
+			if edge_dir[i] != 0:
+				continue
+			var e := edges[i]
+			var v := e.y if e.x == u else e.x
+			if visited[v] == 0:
+				visited[v] = 1
+				edge_dir[i] = 1 if e.x == u else -1      # u -> v
+				edge_in_tree[i] = true
+				queue.append(v)
+	for i in edges.size():
+		if edge_dir[i] == 0:
+			edge_dir[i] = 1 if rng.randf() < 0.5 else -1
+
+
 # ---------- salas ----------
 func _assign_rooms(cfg: DungeonConfig) -> bool:
 	room_data.resize(leaves.size())
@@ -245,10 +297,17 @@ func _pick_fitting(cfg: DungeonConfig, space: Vector2i, used: Dictionary) -> Roo
 
 # ---------- corredores ----------
 func _carve_corridors() -> bool:
-	for i in edges.size():
-		var ok := _connect(edges[i].x, edges[i].y)
-		if not ok and i < _tree_edges:
-			return false   # conexão obrigatória falhou: o gerador tenta outra seed
+	## primeiro as arestas obrigatórias (árvore), depois os atalhos opcionais
+	carved.resize(edges.size())
+	carved.fill(false)
+	for required_pass in [true, false]:
+		for i in edges.size():
+			if edge_in_tree[i] != required_pass:
+				continue
+			if _connect(i):
+				carved[i] = true
+			elif required_pass:
+				return false      # o gerador tenta outra seed
 	return true
 
 
@@ -264,19 +323,22 @@ func _slot_out_cell(id: int, s: Vector3i) -> Vector2i:
 	return room_rects[id].position + Vector2i(s.x, s.y) + DIRS[s.z]
 
 
-func _register_door(id: int, s: Vector3i) -> void:
+func _register_door(id: int, s: Vector3i, from_room: bool) -> void:
 	var c := room_rects[id].position + Vector2i(s.x, s.y)
 	door_edges[Vector3i(c.x, c.y, s.z)] = true
+	door_from_room[Vector3i(c.x, c.y, s.z)] = from_room
 	door_used[id][s] = true
 
 
-func _connect(a: int, b: int) -> bool:
+func _connect(i: int) -> bool:
+	var src := edges[i].x if edge_dir[i] == 1 else edges[i].y
+	var dst := edges[i].y if edge_dir[i] == 1 else edges[i].x
 	var best_len := INF_DIST
 	var best: Array = []
-	for sa in _free_slots(a):
-		for sb in _free_slots(b):
-			var from := _slot_out_cell(a, sa)
-			var to := _slot_out_cell(b, sb)
+	for sa in _free_slots(src):
+		for sb in _free_slots(dst):
+			var from := _slot_out_cell(src, sa)
+			var to := _slot_out_cell(dst, sb)
 			for horizontal_first in [true, false]:
 				var candidate := _l_path(from, to, horizontal_first)
 				if candidate.size() < best_len and _path_is_free(candidate):
@@ -285,11 +347,11 @@ func _connect(a: int, b: int) -> bool:
 	if best.is_empty():
 		return false
 	var chosen_path: Array[Vector2i] = best[0]
-	var door_a: Vector3i = best[1]
-	var door_b: Vector3i = best[2]
-	_commit(chosen_path, _opposite(door_a.z), _opposite(door_b.z))
-	_register_door(a, door_a)
-	_register_door(b, door_b)
+	var door_src: Vector3i = best[1]
+	var door_dst: Vector3i = best[2]
+	_commit(chosen_path, _opposite(door_src.z), _opposite(door_dst.z))
+	_register_door(src, door_src, true)     # saída: abre de dentro da sala de origem
+	_register_door(dst, door_dst, false)    # entrada: abre do lado do corredor
 	return true
 
 
@@ -336,6 +398,7 @@ func _build_edges() -> void:
 	room_of.clear()
 	wall_edges.clear()
 	door_edge_list.clear()
+	door_flip.clear()
 	for id in room_rects.size():
 		var r := room_rects[id]
 		for x in r.size.x:
@@ -352,8 +415,11 @@ func _build_edges() -> void:
 				continue
 			seen[key] = true
 			match _edge_kind(c, d, n):
-				EDGE_WALL: wall_edges.append(key)
-				EDGE_DOOR: door_edge_list.append(key)
+				EDGE_WALL:
+					wall_edges.append(key)
+				EDGE_DOOR:
+					door_edge_list.append(key)
+					door_flip[key] = _opener_cell(c, d, n) != Vector2i(key.x, key.y)
 
 
 func _edge_kind(c: Vector2i, d: int, n: Vector2i) -> int:
@@ -364,6 +430,16 @@ func _edge_kind(c: Vector2i, d: int, n: Vector2i) -> int:
 	if cells.has(c) and cells.has(n) and (cells[c] & d) != 0:
 		return EDGE_OPEN
 	return EDGE_WALL
+
+
+func _opener_cell(c: Vector2i, d: int, n: Vector2i) -> Vector2i:
+	## célula de onde a porta desta aresta pode ser aberta
+	var room_cell := c if room_of.has(c) else n
+	var dir_from_room := d if room_of.has(c) else _opposite(d)
+	var other = room_cell + DIRS[dir_from_room]
+	var from_room: bool = door_from_room.get(
+		Vector3i(room_cell.x, room_cell.y, dir_from_room), true)
+	return room_cell if from_room else other
 
 
 # ---------- debug ----------
@@ -388,16 +464,29 @@ func ascii_map() -> String:
 		lines.append(row)
 	return "\n".join(lines)
 
-#---------Valição-----------
+
+func describe_edges() -> String:
+	## sentido de cada corredor; id n aparece no mapa como a letra 'a' + n
+	var parts := PackedStringArray()
+	for i in edges.size():
+		if not carved[i]:
+			continue
+		var a := edges[i].x if edge_dir[i] == 1 else edges[i].y
+		var b := edges[i].y if edge_dir[i] == 1 else edges[i].x
+		parts.append("%d→%d" % [a, b])
+	return ", ".join(parts)
+
+
+# ---------- validação ----------
 func _validate() -> bool:
 	# 1. toda porta tem exatamente uma sala de um lado e corredor do outro
 	for key in door_edge_list:
 		var a := Vector2i(key.x, key.y)
-		var b = a + DIRS[key.z]
+		var b: Vector2i = a + DIRS[key.z]
 		if room_of.has(a) == room_of.has(b):
 			push_warning("Porta %s sem sala de um dos lados." % [key])
 			return false
-		var outside = b if room_of.has(a) else a
+		var outside: Vector2i = b if room_of.has(a) else a
 		if not cells.has(outside):
 			push_warning("Porta %s dá para o vazio (célula %s)." % [key, outside])
 			return false
@@ -416,4 +505,29 @@ func _validate() -> bool:
 				continue
 			push_warning("Corredor %s aberto para %s sem sala nem porta." % [c, n])
 			return false
+	return true
+
+
+func _check_reachability() -> bool:
+	## com todas as portas fechadas, o spawn precisa alcançar todas as salas
+	var seen := PackedByteArray()
+	seen.resize(leaves.size())
+	seen[spawn_id] = 1
+	var count := 1
+	var stack: Array[int] = [spawn_id]
+	while not stack.is_empty():
+		var u: int = stack.pop_back()
+		for i in edges.size():
+			if not carved[i]:
+				continue
+			var e := edges[i]
+			var src := e.x if edge_dir[i] == 1 else e.y
+			var dst := e.y if edge_dir[i] == 1 else e.x
+			if src == u and seen[dst] == 0:
+				seen[dst] = 1
+				count += 1
+				stack.append(dst)
+	if count < leaves.size() or seen[exit_id] == 0:
+		push_warning("O spawn não alcança todas as salas com as portas fechadas.")
+		return false
 	return true

@@ -1,0 +1,460 @@
+[gd_scene format=3 uid="uid://q1ctixbpid5q"]
+
+[ext_resource type="PackedScene" uid="uid://g81jqjqsygyy" path="res://assets/models/environment/Modular Dungeon/MOD_09_Floor_Standard.glb" id="1_qag5p"]
+[ext_resource type="PackedScene" uid="uid://d1bpw78wwsox7" path="res://levels/dungeon/dugeon_modules/wall.tscn" id="2_tt6mc"]
+[ext_resource type="PackedScene" uid="uid://3yk4eh5wcqrc" path="res://levels/dungeon/dugeon_modules/arch.tscn" id="3_5fxav"]
+[ext_resource type="PackedScene" uid="uid://coijqy0sowiyk" path="res://assets/models/environment/Modular Dungeon/MOD_15_Pillar_Stone.glb" id="4_gleie"]
+[ext_resource type="PackedScene" uid="uid://cc3kxmf8dw3x1" path="res://assets/models/environment/Modular Dungeon/MOD_08_IronGate.glb" id="5_72xpl"]
+[ext_resource type="PackedScene" uid="uid://ddpxt464hxcga" path="res://assets/models/environment/Modular Dungeon/PROP_09_Shackles.glb" id="6_wl1u6"]
+[ext_resource type="PackedScene" uid="uid://cbmyefcdahcfd" path="res://assets/models/environment/Modular Dungeon/PROP_02_Barrel.glb" id="7_q7sqd"]
+[ext_resource type="PackedScene" uid="uid://dpbc84acpjdld" path="res://assets/models/environment/Modular Dungeon/PROP_08_HangingChain.glb" id="8_b7yki"]
+[ext_resource type="PackedScene" uid="uid://c385xp8y1op55" path="res://assets/models/environment/Modular Dungeon/PROP_10_IronCage.glb" id="9_5hq5x"]
+[ext_resource type="PackedScene" uid="uid://brsx6rwhbwfay" path="res://assets/models/environment/Modular Dungeon/PROP_13_SkeletonRemains.glb" id="10_p3rjs"]
+[ext_resource type="PackedScene" uid="uid://dp63tkukgrbta" path="res://assets/models/environment/Modular Dungeon/PROP_03_SackPile.glb" id="11_wetco"]
+[ext_resource type="PackedScene" uid="uid://0i1genc5qx16" path="res://assets/models/environment/Modular Dungeon/PROP_16_WeaponRack.glb" id="12_03g1i"]
+[ext_resource type="PackedScene" uid="uid://dktpdxelb1w6g" path="res://assets/models/environment/Modular Dungeon/PROP_04_WoodenTable.glb" id="13_rxcsn"]
+[ext_resource type="PackedScene" uid="uid://dy2130rupxw4k" path="res://assets/models/environment/Modular Dungeon/PROP_01_WoodenCrate.glb" id="14_y06nk"]
+[ext_resource type="PackedScene" uid="uid://c4w52ktrxdjb3" path="res://assets/models/environment/Modular Dungeon/PROP_05_WoodenBench.glb" id="15_e3mj4"]
+[ext_resource type="PackedScene" uid="uid://djh7v6pde8c6d" path="res://assets/models/environment/Modular Dungeon/PROP_07_Brazier.glb" id="16_ibpvb"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_h0jfm"]
+size = Vector3(1, 4, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ryepx"]
+size = Vector3(2.536, 3, 0.5)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_h0jfm"]
+height = 1.5
+radius = 0.6
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3pm27"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bl6ij"]
+size = Vector3(2, 2, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4nvk2"]
+size = Vector3(2, 1, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mpml7"]
+size = Vector3(1.5, 1.5, 1.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_i6x1h"]
+size = Vector3(2, 0.5, 1)
+
+[node name="cells_Room" type="Node3D" unique_id=1607372372]
+
+[node name="EditorGuide" type="Node3D" parent="." unique_id=1480980762]
+
+[node name="Cenji Dungeon" parent="EditorGuide" unique_id=1142184046 instance=ExtResource("1_qag5p")]
+
+[node name="Cenji Dungeon2" parent="EditorGuide" unique_id=763213826 instance=ExtResource("1_qag5p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.0262947, 0, 0)
+
+[node name="Cenji Dungeon3" parent="EditorGuide" unique_id=1415747226 instance=ExtResource("1_qag5p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 4)
+
+[node name="Cenji Dungeon4" parent="EditorGuide" unique_id=249302617 instance=ExtResource("1_qag5p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4)
+
+[node name="Cenji Dungeon5" parent="EditorGuide" unique_id=73086508 instance=ExtResource("1_qag5p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 4)
+
+[node name="Cenji Dungeon6" parent="EditorGuide" unique_id=2123404956 instance=ExtResource("1_qag5p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 0)
+
+[node name="Cenji Dungeon7" parent="EditorGuide" unique_id=563388840 instance=ExtResource("1_qag5p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -4)
+
+[node name="Cenji Dungeon8" parent="EditorGuide" unique_id=733130083 instance=ExtResource("1_qag5p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -4)
+
+[node name="Cenji Dungeon9" parent="EditorGuide" unique_id=2111466441 instance=ExtResource("1_qag5p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4)
+
+[node name="Cenji Dungeon10" parent="EditorGuide" unique_id=314308456 instance=ExtResource("1_qag5p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -4)
+
+[node name="Cenji Dungeon11" parent="EditorGuide" unique_id=885921288 instance=ExtResource("1_qag5p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 0)
+
+[node name="Cenji Dungeon12" parent="EditorGuide" unique_id=1443677135 instance=ExtResource("1_qag5p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 4)
+
+[node name="Cenji Dungeon13" parent="EditorGuide" unique_id=515519926 instance=ExtResource("1_qag5p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 8)
+
+[node name="Cenji Dungeon14" parent="EditorGuide" unique_id=1629209781 instance=ExtResource("1_qag5p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 8)
+
+[node name="Cenji Dungeon15" parent="EditorGuide" unique_id=1028967842 instance=ExtResource("1_qag5p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 8)
+
+[node name="Cenji Dungeon16" parent="EditorGuide" unique_id=1851587096 instance=ExtResource("1_qag5p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 8)
+
+[node name="Cenji Dungeon17" parent="EditorGuide" unique_id=1790748741 instance=ExtResource("1_qag5p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -4)
+
+[node name="Cenji Dungeon18" parent="EditorGuide" unique_id=1720716937 instance=ExtResource("1_qag5p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 0)
+
+[node name="Cenji Dungeon19" parent="EditorGuide" unique_id=1499622035 instance=ExtResource("1_qag5p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 4)
+
+[node name="Cenji Dungeon20" parent="EditorGuide" unique_id=189804140 instance=ExtResource("1_qag5p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 8)
+
+[node name="Cenji Dungeon21" parent="EditorGuide" unique_id=32142080 instance=ExtResource("1_qag5p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, 4)
+
+[node name="Cenji Dungeon22" parent="EditorGuide" unique_id=2022232052 instance=ExtResource("1_qag5p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, 0)
+
+[node name="Cenji Dungeon23" parent="EditorGuide" unique_id=680523533 instance=ExtResource("1_qag5p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, -4)
+
+[node name="Cenji Dungeon24" parent="EditorGuide" unique_id=2069393534 instance=ExtResource("1_qag5p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, 8)
+
+[node name="Cenji Dungeon25" parent="EditorGuide" unique_id=1439968609 instance=ExtResource("1_qag5p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -8)
+
+[node name="Cenji Dungeon26" parent="EditorGuide" unique_id=578554849 instance=ExtResource("1_qag5p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -8)
+
+[node name="Cenji Dungeon27" parent="EditorGuide" unique_id=311469999 instance=ExtResource("1_qag5p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, -8)
+
+[node name="Cenji Dungeon28" parent="EditorGuide" unique_id=397012786 instance=ExtResource("1_qag5p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -8)
+
+[node name="Cenji Dungeon29" parent="EditorGuide" unique_id=576451376 instance=ExtResource("1_qag5p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -8)
+
+[node name="Cenji Dungeon30" parent="EditorGuide" unique_id=1475762545 instance=ExtResource("1_qag5p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -8)
+
+[node name="Props" type="Node3D" parent="." unique_id=1037427890]
+
+[node name="Wall" parent="Props" unique_id=1108787020 instance=ExtResource("2_tt6mc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 4)
+
+[node name="Arch" parent="Props" unique_id=450769949 instance=ExtResource("3_5fxav")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4, 0, 8)
+
+[node name="Wall2" parent="Props" unique_id=459371993 instance=ExtResource("2_tt6mc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 4)
+
+[node name="Wall3" parent="Props" unique_id=1850718105 instance=ExtResource("2_tt6mc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -0.5)
+
+[node name="Arch2" parent="Props" unique_id=1725729495 instance=ExtResource("3_5fxav")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4, 0, 3.5)
+
+[node name="Wall4" parent="Props" unique_id=1355034476 instance=ExtResource("2_tt6mc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -0.5)
+
+[node name="Wall5" parent="Props" unique_id=1736447816 instance=ExtResource("2_tt6mc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -5)
+
+[node name="Arch3" parent="Props" unique_id=1289534375 instance=ExtResource("3_5fxav")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4, 0, -1)
+
+[node name="Wall6" parent="Props" unique_id=708128214 instance=ExtResource("2_tt6mc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -5)
+
+[node name="Wall7" parent="Props" unique_id=430677531 instance=ExtResource("2_tt6mc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, 4)
+
+[node name="Arch4" parent="Props" unique_id=1983526470 instance=ExtResource("3_5fxav")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4, 0, 4)
+
+[node name="Wall8" parent="Props" unique_id=1388520456 instance=ExtResource("2_tt6mc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 4)
+
+[node name="Wall9" parent="Props" unique_id=666253462 instance=ExtResource("2_tt6mc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, -0.5)
+
+[node name="Arch5" parent="Props" unique_id=847490860 instance=ExtResource("3_5fxav")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4, 0, -0.5)
+
+[node name="Wall10" parent="Props" unique_id=248672253 instance=ExtResource("2_tt6mc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -0.5)
+
+[node name="Wall11" parent="Props" unique_id=806157728 instance=ExtResource("2_tt6mc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, -5)
+
+[node name="Arch6" parent="Props" unique_id=1613414893 instance=ExtResource("3_5fxav")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.5, 0, -1)
+
+[node name="Wall12" parent="Props" unique_id=2101685139 instance=ExtResource("2_tt6mc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -5)
+
+[node name="Coluna" parent="Props" unique_id=979251346 instance=ExtResource("4_gleie")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4836864, 0, -0.8278434)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Props/Coluna" unique_id=886429614]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Props/Coluna/StaticBody3D" unique_id=938179557]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_h0jfm")
+
+[node name="Coluna1" parent="Props" unique_id=641590775 instance=ExtResource("4_gleie")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5330453, 0, 3.7927184)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Props/Coluna1" unique_id=1800703206]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Props/Coluna1/StaticBody3D" unique_id=1208243005]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_h0jfm")
+
+[node name="Coluna2" parent="Props" unique_id=1342725062 instance=ExtResource("4_gleie")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.595738, 0, -5.366762)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Props/Coluna2" unique_id=719958957]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Props/Coluna2/StaticBody3D" unique_id=1803550440]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_h0jfm")
+
+[node name="Coluna3" parent="Props" unique_id=1848899532 instance=ExtResource("4_gleie")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5196834, 0, 3.7927184)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Props/Coluna3" unique_id=974758764]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Props/Coluna3/StaticBody3D" unique_id=1503559374]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_h0jfm")
+
+[node name="Coluna4" parent="Props" unique_id=1711582290 instance=ExtResource("4_gleie")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4530592, 0, -0.8278434)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Props/Coluna4" unique_id=1133709122]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Props/Coluna4/StaticBody3D" unique_id=1519517698]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_h0jfm")
+
+[node name="Coluna5" parent="Props" unique_id=1390629695 instance=ExtResource("4_gleie")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.489748, 0, -5.366762)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Props/Coluna5" unique_id=432326661]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Props/Coluna5/StaticBody3D" unique_id=436422684]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_h0jfm")
+
+[node name="IronBars" parent="Props" unique_id=509257409 instance=ExtResource("5_72xpl")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.6655068, 0, 7.2)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Props/IronBars" unique_id=288184083]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Props/IronBars/StaticBody3D" unique_id=186193196]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.197, 1.5, 0)
+shape = SubResource("BoxShape3D_ryepx")
+
+[node name="IronBars2" parent="Props" unique_id=1796711007 instance=ExtResource("5_72xpl")]
+transform = Transform3D(-4.371139e-08, -0.99999994, -4.3711385e-08, 0, -4.3711385e-08, 0.99999994, -1, 4.3711385e-08, 1.9106853e-15, -3.6655068, 0, 2.68682)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Props/IronBars2" unique_id=301083134]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Props/IronBars2/StaticBody3D" unique_id=1295841783]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.197, 1.5, 0)
+shape = SubResource("BoxShape3D_ryepx")
+
+[node name="IronBars3" parent="Props" unique_id=430518083 instance=ExtResource("5_72xpl")]
+transform = Transform3D(-0.9710077, 0, -0.23904823, 0, 1, 0, 0.23904823, 0, -0.9710077, -3.6655068, 0, -1.7919531)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Props/IronBars3" unique_id=1637255530]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Props/IronBars3/StaticBody3D" unique_id=1318203275]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.197, 1.5, 0)
+shape = SubResource("BoxShape3D_ryepx")
+
+[node name="IronBars4" parent="Props" unique_id=1294561405 instance=ExtResource("5_72xpl")]
+transform = Transform3D(1, 0, 0, 0, 0.987018, 0.16060975, 0, -0.16060975, 0.987018, 5.028572, 0, 4.551421)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Props/IronBars4" unique_id=1342754701]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Props/IronBars4/StaticBody3D" unique_id=1333244023]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.197, 1.5, 0)
+shape = SubResource("BoxShape3D_ryepx")
+
+[node name="IronBars5" parent="Props" unique_id=73682162 instance=ExtResource("5_72xpl")]
+transform = Transform3D(-0.6963043, 0.7175784, -0.015534312, 0.01726853, -0.0048884153, -0.9998391, -0.7175387, -0.6964605, -0.008987704, 1.8017546, 0, 3.7610364)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Props/IronBars5" unique_id=876720411]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Props/IronBars5/StaticBody3D" unique_id=168934451]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.197, 1.5, 0)
+shape = SubResource("BoxShape3D_ryepx")
+
+[node name="IronBars6" parent="Props" unique_id=957482800 instance=ExtResource("5_72xpl")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3.6768446, 0, -4.1684833)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Props/IronBars6" unique_id=2118071514]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Props/IronBars6/StaticBody3D" unique_id=1779855492]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.197, 1.5, 0)
+shape = SubResource("BoxShape3D_ryepx")
+
+[node name="Cenji Dungeon" parent="Props" unique_id=636801247 instance=ExtResource("6_wl1u6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.456303, 1.6457858, 4.0889916)
+
+[node name="Cenji Dungeon2" parent="Props" unique_id=2021731328 instance=ExtResource("6_wl1u6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.002389, 1.6457858, 4.0889916)
+
+[node name="Cenji Dungeon3" parent="Props" unique_id=854727756 instance=ExtResource("6_wl1u6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.737286, 1.6457858, 4.0889916)
+
+[node name="Cenji Dungeon4" parent="Props" unique_id=2006598160 instance=ExtResource("6_wl1u6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.456303, 1.6457858, -0.42422867)
+
+[node name="Cenji Dungeon5" parent="Props" unique_id=447601244 instance=ExtResource("6_wl1u6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.002389, 1.6457858, -0.35693574)
+
+[node name="Cenji Dungeon6" parent="Props" unique_id=383678202 instance=ExtResource("6_wl1u6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.737286, 1.6457858, -0.4333372)
+
+[node name="Cenji Dungeon7" parent="Props" unique_id=632986196 instance=ExtResource("6_wl1u6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.456303, 1.6457858, -4.9431744)
+
+[node name="Cenji Dungeon8" parent="Props" unique_id=1591489622 instance=ExtResource("6_wl1u6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.002389, 1.6457858, -4.959667)
+
+[node name="Cenji Dungeon9" parent="Props" unique_id=354618610 instance=ExtResource("6_wl1u6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.737286, 1.6457858, -4.925296)
+
+[node name="Barril" parent="Props" unique_id=1651661217 instance=ExtResource("7_q7sqd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.031442, 0, 7.0892863)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Props/Barril" unique_id=410417013]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Props/Barril/StaticBody3D" unique_id=344828836]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+shape = SubResource("CylinderShape3D_h0jfm")
+
+[node name="Barril2" parent="Props" unique_id=1941886985 instance=ExtResource("7_q7sqd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.031442, 0, -0.08909464)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Props/Barril2" unique_id=1597523925]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Props/Barril2/StaticBody3D" unique_id=509995049]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+shape = SubResource("CylinderShape3D_h0jfm")
+
+[node name="Barril3" parent="Props" unique_id=185083658 instance=ExtResource("7_q7sqd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.83768, 0, -1.6573007)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Props/Barril3" unique_id=338790311]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Props/Barril3/StaticBody3D" unique_id=558840863]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+shape = SubResource("CylinderShape3D_h0jfm")
+
+[node name="Cenji Dungeon13" parent="Props" unique_id=1122958010 instance=ExtResource("8_b7yki")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.9977713, 1.8427784, -3.5366797)
+
+[node name="Cenji Dungeon14" parent="Props" unique_id=1341581412 instance=ExtResource("8_b7yki")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.9977713, 1.8427784, -2.2074418)
+
+[node name="Cenji Dungeon15" parent="Props" unique_id=1465066115 instance=ExtResource("9_5hq5x")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -9.918918, 0, 1.7564478)
+
+[node name="Cenji Dungeon16" parent="Props" unique_id=1215180323 instance=ExtResource("10_p3rjs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.414659, 0, 5.9963145)
+
+[node name="Cenji Dungeon17" parent="Props" unique_id=227508693 instance=ExtResource("10_p3rjs")]
+transform = Transform3D(0.25881907, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, 0.25881907, 7.2854743, 0, -3.3527646)
+
+[node name="Sacos" parent="Props" unique_id=2086577240 instance=ExtResource("11_wetco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.78456, -4.7683716e-07, -6.0505633)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Props/Sacos" unique_id=1912317626]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Props/Sacos/StaticBody3D" unique_id=2012451680]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_3pm27")
+
+[node name="Barril4" parent="Props" unique_id=973794898 instance=ExtResource("7_q7sqd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.149889, 0, -5.9555154)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Props/Barril4" unique_id=519217440]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Props/Barril4/StaticBody3D" unique_id=1299305738]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+shape = SubResource("CylinderShape3D_h0jfm")
+
+[node name="Barril5" parent="Props" unique_id=313858244 instance=ExtResource("7_q7sqd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.1879025, 0, -5.9555154)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Props/Barril5" unique_id=403673662]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Props/Barril5/StaticBody3D" unique_id=903996506]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+shape = SubResource("CylinderShape3D_h0jfm")
+
+[node name="Sacos2" parent="Props" unique_id=203042000 instance=ExtResource("11_wetco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.354515, -4.7683716e-07, -6.0505633)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Props/Sacos2" unique_id=241439195]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Props/Sacos2/StaticBody3D" unique_id=560074005]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_3pm27")
+
+[node name="weaponrack" parent="Props" unique_id=1882607470 instance=ExtResource("12_03g1i")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -5.031865, 0, -6.0185556)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Props/weaponrack" unique_id=893186264]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Props/weaponrack/StaticBody3D" unique_id=1917390864]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_bl6ij")
+
+[node name="table" parent="Props" unique_id=837002807 instance=ExtResource("13_rxcsn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.3311133, 0, -6.322233)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Props/table" unique_id=962621766]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Props/table/StaticBody3D" unique_id=1346732738]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_4nvk2")
+
+[node name="box" parent="Props" unique_id=1406174468 instance=ExtResource("14_y06nk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.366119, 0, -6.2757425)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Props/box" unique_id=1226833705]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Props/box/StaticBody3D" unique_id=1208789547]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_mpml7")
+
+[node name="bench" parent="Props" unique_id=683428730 instance=ExtResource("15_e3mj4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.3977714, 0, -7.3099747)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Props/bench" unique_id=1527737420]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Props/bench/StaticBody3D" unique_id=1168783177]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+shape = SubResource("BoxShape3D_i6x1h")
+
+[node name="Cenji Dungeon10" parent="Props" unique_id=774722031 instance=ExtResource("16_ibpvb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2123597, 0, -6.837251)
+
+[node name="Cenji Dungeon11" parent="Props" unique_id=379521408 instance=ExtResource("16_ibpvb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0950267, 0, -6.837251)
+
+[node name="Lights" type="Node3D" parent="." unique_id=2067148149]
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Lights" unique_id=63697774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.295853, 1.19262, -6.708132)
+light_color = Color(1, 0.54901963, 0.14117648, 1)
+light_energy = 4.96
+omni_range = 9.0
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="Lights" unique_id=814883188]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1487195, 1.19262, -6.708132)
+light_color = Color(1, 0.54901963, 0.14117648, 1)
+light_energy = 5.119
+omni_range = 9.0

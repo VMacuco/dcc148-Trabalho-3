@@ -1,11 +1,13 @@
 [gd_scene format=3 uid="uid://be4xmhtjmwy2b"]
 
+[ext_resource type="Script" uid="uid://dcg6kik15fk32" path="res://levels/dungeon/dugeon_modules/door.gd" id="1_6vjlg"]
 [ext_resource type="PackedScene" uid="uid://44otmajvje5i" path="res://assets/models/environment/Modular Dungeon/MOD_06_Door_Closed.glb" id="1_m1uc5"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_h0jfm"]
 size = Vector3(2.4055939, 3.008545, 0.4102173)
 
 [node name="Door" type="Node3D" unique_id=1091888695]
+script = ExtResource("1_6vjlg")
 
 [node name="Body" type="AnimatableBody3D" parent="." unique_id=67985144]
 

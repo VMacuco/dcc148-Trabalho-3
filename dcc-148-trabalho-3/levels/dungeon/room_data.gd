@@ -11,15 +11,38 @@ extends Resource
 @export var door_slots: Array[Vector3i] = []
 @export var origin_offset := Vector3.ZERO 
 
+var _slots_cache: Array[Vector3i] = []
+var _slots_ready := false
+
+
+func is_valid_slot(s: Vector3i) -> bool:
+	if s.x < 0 or s.y < 0 or s.x >= size.x or s.y >= size.y:
+		return false
+	match s.z:
+		1: return s.y == 0
+		2: return s.x == size.x - 1
+		4: return s.y == size.y - 1
+		8: return s.x == 0
+	return false
 
 func get_door_slots() -> Array[Vector3i]:
-	if not door_slots.is_empty():
-		return door_slots
-	var out: Array[Vector3i] = []
-	for x in size.x:
-		out.append(Vector3i(x, 0, 1))
-		out.append(Vector3i(x, size.y - 1, 4))
-	for y in size.y:
-		out.append(Vector3i(0, y, 8))
-		out.append(Vector3i(size.x - 1, y, 2))
-	return out
+	if _slots_ready:
+		return _slots_cache
+	_slots_ready = true
+	for s in door_slots:
+		if is_valid_slot(s):
+			_slots_cache.append(s)
+		else:
+			push_warning("RoomData %s: porta %s fora do perímetro (tamanho %s), ignorada."
+				% [resource_path.get_file(), s, size])
+	if _slots_cache.is_empty():
+		if not door_slots.is_empty():
+			push_warning("RoomData %s: nenhuma porta válida; usando todo o perímetro."
+				% resource_path.get_file())
+		for x in size.x:
+			_slots_cache.append(Vector3i(x, 0, 1))
+			_slots_cache.append(Vector3i(x, size.y - 1, 4))
+		for y in size.y:
+			_slots_cache.append(Vector3i(0, y, 8))
+			_slots_cache.append(Vector3i(size.x - 1, y, 2))
+	return _slots_cache

@@ -8,12 +8,13 @@
 [ext_resource type="Resource" uid="uid://csft6104npggj" path="res://levels/dungeon/data/exit_room.tres" id="4_163mj"]
 [ext_resource type="PackedScene" uid="uid://5wuckexxmqp6" path="res://levels/dungeon/dugeon_modules/floor.tscn" id="5_163mj"]
 [ext_resource type="Resource" uid="uid://d2b3xxtrv2kkd" path="res://levels/dungeon/data/room_test.tres" id="7_5j6na"]
+[ext_resource type="Resource" uid="uid://qc584v7wyp1w" path="res://levels/dungeon/data/cells_room.tres" id="8_oxwre"]
 [ext_resource type="Resource" uid="uid://cbajoydgp76rh" path="res://levels/dungeon/data/spawn_room.tres" id="9_p5rux"]
 [ext_resource type="PackedScene" uid="uid://d1bpw78wwsox7" path="res://levels/dungeon/dugeon_modules/wall.tscn" id="10_rxwnx"]
 
 [resource]
 script = ExtResource("2_mcjkq")
-room_pool = Array[ExtResource("1_j05wt")]([ExtResource("7_5j6na")])
+room_pool = Array[ExtResource("1_j05wt")]([ExtResource("7_5j6na"), ExtResource("8_oxwre")])
 spawn_room = ExtResource("9_p5rux")
 exit_room = ExtResource("4_163mj")
 floor_scene = ExtResource("5_163mj")
@@ -21,6 +22,10 @@ ceiling_scene = ExtResource("2_oxwre")
 wall_scene = ExtResource("10_rxwnx")
 arch_wall_scene = ExtResource("1_bpmj3")
 door_scene = ExtResource("3_iuwhs")
+area = Vector2i(50, 50)
+min_rooms = 8
+max_rooms = 15
+extra_loops = 3
 floor_offset = Vector3(0, 0.125, 0)
 ceiling_offset = Vector3(0, 0.125, 0)
 wall_offset = Vector3(-2, 0, 0.25)
