@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="KitPiece" format=3 uid="uid://bmt4qfx2eb0xr"]
+
+[ext_resource type="Script" uid="uid://4wnlmhbxk57v" path="res://levels/dungeon/kit_piece.gd" id="1_7ah1d"]
+[ext_resource type="PackedScene" uid="uid://d3k0d83c1t6bx" path="res://levels/dungeon/dugeon_modules/ceiling.tscn" id="1_l1084"]
+
+[resource]
+script = ExtResource("1_7ah1d")
+scene = ExtResource("1_l1084")
+offset = Vector3(0, 0.125, 0)
+metadata/_custom_type_script = "uid://4wnlmhbxk57v"

@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://dljorc3c7630i" path="res://assets/models/environment/Modular Dungeon/MOD_05_Archway.glb" id="1_srtnl"]
 [ext_resource type="PackedScene" uid="uid://dqdyvkif30jmb" path="res://assets/models/environment/Modular Dungeon/PROP_06_WallTorch.glb" id="2_yv6hx"]
+[ext_resource type="Script" uid="uid://b7ln6ync4qfdc" path="res://levels/dungeon/light.gd" id="3_wq5uh"]
 [ext_resource type="PackedScene" uid="uid://g81jqjqsygyy" path="res://assets/models/environment/Modular Dungeon/MOD_09_Floor_Standard.glb" id="3_yv6hx"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ryepx"]
@@ -52,25 +53,65 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.5
 
 [node name="Lights" type="Node3D" parent="." unique_id=1174381765]
 
-[node name="OmniLight3D" type="OmniLight3D" parent="Lights" unique_id=1932438212]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7971449, 2.3973618, 0.707353)
+[node name="OmniLight3D5" type="OmniLight3D" parent="Lights" unique_id=1330754871]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7047738, 2.8754041, 0.707)
 light_color = Color(1, 0.54901963, 0.14117648, 1)
+light_energy = 2.5
+light_specular = 0.3
+shadow_enabled = true
+shadow_blur = 1.5
+distance_fade_enabled = true
+distance_fade_begin = 25.0
+distance_fade_shadow = 35.0
+distance_fade_length = 8.0
 omni_range = 9.0
+omni_attenuation = 1.2
+script = ExtResource("3_wq5uh")
 
-[node name="OmniLight3D2" type="OmniLight3D" parent="Lights" unique_id=1284022288]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5484724, 2.3973618, 0.707353)
+[node name="OmniLight3D6" type="OmniLight3D" parent="Lights" unique_id=1859891631]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5250384, 2.8590808, 0.707)
 light_color = Color(1, 0.54901963, 0.14117648, 1)
+light_energy = 2.5
+light_specular = 0.3
+shadow_enabled = true
+shadow_blur = 1.5
+distance_fade_enabled = true
+distance_fade_begin = 25.0
+distance_fade_shadow = 35.0
+distance_fade_length = 8.0
 omni_range = 9.0
+omni_attenuation = 1.2
+script = ExtResource("3_wq5uh")
 
-[node name="OmniLight3D3" type="OmniLight3D" parent="Lights" unique_id=1561115932]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5484724, 2.3973618, -0.7676722)
+[node name="OmniLight3D7" type="OmniLight3D" parent="Lights" unique_id=156320222]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7047738, 2.8754041, -0.7675984)
 light_color = Color(1, 0.54901963, 0.14117648, 1)
+light_energy = 2.5
+light_specular = 0.3
+shadow_enabled = true
+shadow_blur = 1.5
+distance_fade_enabled = true
+distance_fade_begin = 25.0
+distance_fade_shadow = 35.0
+distance_fade_length = 8.0
 omni_range = 9.0
+omni_attenuation = 1.2
+script = ExtResource("3_wq5uh")
 
-[node name="OmniLight3D4" type="OmniLight3D" parent="Lights" unique_id=1134893948]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7688348, 2.3973618, -0.7676722)
+[node name="OmniLight3D8" type="OmniLight3D" parent="Lights" unique_id=1454473759]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5250384, 2.8590808, -0.74425817)
 light_color = Color(1, 0.54901963, 0.14117648, 1)
+light_energy = 2.5
+light_specular = 0.3
+shadow_enabled = true
+shadow_blur = 1.5
+distance_fade_enabled = true
+distance_fade_begin = 25.0
+distance_fade_shadow = 35.0
+distance_fade_length = 8.0
 omni_range = 9.0
+omni_attenuation = 1.2
+script = ExtResource("3_wq5uh")
 
 [node name="ExitArea" type="Area3D" parent="." unique_id=1370550284]
 

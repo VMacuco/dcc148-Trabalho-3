@@ -6,11 +6,11 @@ extends Resource
 @export var exit_room: RoomData
 
 @export_group("Kit")
-@export var floor_scene: PackedScene
-@export var ceiling_scene: PackedScene
-@export var wall_scene: PackedScene
-@export var arch_wall_scene: PackedScene
-@export var door_scene: PackedScene
+@export var floor_pieces: Array[KitPiece] = []
+@export var ceiling_pieces: Array[KitPiece] = []
+@export var wall_pieces: Array[KitPiece] = []
+@export var arch_pieces: Array[KitPiece] = []
+@export var door_pieces: Array[KitPiece] = []
 
 @export_group("Grid")
 @export var unit_meters := 4.0
@@ -25,10 +25,3 @@ extends Resource
 @export_group("Mobs")
 @export var mob_scene: PackedScene
 @export var spawn_chance := 0.8
-
-@export_group("Correção de pivô (espaço local da peça)")
-@export var floor_offset := Vector3.ZERO
-@export var ceiling_offset := Vector3.ZERO
-@export var wall_offset := Vector3.ZERO
-@export var arch_offset := Vector3.ZERO
-@export var door_offset := Vector3.ZERO

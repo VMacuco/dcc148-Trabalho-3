@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://jd055mcp7rov"]
+
+[ext_resource type="PackedScene" uid="uid://c7w85oap3pgnp" path="res://assets/models/environment/Modular Dungeon/MOD_02_Wall_TorchMount.glb" id="1_nbs5i"]
+[ext_resource type="PackedScene" uid="uid://dqdyvkif30jmb" path="res://assets/models/environment/Modular Dungeon/PROP_06_WallTorch.glb" id="2_bjnhk"]
+[ext_resource type="Script" uid="uid://b7ln6ync4qfdc" path="res://levels/dungeon/light.gd" id="3_bjnhk"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_h0jfm"]
+size = Vector3(4, 4, 0.5)
+
+[node name="WallTorch" type="Node3D" unique_id=1941851881]
+
+[node name="Cenji Dungeon" parent="." unique_id=338242077 instance=ExtResource("1_nbs5i")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Cenji Dungeon" unique_id=1471818244]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cenji Dungeon/StaticBody3D" unique_id=1360921878]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 2, -0.25)
+shape = SubResource("BoxShape3D_h0jfm")
+
+[node name="Cenji Dungeon2" parent="." unique_id=1937784184 instance=ExtResource("2_bjnhk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.006895, 1.9154499, 0.09736955)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Cenji Dungeon2" unique_id=748528001]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4535041, 0.34434772)
+light_color = Color(1, 0.54901963, 0.14117648, 1)
+light_energy = 2.5
+light_specular = 0.3
+shadow_enabled = true
+shadow_blur = 1.5
+distance_fade_enabled = true
+distance_fade_begin = 25.0
+distance_fade_shadow = 35.0
+distance_fade_length = 8.0
+omni_range = 9.0
+omni_attenuation = 1.2
+script = ExtResource("3_bjnhk")

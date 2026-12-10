@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="KitPiece" format=3 uid="uid://dxn7le6oov0ri"]
+
+[ext_resource type="Script" uid="uid://4wnlmhbxk57v" path="res://levels/dungeon/kit_piece.gd" id="1_4rc60"]
+[ext_resource type="PackedScene" uid="uid://ccybvknb4ghdy" path="res://levels/dungeon/dugeon_modules/shatered_floor.tscn" id="1_7nx1b"]
+
+[resource]
+script = ExtResource("1_4rc60")
+scene = ExtResource("1_7nx1b")
+weight = 0.5
+offset = Vector3(-2, 0.125, 2)
+metadata/_custom_type_script = "uid://4wnlmhbxk57v"

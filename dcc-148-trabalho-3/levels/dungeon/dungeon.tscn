@@ -8,7 +8,10 @@
 geometry_parsed_geometry_type = 1
 
 [sub_resource type="Environment" id="Environment_drm44"]
-ambient_light_color = Color(1, 1, 1, 1)
+background_mode = 1
+ambient_light_color = Color(0.3372549, 0.3764706, 0.47843137, 1)
+ambient_light_energy = 0.5
+glow_enabled = true
 
 [node name="Dungeon" type="Node3D" unique_id=1736181632]
 
@@ -32,3 +35,10 @@ navigation_mesh = SubResource("NavigationMesh_h0jfm")
 environment = SubResource("Environment_drm44")
 script = ExtResource("3_drm44")
 generator = NodePath("../DungeonGenerator")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Camera3D" unique_id=317980354]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.13238525, 0)
+light_color = Color(0.46666667, 0.49411765, 0.57254905, 1)
+light_energy = 0.3
+light_specular = 0.0
+omni_range = 7.0

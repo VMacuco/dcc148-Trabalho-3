@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://ccybvknb4ghdy"]
+
+[ext_resource type="PackedScene" uid="uid://3xytbtf26pd6" path="res://assets/models/environment/Modular Dungeon/MOD_10_Floor_Cracked.glb" id="1_kkuev"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_h0jfm"]
+size = Vector3(4, 0.25, 4)
+
+[node name="ShateredFloor" type="Node3D" unique_id=511193180]
+
+[node name="Cenji Dungeon" parent="." unique_id=1999603680 instance=ExtResource("1_kkuev")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Cenji Dungeon" unique_id=495802490]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cenji Dungeon/StaticBody3D" unique_id=1856425843]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, -0.125, -2)
+shape = SubResource("BoxShape3D_h0jfm")

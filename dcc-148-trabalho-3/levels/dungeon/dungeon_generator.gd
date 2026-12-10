@@ -25,9 +25,11 @@ const DOOR_OPENS_FROM_NEGATIVE_Z := false
 @onready var _doors: Node3D = $Doors
 
 var layout: DungeonLayout
+var _kit_rng := RandomNumberGenerator.new()
 var used_seed := 0
 var _room_nodes: Array[Node3D] = []
 var _nav_debug: MeshInstance3D
+var _placed_at := {}   # KitPiece -> posições já usadas
 
 func _ready() -> void:
 	if generate_on_ready:
@@ -72,40 +74,50 @@ func get_player_spawn() -> Marker3D:
 
 # ---------- construção ----------
 func _build() -> void:
+	_placed_at.clear()
 	_report_kit()
+	_kit_rng.seed = hash([used_seed, "kit"])
 	var u := config.unit_meters
 
 	# 1. piso e teto em cada célula ocupada (sala ou corredor)
 	var tiles: Array = layout.room_of.keys() + layout.cells.keys()
 	for c: Vector2i in tiles:
 		var p := Vector3((c.x + 0.5) * u, 0.0, (c.y + 0.5) * u)
-		_place(config.floor_scene, _shell,
-			Transform3D(Basis(), p + Vector3(0.0, -0.125, 0.0)), config.floor_offset)
-		_place(config.ceiling_scene, _ceiling,
-			Transform3D(Basis(), p + Vector3(0.0, config.wall_height + 0.125, 0.0)), config.ceiling_offset)
+		_place(_pick(config.floor_pieces), _shell,
+			Transform3D(Basis(), p + Vector3(0.0, -0.125, 0.0)))
+		_place(_pick(config.ceiling_pieces), _ceiling,
+			Transform3D(Basis(), p + Vector3(0.0, config.wall_height + 0.125, 0.0)))
 
 	# 2. paredes nas arestas fechadas
 	for key in layout.wall_edges:
-		_place(config.wall_scene, _shell, _edge_transform(key), config.wall_offset)
+		var t := _edge_transform(key)
+		_place(_pick(config.wall_pieces, t.origin), _shell, _face_interior(key, t))
 
-		# 3. arcos e portas nas arestas de porta
+	# 3. arcos e portas nas arestas de porta
 	for key in layout.door_edge_list:
 		var t := _edge_transform(key)
-		_place(config.arch_wall_scene, _shell, t, config.arch_offset)
+		_place(_pick(config.arch_pieces), _shell, t)
 		# gira a porta 180° quando o lado que abre deve ficar do outro lado da aresta
 		var rotate_door: bool = layout.door_flip.get(key, false) != (not DOOR_OPENS_FROM_NEGATIVE_Z)
 		var tdoor := t
 		if rotate_door:
 			tdoor = Transform3D(t.basis * Basis(Vector3.UP, PI), t.origin)
-		var door := _place(config.door_scene, _doors, tdoor, config.door_offset)
+		var piece := _pick(config.door_pieces)
+		var door := _place(piece, _doors, tdoor)
 		if door:
-			_add_door_nav(door, t)
+			_add_door_nav(door, t, piece.offset)
 
-		# 4. salas (props, luzes, marcadores)
+	# 4. salas (props, luzes, marcadores)
 	_room_nodes.clear()
 	for id in layout.leaves.size():
 		var data := layout.room_data[id]
 		var rect := layout.room_rects[id]
+		if data.scene == null:
+			push_error("Sala %d sem cena: '%s' (spawn=%d, saída=%d)"
+				% [id, data.resource_path, layout.spawn_id, layout.exit_id])
+			_room_nodes.append(Node3D.new())
+			_rooms.add_child(_room_nodes[id])
+			continue
 		var room := data.scene.instantiate() as Node3D
 		_rooms.add_child(room)
 
@@ -125,13 +137,56 @@ func _build() -> void:
 		_room_nodes.append(room)
 
 
-func _place(scene: PackedScene, parent: Node3D, t: Transform3D, off := Vector3.ZERO) -> Node3D:
-	if scene == null:
+func _pick(pieces: Array[KitPiece], pos := Vector3.ZERO) -> KitPiece:
+	if pieces.is_empty():
 		return null
-	var n := scene.instantiate() as Node3D
-	n.transform = Transform3D(t.basis, t.origin + t.basis * off)
+	var weights := PackedFloat32Array()
+	for p in pieces:
+		var valid: bool = p != null and p.scene != null and _has_space(p, pos)
+		weights.append(p.weight if valid else 0.0)
+	var i := _kit_rng.rand_weighted(weights)
+	if i < 0:
+		return null
+	var piece := pieces[i]
+	if piece.min_spacing > 0.0:
+		if not _placed_at.has(piece):
+			_placed_at[piece] = []
+		_placed_at[piece].append(pos)
+	return piece
+
+
+func _has_space(piece: KitPiece, pos: Vector3) -> bool:
+	if piece.min_spacing <= 0.0:
+		return true
+	for other: Vector3 in _placed_at.get(piece, []):
+		if pos.distance_to(other) < piece.min_spacing:
+			return false
+	return true
+
+
+func _place(piece: KitPiece, parent: Node3D, t: Transform3D) -> Node3D:
+	if piece == null:
+		return null
+	var n := piece.scene.instantiate() as Node3D
+	n.transform = Transform3D(t.basis, t.origin + t.basis * piece.offset)
 	parent.add_child(n)
 	return n
+
+
+func _is_floor(c: Vector2i) -> bool:
+	return layout.room_of.has(c) or layout.cells.has(c)
+
+
+## Vira o +Z local da parede para o lado de dentro da dungeon.
+func _face_interior(key: Vector3i, t: Transform3D) -> Transform3D:
+	var a := Vector2i(key.x, key.y)
+	var b := a + (Vector2i(0, 1) if key.z == 4 else Vector2i(1, 0))
+	var flip := _is_floor(a) and not _is_floor(b)
+	if _is_floor(a) and _is_floor(b):
+		flip = _kit_rng.randf() < 0.5
+	if flip:
+		t.basis = t.basis * Basis(Vector3.UP, PI)
+	return t
 
 
 func _edge_transform(key: Vector3i) -> Transform3D:
@@ -181,26 +236,25 @@ func _bounds_of(node: Node3D) -> AABB:
 	return box
 
 func _report_kit() -> void:
-	## Só imprime. Copie o "deslocamento sugerido" para o dungeon_config.tres.
-	var pieces := [
-		["piso", config.floor_scene, false],
-		["teto", config.ceiling_scene, false],
-		["parede", config.wall_scene, true],
-		["arco", config.arch_wall_scene, true],
-		["porta", config.door_scene, true],
+	var groups := [
+		["piso", config.floor_pieces, false],
+		["teto", config.ceiling_pieces, false],
+		["parede", config.wall_pieces, true],
+		["arco", config.arch_pieces, true],
+		["porta", config.door_pieces, true],
 	]
-	for p in pieces:
-		var scene := p[1] as PackedScene
-		if scene == null:
-			continue
-		var root := scene.instantiate() as Node3D
-		add_child(root)
-		var box := _bounds_of(root)
-		var c := box.get_center()
-		var y := -box.position.y if p[2] else -c.y
-		print("[kit] %s: pos=%s size=%s  ->  deslocamento sugerido = (%.3f, %.3f, %.3f)"
-			% [p[0], box.position, box.size, -c.x, y, -c.z])
-		root.queue_free()
+	for g in groups:
+		for piece: KitPiece in g[1]:
+			if piece == null or piece.scene == null:
+				continue
+			var root := piece.scene.instantiate() as Node3D
+			add_child(root)
+			var box := _bounds_of(root)
+			var c := box.get_center()
+			var y := -box.position.y if g[2] else -c.y
+			print("[kit] %s %s: deslocamento sugerido = (%.3f, %.3f, %.3f)"
+				% [g[0], piece.scene.resource_path.get_file(), -c.x, y, -c.z])
+			root.queue_free()
 	
 
 func _update_navmesh_debug() -> void:
@@ -236,7 +290,7 @@ func _update_navmesh_debug() -> void:
 	_nav_debug.position.y = 0.05
 	_nav_region.add_child(_nav_debug)
 
-func _add_door_nav(door: Node3D, t: Transform3D) -> void:
+func _add_door_nav(door: Node3D, t: Transform3D, door_offset: Vector3) -> void:
 	var u := config.unit_meters
 	var h := DOOR_BLOCK_THICKNESS * 0.5
 
@@ -257,7 +311,7 @@ func _add_door_nav(door: Node3D, t: Transform3D) -> void:
 	link.name = "NavLink"
 	link.bidirectional = false
 	link.navigation_layers = DOOR_NAV_LAYER
-	link.position = -config.door_offset          # desfaz a correção de pivô da porta
+	link.position = -door_offset         # desfaz a correção de pivô da porta
 	link.start_position = Vector3(0.0, 0.0, s * DOOR_LINK_DISTANCE)
 	link.end_position = Vector3(0.0, 0.0, -s * DOOR_LINK_DISTANCE)
 	door.add_child(link)

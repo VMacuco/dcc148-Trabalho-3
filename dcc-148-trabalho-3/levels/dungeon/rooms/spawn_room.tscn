@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://djh7v6pde8c6d" path="res://assets/models/environment/Modular Dungeon/PROP_07_Brazier.glb" id="4_djeaf"]
 [ext_resource type="PackedScene" uid="uid://g81jqjqsygyy" path="res://assets/models/environment/Modular Dungeon/MOD_09_Floor_Standard.glb" id="5_82jnn"]
+[ext_resource type="Script" uid="uid://b7ln6ync4qfdc" path="res://levels/dungeon/light.gd" id="5_iu6q0"]
 [ext_resource type="PackedScene" uid="uid://c385xp8y1op55" path="res://assets/models/environment/Modular Dungeon/PROP_10_IronCage.glb" id="5_uihi8"]
 [ext_resource type="PackedScene" uid="uid://cog3dqs1gq0vc" path="res://assets/models/environment/Modular Dungeon/PROP_14_Skull.glb" id="6_jqlwf"]
 [ext_resource type="PackedScene" uid="uid://b4rbvwx503mny" path="res://assets/models/environment/Modular Dungeon/PROP_12_BonePile.glb" id="7_dwvad"]
@@ -52,10 +53,19 @@ shape = SubResource("CylinderShape3D_ryepx")
 [node name="Light" type="Node3D" parent="." unique_id=248949085]
 
 [node name="OmniLight3D" type="OmniLight3D" parent="Light" unique_id=554627577]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.234987, 1.010486, 2.3510165)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.234987, 1.9255527, 2.3510165)
 light_color = Color(1, 0.54901963, 0.14117648, 1)
-light_energy = 6.228
+light_energy = 4.0
+light_specular = 0.3
+shadow_enabled = true
+shadow_blur = 1.5
+distance_fade_enabled = true
+distance_fade_begin = 25.0
+distance_fade_shadow = 35.0
+distance_fade_length = 8.0
 omni_range = 9.0
+omni_attenuation = 1.2
+script = ExtResource("5_iu6q0")
 
 [node name="EditorGuide" type="Node3D" parent="." unique_id=731849347]
 
