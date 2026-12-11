@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="RoomData" format=3 uid="uid://b4iul6uh2dn2f"]
+
+[ext_resource type="PackedScene" uid="uid://blchx8s4qran1" path="res://levels/dungeon/rooms/room_solitary.tscn" id="1_8b2rg"]
+[ext_resource type="Script" uid="uid://0ol3qwkw68gj" path="res://levels/dungeon/room_data.gd" id="1_sofnn"]
+
+[resource]
+script = ExtResource("1_sofnn")
+scene = ExtResource("1_8b2rg")
+door_slots = Array[Vector3i]([Vector3i(1, 1, 2)])
+metadata/_custom_type_script = "uid://0ol3qwkw68gj"

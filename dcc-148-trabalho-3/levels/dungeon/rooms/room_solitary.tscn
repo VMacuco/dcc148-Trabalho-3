@@ -1,0 +1,118 @@
+[gd_scene format=3 uid="uid://blchx8s4qran1"]
+
+[ext_resource type="PackedScene" uid="uid://g81jqjqsygyy" path="res://assets/models/environment/Modular Dungeon/MOD_09_Floor_Standard.glb" id="1_w1151"]
+[ext_resource type="PackedScene" uid="uid://c385xp8y1op55" path="res://assets/models/environment/Modular Dungeon/PROP_10_IronCage.glb" id="2_21jbe"]
+[ext_resource type="PackedScene" uid="uid://brsx6rwhbwfay" path="res://assets/models/environment/Modular Dungeon/PROP_13_SkeletonRemains.glb" id="3_ka6bj"]
+[ext_resource type="PackedScene" uid="uid://dy2130rupxw4k" path="res://assets/models/environment/Modular Dungeon/PROP_01_WoodenCrate.glb" id="4_xx3mi"]
+[ext_resource type="PackedScene" uid="uid://dp63tkukgrbta" path="res://assets/models/environment/Modular Dungeon/PROP_03_SackPile.glb" id="5_r47xx"]
+[ext_resource type="PackedScene" uid="uid://djh7v6pde8c6d" path="res://assets/models/environment/Modular Dungeon/PROP_07_Brazier.glb" id="6_1aly3"]
+[ext_resource type="Script" uid="uid://b7ln6ync4qfdc" path="res://levels/dungeon/light.gd" id="7_cvwws"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_h0jfm"]
+size = Vector3(2.2, 2.5, 2.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ryepx"]
+size = Vector3(1.5, 1.5, 1.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3pm27"]
+size = Vector3(1.2, 0.75, 1.2)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_h0jfm"]
+height = 1.0
+radius = 0.6
+
+[node name="RoomSolitary" type="Node3D" unique_id=1442805410]
+
+[node name="EditorGuide" type="Node3D" parent="." unique_id=1970498561]
+
+[node name="Cenji Dungeon8" parent="EditorGuide" unique_id=1142184046 instance=ExtResource("1_w1151")]
+
+[node name="Cenji Dungeon9" parent="EditorGuide" unique_id=1732325277 instance=ExtResource("1_w1151")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.000539, 0, 0)
+
+[node name="Cenji Dungeon10" parent="EditorGuide" unique_id=372007321 instance=ExtResource("1_w1151")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4)
+
+[node name="Cenji Dungeon11" parent="EditorGuide" unique_id=687949756 instance=ExtResource("1_w1151")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 4)
+
+[node name="Props" type="Node3D" parent="." unique_id=764157783]
+
+[node name="Cenji Dungeon27" parent="Props" unique_id=1465066115 instance=ExtResource("2_21jbe")]
+transform = Transform3D(0.4511844, 0, 0.8924308, 0, 1, 0, -0.8924308, 0, 0.4511844, 0, 0, 0)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Props/Cenji Dungeon27" unique_id=1585606912]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Props/Cenji Dungeon27/StaticBody3D" unique_id=831240592]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+shape = SubResource("BoxShape3D_h0jfm")
+
+[node name="Cenji Dungeon30" parent="Props/Cenji Dungeon27" unique_id=1215180323 instance=ExtResource("3_ka6bj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35914946, 0.09138811)
+
+[node name="Cenji Dungeon18" parent="Props" unique_id=1406174468 instance=ExtResource("4_xx3mi")]
+transform = Transform3D(0.7574345, 0, -0.6529112, 0, 1, 0, 0.6529112, 0, 0.7574345, 1.9334531, 0, -3.0133157)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Props/Cenji Dungeon18" unique_id=1398081502]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Props/Cenji Dungeon18/StaticBody3D" unique_id=338100464]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+shape = SubResource("BoxShape3D_ryepx")
+
+[node name="Cenji Dungeon19" parent="Props" unique_id=1149216622 instance=ExtResource("4_xx3mi")]
+transform = Transform3D(0.9976057, 0, -0.069158345, 0, 1, 0, 0.069158345, 0, 0.9976057, 3.0051775, 0, -2.164688)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Props/Cenji Dungeon19" unique_id=2010717726]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Props/Cenji Dungeon19/StaticBody3D" unique_id=1824194179]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+shape = SubResource("BoxShape3D_ryepx")
+
+[node name="Cenji Dungeon20" parent="Props" unique_id=617263177 instance=ExtResource("4_xx3mi")]
+transform = Transform3D(0.5044473, 0, -0.8634425, 0, 1, 0, 0.8634425, 0, 0.5044473, 2.5922632, 1.1551211, -2.799291)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Props/Cenji Dungeon20" unique_id=1768229011]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Props/Cenji Dungeon20/StaticBody3D" unique_id=536232024]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+shape = SubResource("BoxShape3D_ryepx")
+
+[node name="Cenji Dungeon21" parent="Props" unique_id=2086577240 instance=ExtResource("5_r47xx")]
+transform = Transform3D(0.7382838, 0, 0.6744902, 0, 1, 0, -0.6744902, 0, 0.7382838, -3.2571177, 0, -3.0401554)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Props/Cenji Dungeon21" unique_id=1214382561]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Props/Cenji Dungeon21/StaticBody3D" unique_id=275934986]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.375, 0)
+shape = SubResource("BoxShape3D_3pm27")
+
+[node name="Cenji Dungeon24" parent="Props" unique_id=774722031 instance=ExtResource("6_1aly3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.815187, 0, 2.8814223)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Props/Cenji Dungeon24" unique_id=61185710]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Props/Cenji Dungeon24/StaticBody3D" unique_id=1627992831]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("CylinderShape3D_h0jfm")
+
+[node name="MobSpawns" type="Node3D" parent="." unique_id=1205485236]
+
+[node name="Marker3D" type="Marker3D" parent="MobSpawns" unique_id=1830348797]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.7054207, 1, -0.19756687)
+
+[node name="Lights" type="Node3D" parent="." unique_id=942687534]
+
+[node name="OmniLight3D3" type="OmniLight3D" parent="Lights" unique_id=893288975]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.7665062, 1.6838788, 2.8817198)
+light_color = Color(1, 0.54901963, 0.14117648, 1)
+light_energy = 4.0
+light_specular = 0.3
+shadow_enabled = true
+shadow_blur = 1.5
+distance_fade_enabled = true
+distance_fade_begin = 25.0
+distance_fade_shadow = 35.0
+distance_fade_length = 8.0
+omni_range = 9.0
+omni_attenuation = 1.2
+script = ExtResource("7_cvwws")

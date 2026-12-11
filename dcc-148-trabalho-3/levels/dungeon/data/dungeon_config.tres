@@ -8,17 +8,19 @@
 [ext_resource type="Resource" uid="uid://csft6104npggj" path="res://levels/dungeon/data/exit_room.tres" id="4_163mj"]
 [ext_resource type="Resource" uid="uid://cr4uouwefod4c" path="res://levels/dungeon/data/kit_pieces/door_piece.tres" id="4_hjg3l"]
 [ext_resource type="Resource" uid="uid://dvodxt5r3es7h" path="res://levels/dungeon/data/kit_pieces/floor_piece.tres" id="6_e4x5i"]
-[ext_resource type="Resource" uid="uid://d2b3xxtrv2kkd" path="res://levels/dungeon/data/room_test.tres" id="7_5j6na"]
 [ext_resource type="Resource" uid="uid://dxn7le6oov0ri" path="res://levels/dungeon/data/kit_pieces/shatered_floor_piece.tres" id="7_agpy6"]
 [ext_resource type="Resource" uid="uid://qc584v7wyp1w" path="res://levels/dungeon/data/cells_room.tres" id="8_oxwre"]
 [ext_resource type="Resource" uid="uid://cwg8kwm65seuv" path="res://levels/dungeon/data/broken_portal_room.tres" id="9_iuwhs"]
 [ext_resource type="Resource" uid="uid://cbajoydgp76rh" path="res://levels/dungeon/data/spawn_room.tres" id="9_p5rux"]
+[ext_resource type="Resource" uid="uid://dlyq3p0c4oohh" path="res://levels/dungeon/data/tables_room.tres" id="12_p5rux"]
+[ext_resource type="Resource" uid="uid://b4iul6uh2dn2f" path="res://levels/dungeon/data/room_solytary.tres" id="13_e4x5i"]
+[ext_resource type="Resource" uid="uid://b207ks41mg61d" path="res://levels/dungeon/data/room_ossuary.tres" id="13_hjg3l"]
 [ext_resource type="Resource" uid="uid://cwoejdjvt2vwj" path="res://levels/dungeon/data/kit_pieces/wall_piece.tres" id="14_8u65d"]
 [ext_resource type="Resource" uid="uid://cst4xfgnl3smh" path="res://levels/dungeon/data/kit_pieces/wall_torch_piece.tres" id="15_rt2m6"]
 
 [resource]
 script = ExtResource("2_mcjkq")
-room_pool = Array[ExtResource("1_j05wt")]([ExtResource("9_iuwhs"), ExtResource("8_oxwre"), ExtResource("7_5j6na")])
+room_pool = Array[ExtResource("1_j05wt")]([ExtResource("13_hjg3l"), ExtResource("9_iuwhs"), ExtResource("8_oxwre"), ExtResource("12_p5rux"), ExtResource("13_e4x5i")])
 spawn_room = ExtResource("9_p5rux")
 exit_room = ExtResource("4_163mj")
 floor_pieces = Array[ExtResource("1_rsplj")]([ExtResource("6_e4x5i"), ExtResource("7_agpy6")])
