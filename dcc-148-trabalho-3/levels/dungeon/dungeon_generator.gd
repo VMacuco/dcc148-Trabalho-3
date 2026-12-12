@@ -61,7 +61,7 @@ func generate(requested_seed: int = -1) -> void:
 	await get_tree().physics_frame
 	for id in layout.leaves.size():
 		if id != layout.spawn_id and id != layout.exit_id:
-			_spawn_mobs(_room_nodes[id])
+			_spawn_mobs()
 	dungeon_generated.emit()
 
 
@@ -201,14 +201,42 @@ func _edge_transform(key: Vector3i) -> Transform3D:
 	return Transform3D(rot, Vector3(center.x, 0.0, center.y))
 
 
-func _spawn_mobs(room: Node3D) -> void:
-	if config.mob_scene == null or not room.has_node("MobSpawns"):
+func _spawn_mobs() -> void:
+	if config.mob_scene == null:
 		return
-	for marker in room.get_node("MobSpawns").get_children():
-		if layout.rng.randf() < config.spawn_chance:
-			var mob := config.mob_scene.instantiate() as Node3D
-			marker.add_child(mob)
-			mob.global_position = marker.global_position
+	# todos os marcadores das salas comuns
+	var candidates: Array = []   # [id, marker]
+	for id in layout.leaves.size():
+		if id == layout.spawn_id or id == layout.exit_id:
+			continue
+		var spawns := _room_nodes[id].get_node_or_null("MobSpawns")
+		if spawns == null:
+			continue
+		for marker in spawns.get_children():
+			candidates.append([id, marker])
+
+	# embaralha com o rng do layout (mesma seed = mesma dungeon)
+	for i in range(candidates.size() - 1, 0, -1):
+		var j := layout.rng.randi_range(0, i)
+		var tmp = candidates[i]
+		candidates[i] = candidates[j]
+		candidates[j] = tmp
+
+	var per_room := {}
+	var total := 0
+	for c in candidates:
+		if total >= config.mob_budget:
+			break
+		var id: int = c[0]
+		if per_room.get(id, 0) >= config.max_mobs_per_room:
+			continue
+		per_room[id] = per_room.get(id, 0) + 1
+		var marker := c[1] as Marker3D
+		var mob := config.mob_scene.instantiate() as Node3D
+		marker.add_child(mob)
+		mob.global_position = marker.global_position
+		total += 1
+	print("Mobs: %d de %d marcadores (orçamento %d)" % [total, candidates.size(), config.mob_budget])
 
 
 func _clear() -> void:

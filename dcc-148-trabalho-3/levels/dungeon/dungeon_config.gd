@@ -24,4 +24,5 @@ extends Resource
 
 @export_group("Mobs")
 @export var mob_scene: PackedScene
-@export var spawn_chance := 0.8
+@export var mob_budget := 12
+@export var max_mob_per_room := 3
