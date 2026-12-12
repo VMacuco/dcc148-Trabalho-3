@@ -30,7 +30,7 @@ func _process(delta: float) -> void:
 		return
 	if _regen_cd > 0.0:
 		_regen_cd -= delta
-	elif MP < MAX_MP:
+	elif MP < MAX_MP and not is_blocking:   # escudo ativo não regenera
 		MP = minf(MAX_MP, MP + MP_REGEN * delta)
 		mp_changed.emit(MP, MAX_MP)
 

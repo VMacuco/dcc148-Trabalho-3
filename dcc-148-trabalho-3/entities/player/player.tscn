@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dm4yajknl73lo"]
 
 [ext_resource type="Script" uid="uid://qbroqkkjptm6" path="res://entities/player/player.gd" id="1_abrql"]
+[ext_resource type="PackedScene" uid="uid://b7r3u1qsnjxgg" path="res://assets/models/Espada PS1/Espada PS1.fbx" id="2_bls4j"]
 [ext_resource type="Script" uid="uid://d27r5lhrl2838" path="res://comom/Collisions/hitbox.gd" id="2_sglur"]
 [ext_resource type="Script" uid="uid://bnnmeim312atm" path="res://entities/player/hurtbox.gd" id="3_sglur"]
 
@@ -33,6 +34,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
 environment = SubResource("Environment_bls4j")
 
 [node name="SwordPivot" type="Node3D" parent="Head" unique_id=510171910]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.25, -0.4, -0.4)
+
+[node name="Espada PS1" parent="Head/SwordPivot" unique_id=188838417 instance=ExtResource("2_bls4j")]
+transform = Transform3D(4.371139e-08, -3.821371e-15, 1, -8.742278e-08, -1, 0, 1, -8.742278e-08, -4.371139e-08, 0, 0.9, 0)
 
 [node name="HitBox" type="Area3D" parent="Head" unique_id=1427796694]
 collision_layer = 16

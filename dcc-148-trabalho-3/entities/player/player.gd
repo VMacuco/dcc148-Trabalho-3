@@ -24,6 +24,10 @@ const NOISE_RUN := 0.7
 const NOISE_CROUCH := 0.2
 const NOISE_STEP_INTERVAL := 0.5
 
+# --- Escudo ---
+const SHIELD_FX := preload("res://addons/emberset/effects/shield/bubble_shock.tscn")
+const BLOCK_RAISE_TIME := 0.2   ## segundos segurando o botão até o escudo ativar
+
 # --- Espada: 1d8+5 ---
 @export_group("Espada")
 @export var sword_instances := 1
@@ -32,6 +36,10 @@ const NOISE_STEP_INTERVAL := 0.5
 @export var attack_cooldown := 0.6
 @export var swing_time := 0.2
 @export var recover_time := 0.25
+
+@export_group("Escudo")
+@export var shield_size := 1.8      ## tamanho da bolha
+@export var shield_height := 1.2    ## altura do centro, a partir dos pés
 
 @export_group("Magia")
 @export var fireball_cost := 5.0
@@ -42,6 +50,8 @@ var _fireball_cd := 0.0
 var _crouching := false
 var _step_timer := 0.0
 var _block_noise_sent := false
+var _block_time := 0.0
+var _shield                     ## efeito ativo (null = abaixado)
 var _bob_time := 0.0
 var _sword_tween: Tween
 var _sword_rest_pos: Vector3
@@ -65,6 +75,7 @@ func _ready() -> void:
 	_hitbox.end_attack()
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	PlayerManager.died.connect(_on_died)
+	_create_crosshair()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -90,7 +101,7 @@ func _physics_process(delta: float) -> void:
 	_attack_cd = maxf(0.0, _attack_cd - delta)
 	_fireball_cd = maxf(0.0, _fireball_cd - delta)
 
-	_update_block()
+	_update_block(delta)
 	_update_movement(delta)
 	_update_actions()
 	_update_noise(delta)
@@ -102,7 +113,7 @@ func _physics_process(delta: float) -> void:
 func _process(delta: float) -> void:
 	# Espada flutuando (idle). Só mexe em position.y; o golpe usa rotation.
 	_bob_time += delta
-	_sword_pivot.position.y = _sword_rest_pos.y + sin(_bob_time * 2.0) * 0.04
+	_sword_pivot.position.y = _sword_rest_pos.y + sin(_bob_time * 1.5) * 0.008
 
 
 # ---------------------------------------------------------------- Movimento
@@ -137,11 +148,34 @@ func _update_actions() -> void:
 		_try_fireball()
 
 
-func _update_block() -> void:
-	var wants := Input.is_action_pressed("block")
-	if wants and not PlayerManager.is_blocking:
+func _update_block(delta: float) -> void:
+	# Sem PM para pagar um golpe, o escudo não sobe (e cai se já estiver ativo).
+	var wants := Input.is_action_pressed("block") \
+			and PlayerManager.MP >= DamageApplier.BLOCK_MP_COST
+	_block_time = _block_time + delta if wants else 0.0
+	var active := wants and _block_time >= BLOCK_RAISE_TIME
+
+	if active and _shield == null:
+		_raise_shield()
 		noise_emitted.emit(NOISE_BLOCK, global_position)
-	PlayerManager.is_blocking = wants
+	elif not active and _shield != null:
+		_lower_shield()
+	PlayerManager.is_blocking = active
+
+
+func _raise_shield() -> void:
+	_shield = SHIELD_FX.instantiate()
+	_shield.size = shield_size          # antes do add_child
+	_shield.auto_free = true            # se apaga sozinho depois do stop()
+	_shield.position.y = shield_height
+	add_child(_shield)
+
+
+func _lower_shield() -> void:
+	if _shield == null:
+		return
+	_shield.stop()
+	_shield = null
 
 
 func _try_attack() -> void:
@@ -170,9 +204,56 @@ func _try_fireball() -> void:
 	noise_emitted.emit(NOISE_FIREBALL, global_position)
 
 	var forward := -_camera.global_basis.z
+	var center := _camera.global_position + forward
+	var origin := center \
+			+ _camera.global_basis.x * 0.4 \
+			- _camera.global_basis.y * 0.2
+
+	# Parede à direita: sai do meio da tela.
+	# A folga de 0.3 é o raio da bola (HIT_RADIUS).
+	if _is_blocked(origin + _camera.global_basis.x * 0.3):
+		origin = center
+		# De cara na parede: sai da própria câmera para não atravessar.
+		if _is_blocked(center):
+			origin = _camera.global_position
+
 	var fireball := Fireball.new()
-	fireball.setup(_camera.global_position + forward, forward, self)
+	fireball.setup(origin, _aim_point() - origin, self)
 	get_tree().current_scene.add_child(fireball)
+
+
+## Há parede entre a câmera e esse ponto?
+func _is_blocked(point: Vector3) -> bool:
+	var query := PhysicsRayQueryParameters3D.create(
+			_camera.global_position, point, 1, [get_rid()])
+	return not get_world_3d().direct_space_state.intersect_ray(query).is_empty()
+
+
+## Ponto do mundo que está no centro da tela.
+func _aim_point() -> Vector3:
+	var from := _camera.global_position
+	var forward := -_camera.global_basis.z
+	var far := from + forward * 40.0
+	var query := PhysicsRayQueryParameters3D.create(from, far, 1, [get_rid()])
+	var hit := get_world_3d().direct_space_state.intersect_ray(query)
+	# Alvo muito perto faria a bola sair de lado.
+	if hit and from.distance_to(hit.position) > 2.0:
+		return hit.position
+	return far
+
+
+func _create_crosshair() -> void:
+	var layer := CanvasLayer.new()
+	var dot := ColorRect.new()
+	dot.color = Color(1, 1, 1, 0.8)
+	dot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	dot.set_anchors_preset(Control.PRESET_CENTER)
+	dot.offset_left = -2
+	dot.offset_top = -2
+	dot.offset_right = 2
+	dot.offset_bottom = 2
+	layer.add_child(dot)
+	add_child(layer)
 
 
 # ---------------------------------------------------------------- Ruído
@@ -205,6 +286,7 @@ func take_damage(amount: float, _source: Node = null) -> void:
 func _on_died() -> void:
 	velocity = Vector3.ZERO
 	_hitbox.end_attack()
+	_lower_shield()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 
