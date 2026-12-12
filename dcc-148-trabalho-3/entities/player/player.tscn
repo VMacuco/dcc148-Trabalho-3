@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://dm4yajknl73lo"]
+
+[ext_resource type="Script" uid="uid://qbroqkkjptm6" path="res://entities/player/player.gd" id="1_abrql"]
+[ext_resource type="Script" uid="uid://d27r5lhrl2838" path="res://comom/Collisions/hitbox.gd" id="2_sglur"]
+[ext_resource type="Script" uid="uid://bnnmeim312atm" path="res://entities/player/hurtbox.gd" id="3_sglur"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_sglur"]
+height = 2.2
+
+[sub_resource type="Environment" id="Environment_bls4j"]
+background_mode = 1
+ambient_light_color = Color(0.3372549, 0.3764706, 0.47843137, 1)
+ambient_light_energy = 0.5
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_w7mgy"]
+size = Vector3(1.5, 1, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4e15o"]
+size = Vector3(1.5, 2.2, 1.5)
+
+[node name="Player" type="CharacterBody3D" unique_id=1039223310]
+script = ExtResource("1_abrql")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=728833878]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+shape = SubResource("CapsuleShape3D_sglur")
+
+[node name="Head" type="Node3D" parent="." unique_id=1835456493]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Head" unique_id=2110853378]
+environment = SubResource("Environment_bls4j")
+
+[node name="SwordPivot" type="Node3D" parent="Head" unique_id=510171910]
+
+[node name="HitBox" type="Area3D" parent="Head" unique_id=1427796694]
+collision_layer = 16
+collision_mask = 128
+script = ExtResource("2_sglur")
+metadata/_custom_type_script = "uid://d27r5lhrl2838"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Head/HitBox" unique_id=1418635002]
+shape = SubResource("BoxShape3D_w7mgy")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Head" unique_id=1959354087]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4000001, 0)
+light_color = Color(0.46666667, 0.49411765, 0.57254905, 1)
+light_energy = 0.3
+light_specular = 0.0
+omni_range = 7.0
+
+[node name="HurtBox" type="Area3D" parent="." unique_id=363067504]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+collision_layer = 32
+collision_mask = 0
+script = ExtResource("3_sglur")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HurtBox" unique_id=1561023575]
+shape = SubResource("BoxShape3D_4e15o")

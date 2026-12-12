@@ -2,16 +2,10 @@
 
 [ext_resource type="Script" uid="uid://cewhljtddniyo" path="res://levels/dungeon/dungeon_generator.gd" id="1_b571b"]
 [ext_resource type="Resource" uid="uid://c82yxlgi6fhim" path="res://levels/dungeon/data/dungeon_config.tres" id="2_eu48m"]
-[ext_resource type="Script" uid="uid://dc01vhpfxtq7q" path="res://levels/dungeon/debug_fly_cam.gd" id="3_drm44"]
+[ext_resource type="PackedScene" uid="uid://dm4yajknl73lo" path="res://entities/player/player.tscn" id="4_lgh4v"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_h0jfm"]
 geometry_parsed_geometry_type = 1
-
-[sub_resource type="Environment" id="Environment_drm44"]
-background_mode = 1
-ambient_light_color = Color(0.3372549, 0.3764706, 0.47843137, 1)
-ambient_light_energy = 0.5
-glow_enabled = true
 
 [node name="Dungeon" type="Node3D" unique_id=1736181632]
 
@@ -30,14 +24,4 @@ navigation_mesh = SubResource("NavigationMesh_h0jfm")
 
 [node name="Doors" type="Node3D" parent="DungeonGenerator" unique_id=198850983]
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=1851481764 node_paths=PackedStringArray("generator")]
-environment = SubResource("Environment_drm44")
-script = ExtResource("3_drm44")
-generator = NodePath("../DungeonGenerator")
-
-[node name="OmniLight3D" type="OmniLight3D" parent="Camera3D" unique_id=317980354]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.13238525, 0)
-light_color = Color(0.46666667, 0.49411765, 0.57254905, 1)
-light_energy = 0.3
-light_specular = 0.0
-omni_range = 7.0
+[node name="Player" parent="." unique_id=1039223310 instance=ExtResource("4_lgh4v")]
