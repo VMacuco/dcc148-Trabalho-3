@@ -46,32 +46,31 @@ func _physics_process(delta: float) -> void:
 	_cast.force_shapecast_update()
 
 	if _cast.is_colliding():
+		# Guarda o ponto e a normal antes de mover a bola.
+		var point := _cast.get_collision_point(0)
+		var normal := _cast.get_collision_normal(0)
 		global_position += _direction * step * _cast.get_closest_collision_safe_fraction()
-		_explode()
+		_explode(point, normal)
 		return
 
 	global_position += _direction * step
 	_life -= delta
 	if _life <= 0.0:
-		_explode()
+		_explode(global_position, Vector3.UP)
 
 
-func _explode() -> void:
+func _explode(point: Vector3, normal: Vector3) -> void:
 	var source: Node = _source if is_instance_valid(_source) else null
 	DamageApplier.apply_area(get_world_3d(), global_position, BLAST_RADIUS,
 			DICE, SIDES, MOB_HURTBOX_MASK, source)
-	_spawn_blast()
+	_spawn_blast(point, normal)
 	set_physics_process(false)
 	queue_free()
 
 
-## O efeito fica em pé no chão, então procura o piso abaixo do impacto.
-func _spawn_blast() -> void:
-	var query := PhysicsRayQueryParameters3D.create(
-			global_position, global_position + Vector3.DOWN * 6.0, WORLD_MASK)
-	var hit := get_world_3d().direct_space_state.intersect_ray(query)
-
+## O "cima" do efeito aponta para fora da superfície atingida.
+func _spawn_blast(point: Vector3, normal: Vector3) -> void:
 	var fx = BLAST_FX.instantiate()
 	fx.auto_free = true
-	fx.position = hit.position if hit else global_position
+	fx.transform = Transform3D(Basis(Quaternion(Vector3.UP, normal)), point)
 	get_tree().current_scene.add_child(fx)
