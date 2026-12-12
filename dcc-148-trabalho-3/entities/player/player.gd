@@ -34,7 +34,6 @@ const NOISE_STEP_INTERVAL := 0.5
 @export var recover_time := 0.25
 
 @export_group("Magia")
-@export var fireball_scene: PackedScene
 @export var fireball_cost := 5.0
 @export var fireball_cooldown := 1.0
 
@@ -93,7 +92,7 @@ func _physics_process(delta: float) -> void:
 
 	_update_block()
 	_update_movement(delta)
-#	_update_actions()
+	_update_actions()
 	_update_noise(delta)
 
 	var target_y := CROUCH_HEAD_Y if _crouching else STAND_HEAD_Y
@@ -131,11 +130,11 @@ func _update_movement(delta: float) -> void:
 
 # ---------------------------------------------------------------- Ações
 
-#func _update_actions() -> void:
-	#if Input.is_action_just_pressed("attack"):
-		#_try_attack()
-	#if Input.is_action_just_pressed("fireball"):
-		#_try_fireball()
+func _update_actions() -> void:
+	if Input.is_action_just_pressed("attack"):
+		_try_attack()
+	if Input.is_action_just_pressed("fireball"):
+		_try_fireball()
 
 
 func _update_block() -> void:
@@ -162,18 +161,18 @@ func _try_attack() -> void:
 			Vector3.ZERO, recover_time)
 
 
-#func _try_fireball() -> void:
-	#if _fireball_cd > 0.0 or fireball_scene == null:
-		#return
-	#if not PlayerManager.spend_mp(fireball_cost):
-		#return
-	#_fireball_cd = fireball_cooldown
-	#noise_emitted.emit(NOISE_FIREBALL, global_position)
-#
-	#var fb := fireball_scene.instantiate() as Fireball
-	#get_tree().current_scene.add_child(fb)
-	#fb.global_position = _camera.global_position - _camera.global_basis.z * 1.0
-	#fb.setup(-_camera.global_basis.z, self)
+func _try_fireball() -> void:
+	if _fireball_cd > 0.0 or PlayerManager.is_blocking:
+		return
+	if not PlayerManager.spend_mp(fireball_cost):
+		return
+	_fireball_cd = fireball_cooldown
+	noise_emitted.emit(NOISE_FIREBALL, global_position)
+
+	var forward := -_camera.global_basis.z
+	var fireball := Fireball.new()
+	fireball.setup(_camera.global_position + forward, forward, self)
+	get_tree().current_scene.add_child(fireball)
 
 
 # ---------------------------------------------------------------- Ruído

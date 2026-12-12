@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://bnnmeim312atm" path="res://entities/player/hurtbox.gd" id="3_sglur"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_sglur"]
+margin = 0.0
 height = 2.2
 
 [sub_resource type="Environment" id="Environment_bls4j"]
