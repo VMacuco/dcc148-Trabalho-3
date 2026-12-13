@@ -16,6 +16,7 @@
 [ext_resource type="PackedScene" uid="uid://dy2130rupxw4k" path="res://assets/models/environment/Modular Dungeon/PROP_01_WoodenCrate.glb" id="14_y06nk"]
 [ext_resource type="PackedScene" uid="uid://c4w52ktrxdjb3" path="res://assets/models/environment/Modular Dungeon/PROP_05_WoodenBench.glb" id="15_e3mj4"]
 [ext_resource type="PackedScene" uid="uid://djh7v6pde8c6d" path="res://assets/models/environment/Modular Dungeon/PROP_07_Brazier.glb" id="16_ibpvb"]
+[ext_resource type="PackedScene" uid="uid://byna26camt0y6" path="res://entities/projectiles/exploding_barrel.tscn" id="17_5fxav"]
 [ext_resource type="Script" uid="uid://b7ln6ync4qfdc" path="res://levels/dungeon/light.gd" id="17_tt6mc"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_h0jfm"]
@@ -261,12 +262,6 @@ shape = SubResource("BoxShape3D_ryepx")
 [node name="IronBars2" parent="Props" unique_id=1796711007 instance=ExtResource("5_72xpl")]
 transform = Transform3D(-4.371139e-08, -0.99999994, -4.3711385e-08, 0, -4.3711385e-08, 0.99999994, -1, 4.3711385e-08, 1.9106853e-15, -3.6655068, 0, 2.68682)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Props/IronBars2" unique_id=301083134]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Props/IronBars2/StaticBody3D" unique_id=1295841783]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.197, 1.5, 0)
-shape = SubResource("BoxShape3D_ryepx")
-
 [node name="IronBars3" parent="Props" unique_id=430518083 instance=ExtResource("5_72xpl")]
 transform = Transform3D(-0.9710077, 0, -0.23904823, 0, 1, 0, 0.23904823, 0, -0.9710077, -3.6655068, 0, -1.7919531)
 
@@ -287,12 +282,6 @@ shape = SubResource("BoxShape3D_ryepx")
 
 [node name="IronBars5" parent="Props" unique_id=73682162 instance=ExtResource("5_72xpl")]
 transform = Transform3D(-0.6963043, 0.7175784, -0.015534312, 0.01726853, -0.0048884153, -0.9998391, -0.7175387, -0.6964605, -0.008987704, 1.8017546, 0, 3.7610364)
-
-[node name="StaticBody3D" type="StaticBody3D" parent="Props/IronBars5" unique_id=876720411]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Props/IronBars5/StaticBody3D" unique_id=168934451]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.197, 1.5, 0)
-shape = SubResource("BoxShape3D_ryepx")
 
 [node name="IronBars6" parent="Props" unique_id=957482800 instance=ExtResource("5_72xpl")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3.6768446, 0, -4.1684833)
@@ -462,10 +451,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0950267, 0, -6.837251)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 shape = SubResource("CylinderShape3D_ryepx")
 
+[node name="ExplodingBarrel" parent="Props" unique_id=398016798 instance=ExtResource("17_5fxav")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -9.133044)
+
 [node name="Lights" type="Node3D" parent="." unique_id=2067148149]
 
 [node name="OmniLight3D3" type="OmniLight3D" parent="Lights" unique_id=697004261]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.116459, 1.193, -6.7)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1983364, 1.7388076, -6.7)
 light_color = Color(1, 0.54901963, 0.14117648, 1)
 light_energy = 4.0
 light_specular = 0.3
@@ -480,7 +472,7 @@ omni_attenuation = 1.2
 script = ExtResource("17_tt6mc")
 
 [node name="OmniLight3D4" type="OmniLight3D" parent="Lights" unique_id=1094636898]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.9341412, 1.193, -6.7)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1484928, 1.897981, -6.7)
 light_color = Color(1, 0.54901963, 0.14117648, 1)
 light_energy = 4.0
 light_specular = 0.3

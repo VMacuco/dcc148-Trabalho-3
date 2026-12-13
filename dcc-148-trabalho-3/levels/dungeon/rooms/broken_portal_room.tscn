@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://djh7v6pde8c6d" path="res://assets/models/environment/Modular Dungeon/PROP_07_Brazier.glb" id="5_at8rb"]
 [ext_resource type="PackedScene" uid="uid://dvd7w6dfbxnpj" path="res://assets/models/environment/Modular Dungeon/PROP_17_RubblePile.glb" id="6_3760v"]
 [ext_resource type="Script" uid="uid://b7ln6ync4qfdc" path="res://levels/dungeon/light.gd" id="7_xjnac"]
+[ext_resource type="PackedScene" uid="uid://byna26camt0y6" path="res://entities/projectiles/exploding_barrel.tscn" id="7_xluja"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_3pm27"]
 size = Vector3(0.75, 2.836975, 0.5)
@@ -380,6 +381,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1288526, 0, 0.004096031)
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Props/Rubble4/StaticBody3D" unique_id=846976354]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 shape = SubResource("BoxShape3D_bl6ij")
+
+[node name="ExplodingBarrel" parent="Props" unique_id=398016798 instance=ExtResource("7_xluja")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.960231, 0, 0)
+
+[node name="ExplodingBarrel2" parent="Props" unique_id=1211776817 instance=ExtResource("7_xluja")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.774494, 0, -8.158719)
 
 [node name="Lights" type="Node3D" parent="." unique_id=1798746030]
 

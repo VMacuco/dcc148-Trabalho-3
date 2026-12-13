@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://b4rbvwx503mny" path="res://assets/models/environment/Modular Dungeon/PROP_12_BonePile.glb" id="2_a4cys"]
 [ext_resource type="PackedScene" uid="uid://brsx6rwhbwfay" path="res://assets/models/environment/Modular Dungeon/PROP_13_SkeletonRemains.glb" id="3_4eu0u"]
 [ext_resource type="PackedScene" uid="uid://cog3dqs1gq0vc" path="res://assets/models/environment/Modular Dungeon/PROP_14_Skull.glb" id="4_5e8a8"]
+[ext_resource type="PackedScene" uid="uid://byna26camt0y6" path="res://entities/projectiles/exploding_barrel.tscn" id="5_a4cys"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ryepx"]
 size = Vector3(0.5, 0.5, 0.5)
@@ -313,6 +314,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.221884, 0, -3.9337409)
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Props/SkullsNodes/Skull8/StaticBody3D" unique_id=1147476393]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
 shape = SubResource("BoxShape3D_ryepx")
+
+[node name="ExplodingBarrel" parent="Props" unique_id=398016798 instance=ExtResource("5_a4cys")]
 
 [node name="MobSpawns" type="Node3D" parent="." unique_id=1666047724]
 
