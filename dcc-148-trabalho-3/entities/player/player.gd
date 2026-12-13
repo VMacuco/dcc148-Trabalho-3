@@ -206,7 +206,8 @@ func _try_fireball() -> void:
 		return
 	_fireball_cd = fireball_cooldown
 	noise_emitted.emit(NOISE_FIREBALL, global_position)
-	_sounds.play_fireball()
+	
+	
 
 	var forward := -_camera.global_basis.z
 	var center := _camera.global_position + forward
@@ -271,17 +272,20 @@ func _update_noise(delta: float) -> void:
 	_step_timer -= delta
 	if _step_timer > 0.0:
 		return
-	_step_timer = NOISE_STEP_INTERVAL
+
+	var is_running := not _crouching and Input.is_action_pressed("run")
+	_step_timer = NOISE_STEP_INTERVAL * 0.65 if is_running else NOISE_STEP_INTERVAL
+
 	var p := NOISE_WALK
 	if _crouching:
 		p = NOISE_CROUCH
-	elif Input.is_action_pressed("run"):
+	elif is_running:
 		p = NOISE_RUN
-	noise_emitted.emit(p, global_position)
-	
+
 	if not _crouching:
 		_sounds.play_step()
 	noise_emitted.emit(p, global_position)
+	
 
 # ---------------------------------------------------------------- Dano
 

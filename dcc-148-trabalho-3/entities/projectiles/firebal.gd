@@ -4,6 +4,7 @@ extends Node3D
 
 const BOLT_FX := preload("res://addons/emberset/effects/magic/fire_bolt.tscn")
 const BLAST_FX := preload("res://addons/emberset/effects/explosion/ground_blast_fire.tscn")
+const EXPLOSION_SFX := preload("res://assets/audio/sfx/8_Atk_Magic_SFX/04_Fire_explosion_04_medium.wav")
 
 const SPEED := 14.0
 const LIFETIME := 3.0
@@ -74,3 +75,12 @@ func _spawn_blast(point: Vector3, normal: Vector3) -> void:
 	fx.auto_free = true
 	fx.transform = Transform3D(Basis(Quaternion(Vector3.UP, normal)), point)
 	get_tree().current_scene.add_child(fx)
+
+	var sfx := AudioStreamPlayer3D.new()
+	sfx.stream = EXPLOSION_SFX
+	sfx.bus = &"SFX"
+	sfx.pitch_scale = randf_range(0.92, 1.08)
+	sfx.finished.connect(sfx.queue_free)
+	get_tree().current_scene.add_child(sfx)
+	sfx.global_position = point
+	sfx.play()
