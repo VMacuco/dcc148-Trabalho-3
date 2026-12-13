@@ -7,4 +7,4 @@ func _ready() -> void:
 	$CenterContainer/Panel/Content/Buttons/MenuButton.pressed.connect(GameManager.go_menu)
 	$CenterContainer/Panel/Content/Buttons/CreditsButton.pressed.connect(GameManager.go_credits)
 	$CenterContainer/Panel/Content/Buttons/QuitButon.pressed.connect(GameManager.quit)
-	%MenuButton.grab_focus()
+	$CenterContainer/Panel/Content/Buttons/MenuButton.grab_focus()

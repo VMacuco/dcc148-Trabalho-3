@@ -15,3 +15,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	_time += delta * speed
 	light_energy = _base_energy * (1.0 + _noise.get_noise_1d(_time) * intensity)
+
+
+func _on_exit_area_body_entered(body: Node3D) -> void:
+	pass # Replace with function body.
