@@ -59,9 +59,7 @@ func generate(requested_seed: int = -1) -> void:
 	await _nav_region.bake_finished
 	_update_navmesh_debug()
 	await get_tree().physics_frame
-	for id in layout.leaves.size():
-		if id != layout.spawn_id and id != layout.exit_id:
-			_spawn_mobs()
+	_spawn_mobs()
 	dungeon_generated.emit()
 
 
