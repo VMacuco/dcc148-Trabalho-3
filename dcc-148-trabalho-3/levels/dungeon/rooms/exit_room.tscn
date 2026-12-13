@@ -4,12 +4,11 @@
 [ext_resource type="PackedScene" uid="uid://dqdyvkif30jmb" path="res://assets/models/environment/Modular Dungeon/PROP_06_WallTorch.glb" id="2_yv6hx"]
 [ext_resource type="Script" uid="uid://b7ln6ync4qfdc" path="res://levels/dungeon/light.gd" id="3_wq5uh"]
 [ext_resource type="PackedScene" uid="uid://g81jqjqsygyy" path="res://assets/models/environment/Modular Dungeon/MOD_09_Floor_Standard.glb" id="3_yv6hx"]
+[ext_resource type="Script" uid="uid://c12qpj2cafkb1" path="res://levels/dungeon/rooms/exit_area.gd" id="4_clfjm"]
+[ext_resource type="Texture2D" uid="uid://50kjgpijvoik" path="res://assets/texture/portal.png" id="5_uiduk"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ryepx"]
 size = Vector3(0.75, 2.5753174, 0.5)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_bl6ij"]
-size = Vector3(0.527771, 1, 1.784172)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_4nvk2"]
 size = Vector3(3, 4, 2)
@@ -30,14 +29,6 @@ shape = SubResource("BoxShape3D_ryepx")
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="Prop/StaticBody3D" unique_id=1365283011]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7004546, 1.2876587, 0)
 shape = SubResource("BoxShape3D_ryepx")
-
-[node name="CollisionShape3D3" type="CollisionShape3D" parent="Prop/StaticBody3D" unique_id=1041890984]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7252517, 2.0292916, -0.011606455)
-shape = SubResource("BoxShape3D_bl6ij")
-
-[node name="CollisionShape3D4" type="CollisionShape3D" parent="Prop/StaticBody3D" unique_id=77156933]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4479961, 2.0292916, -0.011606455)
-shape = SubResource("BoxShape3D_bl6ij")
 
 [node name="Cenji Dungeon2" parent="Prop" unique_id=1937784184 instance=ExtResource("2_yv6hx")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 1.7373693, 1.4750406, -0.41354245)
@@ -113,11 +104,24 @@ omni_range = 9.0
 omni_attenuation = 1.2
 script = ExtResource("3_wq5uh")
 
+[node name="OmniLight3D" type="OmniLight3D" parent="Lights" unique_id=1847454676]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5792108, 0)
+light_color = Color(0.35223848, 0.7289499, 0.30494136, 1)
+light_energy = 10.0
+omni_range = 10.0
+
 [node name="ExitArea" type="Area3D" parent="." unique_id=1370550284]
+collision_mask = 2
+script = ExtResource("4_clfjm")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="ExitArea" unique_id=787963483]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.035, 2, 0)
 shape = SubResource("BoxShape3D_4nvk2")
+
+[node name="Sprite3D" type="Sprite3D" parent="ExitArea" unique_id=2003056567]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0.10329282, 1.9253682, 0.08103371)
+alpha_cut = 1
+texture = ExtResource("5_uiduk")
 
 [node name="EditorGuide" type="Node3D" parent="." unique_id=769693386]
 
@@ -131,3 +135,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 4)
 
 [node name="Cenji Dungeon4" parent="EditorGuide" unique_id=2023183042 instance=ExtResource("3_yv6hx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4)
+
+[connection signal="body_entered" from="ExitArea" to="ExitArea" method="_on_body_entered"]
