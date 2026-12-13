@@ -157,7 +157,7 @@ func _on_body_exited(body: Node3D) -> void:
 func _process(_delta: float) -> void:
 	var show := _player != null and can_open_from(_player.global_position) and _is_focus()
 	if show:
-		_prompt.text = "[%s] %s" % [_key_name(), "Fechar" if is_open else "Abrir"]
+		_prompt.text = "[E] %s" % ["Fechar" if is_open else "Abrir"]
 	_prompt.visible = show
 
 
@@ -179,9 +179,3 @@ func _is_focus() -> bool:
 			best = d
 			best_d = dist
 	return best == self
-
-
-func _key_name() -> String:
-	for e in InputMap.action_get_events(INTERACT_ACTION):
-		return e.as_text().get_slice(" (", 0)   # "E (Physical)" -> "E"
-	return "?"

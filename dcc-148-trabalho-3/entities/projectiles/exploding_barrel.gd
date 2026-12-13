@@ -1,6 +1,7 @@
 class_name Barrel
 extends RigidBody3D
 ## Lançado por take_hit. Explode ao bater em algo (que não seja o chão) ou após o pavio.
+## Dano: 6d6 em área de 6 m, aplicado via hurtboxes (camadas 6 e 8).
 
 signal exploded(at: Vector3, radius: float, damage: float)
 
@@ -14,13 +15,14 @@ const BlastScene := preload("res://addons/emberset/effects/explosion/ground_blas
 @export var fuse_time := 2.0          ## segundos entre o lançamento e a explosão
 @export var arm_delay := 0.12         ## ignora contatos logo após o golpe (o próprio jogador)
 @export var floor_normal_y := 0.7     ## contato com normal.y acima disso conta como chão
-@export var radius := 4.0
-@export var damage := 100
+@export var radius := 6.0
+@export var damage_instances := 6
+@export var damage_per_instance := 6
 @export var blast_size := 1.0         ## propriedade "size" do efeito
 @export var blast_offset := Vector3(0.0, -0.5, 0.0)   ## leva o efeito até o chão
 @export var blast_pushes_bodies := 12.0               ## velocidade dada a RigidBody3D próximos
-@export_flags_3d_physics var damage_mask := 0xFFFFFFFF
-
+@export_flags_3d_physics var hurtbox_mask := (1 << 5) | (1 << 7)   ## camadas 6 (player) e 8 (mobs)
+@export_flags_3d_physics var push_mask := 0xFFFFFFFF               ## corpos que a explosão empurra
 
 @onready var hurtbox: HurtBox = $HurtBox
 
@@ -31,7 +33,8 @@ var _armed_at := 0.0
 
 func _ready() -> void:
 	hurtbox.body = self
-	
+
+
 func take_hit(_damage: float, from: Vector3) -> void:
 	if _exploded:
 		return
@@ -41,10 +44,12 @@ func take_hit(_damage: float, from: Vector3) -> void:
 	apply_impulse(dir * hit_speed * mass, Vector3.UP * 0.4)
 	_arm()
 
+
 func take_damage(amount: float, source: Node = null) -> void:
-	var origin := (source as Node3D).global_position if source is Node3D else global_position - Vector3.FORWARD
+	var origin := (source as Node3D).global_position if source is Node3D \
+			else global_position + Vector3.BACK
 	take_hit(amount, origin)
-	
+
 
 func _arm() -> void:
 	if _armed:
@@ -81,28 +86,35 @@ func _explode() -> void:
 	fx.global_position = global_position + blast_offset
 
 	_apply_damage()
-	exploded.emit(global_position, radius, damage)
+	exploded.emit(global_position, radius, damage_instances * (damage_per_instance + 1) / 2.0)
 	queue_free()
 
 
 func _apply_damage() -> void:
+	var world := get_world_3d()
+	var ex: Array[RID] = [get_rid()]
+
+	# 1. dano (6d6) em quem tem hurtbox na área
+	DamageApplier.apply_area(world, global_position, radius,
+		damage_instances, damage_per_instance, hurtbox_mask, self, ex)
+
+	# 2. física: lança outros barris e empurra corpos rígidos
 	var shape := SphereShape3D.new()
 	shape.radius = radius
 	var q := PhysicsShapeQueryParameters3D.new()
 	q.shape = shape
 	q.transform = Transform3D(Basis(), global_position)
-	q.collision_mask = damage_mask
-	q.exclude = [get_rid()]
+	q.collision_mask = push_mask
+	q.collide_with_areas = false
+	q.exclude = ex
 	var seen := {}
-	for hit in get_world_3d().direct_space_state.intersect_shape(q, 32):
+	for hit in world.direct_space_state.intersect_shape(q, 64):
 		var body := hit.collider as Node3D
 		if body == null or seen.has(body):
 			continue
 		seen[body] = true
-		if body.has_method("take_damage"):
-			DamageApplier.apply(body, 6, 6, false, self)
-		elif body.has_method("take_hit"):
-			body.take_hit(0.0, global_position)       # outros barris: só lançar barris
+		if body is Barrel:
+			(body as Barrel).take_hit(0.0, global_position)   # reação em cadeia
 		elif body is RigidBody3D:
 			var dir := (body.global_position - global_position).normalized()
 			(body as RigidBody3D).apply_central_impulse(dir * blast_pushes_bodies * body.mass)

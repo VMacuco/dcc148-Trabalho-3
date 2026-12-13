@@ -23,7 +23,11 @@ text = "Desistir de sua liberdade"
 layout_mode = 2
 text = "Continuar"
 
-[node name="QuitButon" type="Button" parent="CenterContainer/Panel/Content/Buttons" parent_id_path=PackedInt32Array(455898495) index="2" unique_id=408324121]
+[node name="Options" type="Button" parent="CenterContainer/Panel/Content/Buttons" parent_id_path=PackedInt32Array(455898495) index="2" unique_id=1559523466]
+layout_mode = 2
+text = "Opções"
+
+[node name="QuitButon" type="Button" parent="CenterContainer/Panel/Content/Buttons" parent_id_path=PackedInt32Array(455898495) index="3" unique_id=408324121]
 layout_mode = 2
 text = "Sair do Jogo"
 
