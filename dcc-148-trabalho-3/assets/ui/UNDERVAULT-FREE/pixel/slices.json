@@ -1,0 +1,69 @@
+{
+  "_note": "9-slice borders in pixels at x1. Multiply by 2 or 3 for the x2 and x3 files.",
+  "viewport_frame": {
+    "left": 8,
+    "top": 12,
+    "right": 8,
+    "bottom": 8
+  },
+  "portrait_frame": {
+    "left": 4,
+    "top": 4,
+    "right": 4,
+    "bottom": 4
+  },
+  "automap_frame": {
+    "left": 6,
+    "top": 6,
+    "right": 6,
+    "bottom": 6
+  },
+  "item_slot": {
+    "left": 3,
+    "top": 3,
+    "right": 3,
+    "bottom": 3
+  },
+  "message_log": {
+    "left": 6,
+    "top": 6,
+    "right": 6,
+    "bottom": 6
+  },
+  "panel_plain": {
+    "left": 5,
+    "top": 5,
+    "right": 5,
+    "bottom": 5
+  },
+  "panel_riveted": {
+    "left": 6,
+    "top": 6,
+    "right": 6,
+    "bottom": 6
+  },
+  "panel_inset": {
+    "left": 6,
+    "top": 6,
+    "right": 6,
+    "bottom": 6
+  },
+  "button_wide": {
+    "left": 4,
+    "top": 4,
+    "right": 4,
+    "bottom": 4
+  },
+  "button_square": {
+    "left": 4,
+    "top": 4,
+    "right": 4,
+    "bottom": 4
+  },
+  "bar_frame": {
+    "left": 3,
+    "top": 3,
+    "right": 3,
+    "bottom": 3
+  }
+}

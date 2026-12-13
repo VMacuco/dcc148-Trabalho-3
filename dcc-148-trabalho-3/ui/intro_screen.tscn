@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://p27svwr1qhgk"]
+
+[ext_resource type="PackedScene" uid="uid://cuq0qiauh6fjw" path="res://ui/screen_base.tscn" id="1_jh8mq"]
+[ext_resource type="Script" uid="uid://0vjalhf2ogfc" path="res://intro_screem.gd" id="2_t2bem"]
+
+[node name="ScreenBase" unique_id=1597799954 instance=ExtResource("1_jh8mq")]
+script = ExtResource("2_t2bem")
+
+[node name="Title" parent="CenterContainer/Panel/Content" parent_id_path=PackedInt32Array(1914580275) index="0" unique_id=938463734]
+theme_override_colors/font_color = Color(0.47843137, 0.101960786, 0.078431375, 1)
+text = "Pária,"
+
+[node name="Body" parent="CenterContainer/Panel/Content" parent_id_path=PackedInt32Array(1914580275) index="1" unique_id=1107584616]
+custom_minimum_size = Vector2(720, 0)
+text = "Ninguém deveria nascer com a vida já confiscada, muito menos você. Não sei qual crime seus pais cometeram, se de fato mereciam apodrecer aqui ou se só tiveram o azar de cruzar com nosso barão num dia ruim. Mas tenho uma boa notícia: em sua imensa misericórdia, nosso barão lhe concede uma chance de liberdade. Olhe ao redor. As celas já não têm chão; têm camadas de gente, ferrugem e mijo. O ar é tão espesso que se aprende a respirar pouco. Há corpos acorrentados até depois de mortos, porque ninguém apareceu para tirá-los, e os vivos dormem de olho aberto para não acordar sem dedos. Os guardas são poucos, cansados, e já não contam cabeças: contam as que ainda se mexem. A fila para assinar este contrato dá duas voltas no pátio, e ninguém aqui está na fila por fé. Assine este contrato e lhe daremos uma espada, ensinaremos a usá-la e também uma magia simples. Se aceitar, você irá para uma masmorra mística cujos corredores estão sempre mudando. Encontre o portal no fim dela e sua liberdade estará garantida; se morrer, fará parte dos mortos-vivos. Ainda assim, é melhor do que passar a vida aqui, não? Lá, ao menos, você morre com uma arma na mão e uma porta possível. Aqui, apodrece acorrentado até virar comida de algo que já não tem nome. Vamos, decida-se logo: há muitos na fila esperando a vez de assinar."
+autowrap_mode = 2
+
+[node name="HintLabel" type="Label" parent="CenterContainer/Panel/Content" parent_id_path=PackedInt32Array(1914580275) index="3" unique_id=164441011]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.47843137, 0.101960786, 0.078431375, 1)
+text = "Pressione qualquer tecla para avançar"
