@@ -84,6 +84,8 @@ bus = &"SFX"
 
 [node name="AuraAudio" type="AudioStreamPlayer3D" parent="Sounds" unique_id=317992708]
 stream = ExtResource("8_wvtmh")
+volume_db = -10.0
+max_db = -10.0
 bus = &"SFX"
 
 [node name="HurtAudio" type="AudioStreamPlayer3D" parent="Sounds" unique_id=1672948974]
