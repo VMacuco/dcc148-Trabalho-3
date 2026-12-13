@@ -4,6 +4,8 @@ var _can_skip := false
 
 func _ready() -> void:
 	super()
+	print("body export: [", body, "]")
+	print("nó Body: classe=", _body.get_class(), " texto=[", _body.text.left(30), "] visível=", _body.visible, " tamanho=", _body.size)
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	# pequena pausa para um toque acidental não pular a intro
 	await get_tree().create_timer(0.3).timeout
@@ -17,4 +19,4 @@ func _input(event: InputEvent) -> void:
 	if pressed:
 		_can_skip = false
 		get_viewport().set_input_as_handled()
-		#GameManager.go_menu()
+		GameManager.go_menu()

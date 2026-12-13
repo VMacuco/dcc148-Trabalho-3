@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bhdy0f3ibcg4"]
 
 [ext_resource type="PackedScene" uid="uid://cuq0qiauh6fjw" path="res://ui/screen_base.tscn" id="1_0dkrt"]
-[ext_resource type="Script" uid="uid://dhc7u74e8xmgf" path="res://main_menu.gd" id="2_wk0pr"]
+[ext_resource type="Script" uid="uid://dhc7u74e8xmgf" path="res://ui/main_menu.gd" id="2_wk0pr"]
 
 [node name="ScreenBase" unique_id=1597799954 instance=ExtResource("1_0dkrt")]
 script = ExtResource("2_wk0pr")
@@ -25,9 +25,19 @@ layout_mode = 2
 text = "Sair do Jogo"
 
 [node name="NamePrompt" type="CenterContainer" parent="." index="3" unique_id=772187898]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -99.5
+offset_top = -70.5
+offset_right = 99.5
+offset_bottom = 70.5
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="PanelContainer" type="PanelContainer" parent="NamePrompt" index="0" unique_id=269150215]
 layout_mode = 2
@@ -41,7 +51,7 @@ text = "Assine seu nome:"
 
 [node name="LineEdit" type="LineEdit" parent="NamePrompt/PanelContainer/VBoxContainer" index="1" unique_id=337030940]
 layout_mode = 2
-placeholder_text = "Seu Nome"
+placeholder_text = "Pária"
 max_length = 20
 
 [node name="HBoxContainer" type="HBoxContainer" parent="NamePrompt/PanelContainer/VBoxContainer" index="2" unique_id=1966680267]

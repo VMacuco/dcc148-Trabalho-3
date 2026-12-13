@@ -6,6 +6,11 @@ signal run_started
 signal run_restarted
 
 const PLAYER_SCENE := preload("res://entities/player/player.tscn")
+const MAIN_MENU_SCENE := preload("res://ui/main_menu.tscn")
+const VICTORY_SCENE := preload("res://ui/victory_screen.tscn")
+const DEFEAT_SCENE := preload("res://ui/defeat_screem.tscn")
+const GAME := preload("res://levels/dungeon/dungeon.tscn")
+const CREDIT_SCENE := preload("res://ui/credit_scene.tscn")
 
 var player: CharacterBody3D
 var generator: DungeonGenerator
@@ -16,6 +21,7 @@ var used_seed: int:
 
 
 func _ready() -> void:
+	PlayerManager.died.connect(func()->void: defeat())
 	print("GM [1] autoload carregado")
 	# Autoloads iniciam antes da cena atual; espera a cena terminar o _ready dela.
 	await get_tree().process_frame
@@ -93,3 +99,52 @@ func _hold_player() -> void:
 func _release_player() -> void:
 	player.visible = true
 	player.process_mode = Node.PROCESS_MODE_INHERIT
+
+func go_menu() -> void:
+	_leave_run()
+	_change_scene(MAIN_MENU_SCENE)
+
+func go_credits()->void:
+	_change_scene(CREDIT_SCENE)
+
+func victory()->void:
+	_leave_run()
+	_change_scene(VICTORY_SCENE)
+
+func defeat()->void:
+	_leave_run()
+	_change_scene(DEFEAT_SCENE)
+
+func start_game() -> void:
+	PlayerManager.reset()
+	get_tree().change_scene_to_packed(GAME)
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	await get_tree().process_frame
+	await get_tree().process_frame
+	_setup_run()
+
+func _change_scene(scene: PackedScene) -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	get_tree().change_scene_to_packed(scene)
+
+func _leave_run()->void:
+	player = null
+	generator = null
+
+func quit()->void:
+	get_tree().quit()
+
+func _setup_run()->void:
+	generator = _find_generator()
+	if generator == null:
+		return
+	player = get_tree().get_first_node_in_group("Player") as CharacterBody3D
+	if player == null:
+		player = PLAYER_SCENE.instantiate() as CharacterBody3D
+		_hold_player()
+		get_tree().current_scene.add_child(player)
+	else:
+		_hold_player()
+	generator.dungeon_generated.connect(_on_dungeon_generated, CONNECT_ONE_SHOT)
+	
+	

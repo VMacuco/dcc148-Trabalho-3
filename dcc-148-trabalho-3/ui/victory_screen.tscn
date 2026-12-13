@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://d3ubh07pi0rak"]
 
 [ext_resource type="PackedScene" uid="uid://cuq0qiauh6fjw" path="res://ui/screen_base.tscn" id="1_i2vuy"]
-[ext_resource type="Script" uid="uid://btjlmlbm7g13e" path="res://victory_screen.gd" id="2_csba1"]
+[ext_resource type="Script" uid="uid://btjlmlbm7g13e" path="res://ui/victory_screen.gd" id="2_csba1"]
 [ext_resource type="Texture2D" uid="uid://cl1xvh6xxpnuy" path="res://assets/texture/1280x640/forest_path_day.png" id="3_hvw0l"]
 
 [node name="ScreenBase" unique_id=1597799954 instance=ExtResource("1_i2vuy")]
@@ -18,9 +18,12 @@ horizontal_alignment = 1
 
 [node name="MenuButton" type="Button" parent="CenterContainer/Panel/Content/Buttons" parent_id_path=PackedInt32Array(455898495) index="0" unique_id=105328498]
 layout_mode = 2
+text = "Menu Princima"
 
 [node name="CreditsButton" type="Button" parent="CenterContainer/Panel/Content/Buttons" parent_id_path=PackedInt32Array(455898495) index="1" unique_id=149025657]
 layout_mode = 2
+text = "Créditos"
 
 [node name="QuitButon" type="Button" parent="CenterContainer/Panel/Content/Buttons" parent_id_path=PackedInt32Array(455898495) index="2" unique_id=2056808306]
 layout_mode = 2
+text = "Sair do Jogo"

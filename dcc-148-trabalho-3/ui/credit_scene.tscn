@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://d26l0fgfmuhjt"]
+
+[ext_resource type="PackedScene" uid="uid://cuq0qiauh6fjw" path="res://ui/screen_base.tscn" id="1_ul0mu"]
+[ext_resource type="Script" uid="uid://dvelk86pdedbu" path="res://ui/Credits.gd" id="2_1j4ed"]
+
+[node name="ScreenBase" unique_id=1597799954 instance=ExtResource("1_ul0mu")]
+script = ExtResource("2_1j4ed")
+
+[node name="Title" parent="CenterContainer/Panel/Content" parent_id_path=PackedInt32Array(1914580275) index="0" unique_id=938463734]
+theme_override_font_sizes/font_size = 30
+text = "Créditos"
+horizontal_alignment = 1
+
+[node name="Body" parent="CenterContainer/Panel/Content" parent_id_path=PackedInt32Array(1914580275) index="1" unique_id=2099774977]
+custom_minimum_size = Vector2(640, 300)
+text = "Lorem Ipsum Dollor"
+horizontal_alignment = 1
+
+[node name="MenuButton" type="Button" parent="CenterContainer/Panel/Content/Buttons" parent_id_path=PackedInt32Array(455898495) index="0" unique_id=1693976294]
+layout_mode = 2
+text = "Menu Principal
+"
+
+[node name="QuitButton" type="Button" parent="CenterContainer/Panel/Content/Buttons" parent_id_path=PackedInt32Array(455898495) index="1" unique_id=741380535]
+layout_mode = 2
+text = "Sair do Jogo"

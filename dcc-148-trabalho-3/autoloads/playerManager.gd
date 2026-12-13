@@ -20,6 +20,11 @@ var is_dead := false
 
 var _regen_cd := 0.0
 
+const DEFAULT_NAME := "Pária"
+
+var player_name := DEFAULT_NAME:
+	set(v):
+		player_name = v.strip_edges() if v.strip_edges() != "" else DEFAULT_NAME
 
 func _ready() -> void:
 	reset()

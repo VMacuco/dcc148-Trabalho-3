@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cruybrjorx561"]
 
 [ext_resource type="PackedScene" uid="uid://cuq0qiauh6fjw" path="res://ui/screen_base.tscn" id="1_ud5bk"]
-[ext_resource type="Script" uid="uid://cc3na8mbdd2sf" path="res://menu.gd" id="2_ckl0d"]
+[ext_resource type="Script" uid="uid://cc3na8mbdd2sf" path="res://ui/menu.gd" id="2_ckl0d"]
 
 [node name="ScreenBase" unique_id=1597799954 instance=ExtResource("1_ud5bk")]
 script = ExtResource("2_ckl0d")
@@ -17,12 +17,8 @@ horizontal_alignment = 1
 
 [node name="ResetButton" type="Button" parent="CenterContainer/Panel/Content/Buttons" parent_id_path=PackedInt32Array(455898495) index="0" unique_id=1979488468]
 layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
 text = "Desistir de sua liberdade"
 
 [node name="QuitButon" type="Button" parent="CenterContainer/Panel/Content/Buttons" parent_id_path=PackedInt32Array(455898495) index="1" unique_id=408324121]
 layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
 text = "Sair do Jogo"

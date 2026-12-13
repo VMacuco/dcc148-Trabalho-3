@@ -57,7 +57,7 @@ theme_override_constants/separation = 14
 layout_mode = 2
 theme = ExtResource("1_5m7bl")
 
-[node name="Body" type="Label" parent="CenterContainer/Panel/Content" unique_id=1107584616]
+[node name="Body" type="RichTextLabel" parent="CenterContainer/Panel/Content" unique_id=2099774977]
 layout_mode = 2
 theme = ExtResource("1_5m7bl")
 
