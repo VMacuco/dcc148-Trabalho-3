@@ -228,7 +228,7 @@ func _spawn_mobs() -> void:
 		if total >= config.mob_budget:
 			break
 		var id: int = c[0]
-		if per_room.get(id, 0) >= config.max_mobs_per_room:
+		if per_room.get(id, 0) >= config.max_mob_per_room:
 			continue
 		per_room[id] = per_room.get(id, 0) + 1
 		var marker := c[1] as Marker3D

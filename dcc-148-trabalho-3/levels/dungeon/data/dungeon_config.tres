@@ -9,6 +9,7 @@
 [ext_resource type="Resource" uid="uid://cr4uouwefod4c" path="res://levels/dungeon/data/kit_pieces/door_piece.tres" id="4_hjg3l"]
 [ext_resource type="Resource" uid="uid://dvodxt5r3es7h" path="res://levels/dungeon/data/kit_pieces/floor_piece.tres" id="6_e4x5i"]
 [ext_resource type="Resource" uid="uid://dxn7le6oov0ri" path="res://levels/dungeon/data/kit_pieces/shatered_floor_piece.tres" id="7_agpy6"]
+[ext_resource type="PackedScene" uid="uid://b3jyi6e241t18" path="res://entities/mobs/skeleton/Skeleton.tscn" id="8_e4x5i"]
 [ext_resource type="Resource" uid="uid://qc584v7wyp1w" path="res://levels/dungeon/data/cells_room.tres" id="8_oxwre"]
 [ext_resource type="Resource" uid="uid://cwg8kwm65seuv" path="res://levels/dungeon/data/broken_portal_room.tres" id="9_iuwhs"]
 [ext_resource type="Resource" uid="uid://cbajoydgp76rh" path="res://levels/dungeon/data/spawn_room.tres" id="9_p5rux"]
@@ -33,4 +34,5 @@ min_leaf = 10
 min_rooms = 8
 max_rooms = 20
 extra_loops = 3
+mob_scene = ExtResource("8_e4x5i")
 metadata/_custom_type_script = "uid://b8ejfwrjh884j"

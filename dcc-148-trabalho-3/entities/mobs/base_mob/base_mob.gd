@@ -36,8 +36,8 @@ var _can_attack := true
 @onready var nav_agent: NavigationAgent3D = $NavigationAgent3D
 @onready var hitbox: Area3D = $Hitbox
 @onready var hurtbox: Area3D = $Hurtbox
-@onready var door_ray: RayCast3D = $DoorRayCast
-@onready var _cooldown_timer: Timer = $AttackCooldownTimer
+@onready var door_ray: RayCast3D = $RayCast3D
+@onready var _cooldown_timer: Timer = $Timer
 
 
 func _ready() -> void:
