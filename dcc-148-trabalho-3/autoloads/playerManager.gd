@@ -6,6 +6,7 @@ signal hp_changed(hp: float, max_hp: float)
 signal mp_changed(mp: float, max_mp: float)
 signal damaged(amount: float)
 signal died
+signal MP_insuficient
 
 const MAX_HP := 60.0
 const MAX_MP := 30.0
@@ -44,6 +45,7 @@ func _process(delta: float) -> void:
 ## Chamada pelo DamageApplier (bloqueio) e pelo player (magias).
 func spend_mp(value: float) -> bool:
 	if MP < value:
+		MP_insuficient.emit()
 		return false
 	MP -= value
 	_regen_cd = MP_REGEN_DELAY
