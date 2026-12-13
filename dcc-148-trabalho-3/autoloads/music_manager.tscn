@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://ob58s1nn1owv"]
+
+[ext_resource type="Script" uid="uid://q0rcbq3nkwt4" path="res://autoloads/music_manager.gd" id="1_ltekc"]
+
+[node name="music_manager" type="AudioStreamPlayer" unique_id=591602180]
+process_mode = 3
+script = ExtResource("1_ltekc")

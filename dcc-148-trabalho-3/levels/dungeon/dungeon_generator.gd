@@ -32,6 +32,7 @@ var _nav_debug: MeshInstance3D
 var _placed_at := {}   # KitPiece -> posições já usadas
 
 func _ready() -> void:
+	MusicManager.play_dungeon()
 	if generate_on_ready:
 		generate(seed_value)
 

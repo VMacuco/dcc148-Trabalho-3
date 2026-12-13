@@ -1,6 +1,7 @@
 extends ScreenBase
 
 func _ready() -> void:
+	MusicManager.play_menu()
 	super()
 	_body.show()
 	$CenterContainer/Panel/Content/Buttons/MenuButton.pressed.connect(GameManager.go_menu)

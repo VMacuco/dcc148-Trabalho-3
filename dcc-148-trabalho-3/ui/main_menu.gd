@@ -8,6 +8,7 @@ extends ScreenBase
 @onready var _cancel_button: Button = $NamePrompt/PanelContainer/VBoxContainer/HBoxContainer/CancelButton
 
 func _ready() -> void:
+	MusicManager.play_menu()
 	super()
 	_prompt.hide()
 	_start_button.pressed.connect(_open_prompt)

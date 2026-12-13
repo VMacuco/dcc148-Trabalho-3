@@ -3,6 +3,7 @@ extends ScreenBase
 var _can_skip := false
 
 func _ready() -> void:
+	MusicManager.play_menu()
 	super()
 	print("body export: [", body, "]")
 	print("nó Body: classe=", _body.get_class(), " texto=[", _body.text.left(30), "] visível=", _body.visible, " tamanho=", _body.size)
