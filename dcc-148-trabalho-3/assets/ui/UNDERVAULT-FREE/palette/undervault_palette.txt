@@ -1,0 +1,17 @@
+; UNDERVAULT - the tone each material resolves to
+; hex      name
+  444442    stone deep
+  8E8B86    stone base
+  9A9790    stone chip
+  30343C    iron deep
+  6A707C    iron base
+  A6ACB4    iron chip
+  404832    bronze deep
+  967440    bronze base
+  C4A460    bronze chip
+  38261C    leather deep
+  78553E    leather base
+  8C7056    leather chip
+  342418    wood deep
+  846040    wood base
+  B08C62    wood chip

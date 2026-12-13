@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://bhdy0f3ibcg4"]
+
+[ext_resource type="PackedScene" uid="uid://cuq0qiauh6fjw" path="res://ui/screen_base.tscn" id="1_0dkrt"]
+[ext_resource type="Script" uid="uid://dhc7u74e8xmgf" path="res://main_menu.gd" id="2_wk0pr"]
+
+[node name="ScreenBase" unique_id=1597799954 instance=ExtResource("1_0dkrt")]
+script = ExtResource("2_wk0pr")
+
+[node name="Title" parent="CenterContainer/Panel/Content" parent_id_path=PackedInt32Array(1914580275) index="0" unique_id=938463734]
+theme_override_font_sizes/font_size = 38
+text = "Requiem for the Bound"
+horizontal_alignment = 1
+
+[node name="Start Button" type="Button" parent="CenterContainer/Panel/Content/Buttons" parent_id_path=PackedInt32Array(455898495) index="0" unique_id=719482885]
+layout_mode = 2
+text = "Assinar Contrato"
+
+[node name="Credits" type="Button" parent="CenterContainer/Panel/Content/Buttons" parent_id_path=PackedInt32Array(455898495) index="1" unique_id=1703492468]
+layout_mode = 2
+text = "Créditos
+"
+
+[node name="Quit" type="Button" parent="CenterContainer/Panel/Content/Buttons" parent_id_path=PackedInt32Array(455898495) index="2" unique_id=1387638251]
+layout_mode = 2
+text = "Sair do Jogo"
+
+[node name="NamePrompt" type="CenterContainer" parent="." index="3" unique_id=772187898]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="PanelContainer" type="PanelContainer" parent="NamePrompt" index="0" unique_id=269150215]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="NamePrompt/PanelContainer" index="0" unique_id=140815665]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="NamePrompt/PanelContainer/VBoxContainer" index="0" unique_id=847820240]
+layout_mode = 2
+text = "Assine seu nome:"
+
+[node name="LineEdit" type="LineEdit" parent="NamePrompt/PanelContainer/VBoxContainer" index="1" unique_id=337030940]
+layout_mode = 2
+placeholder_text = "Seu Nome"
+max_length = 20
+
+[node name="HBoxContainer" type="HBoxContainer" parent="NamePrompt/PanelContainer/VBoxContainer" index="2" unique_id=1966680267]
+layout_mode = 2
+
+[node name="CancelButton" type="Button" parent="NamePrompt/PanelContainer/VBoxContainer/HBoxContainer" index="0" unique_id=882440090]
+layout_mode = 2
+text = "Cancelar"
+
+[node name="OKButton" type="Button" parent="NamePrompt/PanelContainer/VBoxContainer/HBoxContainer" index="1" unique_id=2028090281]
+layout_mode = 2
+text = "Assinar"

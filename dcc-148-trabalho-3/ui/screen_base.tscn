@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://cuq0qiauh6fjw"]
+
+[ext_resource type="Texture2D" uid="uid://dtseusj08oqpg" path="res://assets/texture/1280x640/dungeon_corridor.png" id="1_1yv4x"]
+[ext_resource type="Theme" uid="uid://cadwdt8lxgkrs" path="res://ui/ui_theme.tres" id="1_5m7bl"]
+[ext_resource type="Script" uid="uid://cb43bghj5xjol" path="res://ui/screen_base.gd" id="1_r8k1c"]
+
+[node name="ScreenBase" type="Control" unique_id=1597799954]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_5m7bl")
+script = ExtResource("1_r8k1c")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1118951675]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_1yv4x")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Dim" type="ColorRect" parent="." unique_id=1346450999]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=250557757]
+custom_minimum_size = Vector2(640, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="CenterContainer" unique_id=51086470]
+custom_minimum_size = Vector2(640, 300)
+layout_mode = 2
+theme = ExtResource("1_5m7bl")
+
+[node name="Content" type="VBoxContainer" parent="CenterContainer/Panel" unique_id=1914580275]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="CenterContainer/Panel/Content" unique_id=938463734]
+layout_mode = 2
+theme = ExtResource("1_5m7bl")
+
+[node name="Body" type="Label" parent="CenterContainer/Panel/Content" unique_id=1107584616]
+layout_mode = 2
+theme = ExtResource("1_5m7bl")
+
+[node name="Buttons" type="VBoxContainer" parent="CenterContainer/Panel/Content" unique_id=455898495]
+custom_minimum_size = Vector2(640, 0)
+layout_mode = 2
+theme_override_constants/separation = 10
