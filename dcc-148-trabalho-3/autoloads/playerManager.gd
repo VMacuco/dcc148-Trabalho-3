@@ -22,10 +22,21 @@ var is_dead := false
 var _regen_cd := 0.0
 
 const DEFAULT_NAME := "Pária"
+const GOD_MODE_CODE := "IDDQ"
+
+var is_god_mode: bool:
+	get:
+		return player_name.to_upper() == GOD_MODE_CODE
 
 var player_name := DEFAULT_NAME:
 	set(v):
 		player_name = v.strip_edges() if v.strip_edges() != "" else DEFAULT_NAME
+		if is_god_mode:
+			HP = MAX_HP
+			MP = MAX_MP
+			hp_changed.emit(HP, MAX_HP)
+			mp_changed.emit(MP, MAX_MP)
+			
 
 func _ready() -> void:
 	reset()
@@ -44,6 +55,8 @@ func _process(delta: float) -> void:
 ## Gasta PM. Retorna false (sem gastar) se não houver PM suficiente.
 ## Chamada pelo DamageApplier (bloqueio) e pelo player (magias).
 func spend_mp(value: float) -> bool:
+	if is_god_mode:
+		return true
 	if MP < value:
 		MP_insuficient.emit()
 		return false

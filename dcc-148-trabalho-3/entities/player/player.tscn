@@ -15,7 +15,7 @@ ambient_light_color = Color(0.3372549, 0.3764706, 0.47843137, 1)
 ambient_light_energy = 0.5
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_w7mgy"]
-size = Vector3(1.5, 1, 1)
+size = Vector3(1, 1.5, 1.4)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_4e15o"]
 size = Vector3(1.5, 2.2, 1.5)
@@ -46,6 +46,7 @@ script = ExtResource("2_sglur")
 metadata/_custom_type_script = "uid://d27r5lhrl2838"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Head/HitBox" unique_id=1418635002]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -1)
 shape = SubResource("BoxShape3D_w7mgy")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="Head" unique_id=1959354087]

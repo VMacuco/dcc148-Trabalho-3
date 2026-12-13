@@ -7,7 +7,7 @@ signal exploded(at: Vector3, radius: float, damage: float)
 const BlastScene := preload("res://addons/emberset/effects/explosion/ground_blast_fire.tscn")
 
 @export_group("Lançamento")
-@export var hit_speed := 8.0
+@export var hit_speed := 16.0
 @export var lift := 0.35
 
 @export_group("Explosão")
@@ -15,17 +15,23 @@ const BlastScene := preload("res://addons/emberset/effects/explosion/ground_blas
 @export var arm_delay := 0.12         ## ignora contatos logo após o golpe (o próprio jogador)
 @export var floor_normal_y := 0.7     ## contato com normal.y acima disso conta como chão
 @export var radius := 4.0
-@export var damage := 40.0
+@export var damage := 100
 @export var blast_size := 1.0         ## propriedade "size" do efeito
 @export var blast_offset := Vector3(0.0, -0.5, 0.0)   ## leva o efeito até o chão
 @export var blast_pushes_bodies := 12.0               ## velocidade dada a RigidBody3D próximos
 @export_flags_3d_physics var damage_mask := 0xFFFFFFFF
+
+
+@onready var hurtbox: HurtBox = $HurtBox
 
 var _armed := false
 var _exploded := false
 var _armed_at := 0.0
 
 
+func _ready() -> void:
+	hurtbox.body = self
+	
 func take_hit(_damage: float, from: Vector3) -> void:
 	if _exploded:
 		return
@@ -35,6 +41,10 @@ func take_hit(_damage: float, from: Vector3) -> void:
 	apply_impulse(dir * hit_speed * mass, Vector3.UP * 0.4)
 	_arm()
 
+func take_damage(amount: float, source: Node = null) -> void:
+	var origin := (source as Node3D).global_position if source is Node3D else global_position - Vector3.FORWARD
+	take_hit(amount, origin)
+	
 
 func _arm() -> void:
 	if _armed:
