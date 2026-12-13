@@ -4,6 +4,7 @@ extends Node
 
 signal run_started
 signal run_restarted
+signal run_ended
 
 const PLAYER_SCENE := preload("res://entities/player/player.tscn")
 const MAIN_MENU_SCENE := preload("res://ui/main_menu.tscn")
@@ -125,11 +126,12 @@ func start_game() -> void:
 
 func _change_scene(scene: PackedScene) -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	get_tree().change_scene_to_packed(scene)
+	get_tree().call_deferred("change_scene_to_packed",scene)
 
 func _leave_run()->void:
 	player = null
 	generator = null
+	run_ended.emit()
 
 func quit()->void:
 	get_tree().quit()
@@ -146,5 +148,5 @@ func _setup_run()->void:
 	else:
 		_hold_player()
 	generator.dungeon_generated.connect(_on_dungeon_generated, CONNECT_ONE_SHOT)
-	
+	run_started.emit()
 	

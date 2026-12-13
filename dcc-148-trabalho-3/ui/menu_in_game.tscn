@@ -19,6 +19,12 @@ horizontal_alignment = 1
 layout_mode = 2
 text = "Desistir de sua liberdade"
 
-[node name="QuitButon" type="Button" parent="CenterContainer/Panel/Content/Buttons" parent_id_path=PackedInt32Array(455898495) index="1" unique_id=408324121]
+[node name="ContinueButton" type="Button" parent="CenterContainer/Panel/Content/Buttons" parent_id_path=PackedInt32Array(455898495) index="1" unique_id=1445570684]
+layout_mode = 2
+text = "Continuar"
+
+[node name="QuitButon" type="Button" parent="CenterContainer/Panel/Content/Buttons" parent_id_path=PackedInt32Array(455898495) index="2" unique_id=408324121]
 layout_mode = 2
 text = "Sair do Jogo"
+
+[connection signal="button_down" from="CenterContainer/Panel/Content/Buttons/ContinueButton" to="." method="_on_continue_button_button_down"]

@@ -6,8 +6,9 @@ signal hp_changed(hp: float, max_hp: float)
 signal mp_changed(mp: float, max_mp: float)
 signal damaged(amount: float)
 signal died
-## 60
-const MAX_HP := 10000.0 
+signal MP_insuficient
+
+const MAX_HP := 60.0
 const MAX_MP := 30.0
 const MP_REGEN := 0.3          ## PM por segundo
 const MP_REGEN_DELAY := 2.0    ## depois de gastar PM, espera isso antes de regenerar
@@ -57,6 +58,7 @@ func spend_mp(value: float) -> bool:
 	if is_god_mode:
 		return true
 	if MP < value:
+		MP_insuficient.emit()
 		return false
 	MP -= value
 	_regen_cd = MP_REGEN_DELAY

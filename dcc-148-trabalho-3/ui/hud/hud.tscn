@@ -1,0 +1,98 @@
+[gd_scene format=3 uid="uid://cfb6no3fhjbs0"]
+
+[ext_resource type="Script" uid="uid://b3oa1av2w7nc4" path="res://ui/hud/hud.gd" id="1_e0nub"]
+[ext_resource type="Theme" uid="uid://cadwdt8lxgkrs" path="res://ui/ui_theme.tres" id="2_w75iv"]
+[ext_resource type="PackedScene" uid="uid://bqm0ycwmgucvb" path="res://ui/hud/stat_bar.tscn" id="3_imuuq"]
+[ext_resource type="Texture2D" uid="uid://iwjtc0qpxi00" path="res://assets/ui/01_Basic_UI/Basic_UI.png" id="4_imuuq"]
+[ext_resource type="Script" uid="uid://bdu6gfsblrrjv" path="res://ui/hud/compass.gd" id="4_w75iv"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t55qt"]
+atlas = ExtResource("4_imuuq")
+region = Rect2(11.258, 196.25, 158, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ryepx"]
+atlas = ExtResource("4_imuuq")
+region = Rect2(30.854, 217.991, 135, 9)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ns68a"]
+atlas = ExtResource("4_imuuq")
+region = Rect2(11.265, 226.868, 158, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4nvk2"]
+atlas = ExtResource("4_imuuq")
+region = Rect2(30.717, 246.694, 135, 9)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h0jfm"]
+bg_color = Color(0.84705883, 0.77254903, 0.627451, 0.84705883)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.41960785, 0.26666668, 0.13725491, 1)
+
+[node name="Hud" type="CanvasLayer" unique_id=923588629]
+layer = 5
+script = ExtResource("1_e0nub")
+
+[node name="Root" type="Control" parent="." unique_id=254071740]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+theme = ExtResource("2_w75iv")
+
+[node name="DamageFlash" type="ColorRect" parent="Root" unique_id=1679200067]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.7529412, 0.0627451, 0.0627451, 0)
+
+[node name="Bars" type="VBoxContainer" parent="Root" unique_id=1518642433]
+layout_mode = 1
+offset_right = 156.0
+offset_bottom = 40.0
+pivot_offset = Vector2(16, 16)
+theme_override_constants/separation = 25
+
+[node name="HpBar" parent="Root/Bars" unique_id=1198464108 instance=ExtResource("3_imuuq")]
+layout_mode = 2
+frame_texture = SubResource("AtlasTexture_t55qt")
+fill_texture = SubResource("AtlasTexture_ryepx")
+fill_offset = Vector2(20, 5)
+gap = 0.0
+
+[node name="MpBar" parent="Root/Bars" unique_id=469038102 instance=ExtResource("3_imuuq")]
+layout_mode = 2
+frame_texture = SubResource("AtlasTexture_ns68a")
+fill_texture = SubResource("AtlasTexture_4nvk2")
+fill_offset = Vector2(20, 5)
+gap = 0.0
+
+[node name="Compass" type="Panel" parent="Root" unique_id=175893176]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -226.0
+offset_top = -25.0
+offset_right = 202.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_h0jfm")
+script = ExtResource("4_w75iv")
+
+[node name="Strip" type="Control" parent="Root/Compass" unique_id=1306845975]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0

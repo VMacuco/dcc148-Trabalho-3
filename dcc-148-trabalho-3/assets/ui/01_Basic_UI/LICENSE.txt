@@ -1,0 +1,52 @@
+# DARK FANTASY RPG UI KIT
+## LICENSE AGREEMENT
+
+Copyright © 2026 KENMI. All rights reserved.
+
+Thank you for purchasing Dark Fantasy RPG UI Kit!
+
+By downloading or using these assets, you agree to the following terms.
+
+### 1. PERMITTED USE
+
+You are allowed to:
+
+- Use these assets in personal and commercial games.
+- Modify, recolor, resize, and customize the assets.
+- Use the assets in 2D and 3D game projects.
+- Use the assets in games published on platforms such as Steam, itch.io, and other game stores.
+- Include the assets in completed games and interactive projects.
+
+### 2. PROHIBITED USE
+
+You are NOT allowed to:
+
+- Resell or redistribute the original assets.
+- Share or upload the asset files publicly.
+- Include the assets in another asset pack or resource collection.
+- Claim the original assets as your own creations.
+- Sell the assets individually or as modified standalone UI packs.
+
+### 3. MODIFICATIONS
+
+You may modify the assets for use in your own projects.
+
+However, modified versions must not be redistributed or sold as standalone assets.
+
+### 4. OWNERSHIP
+
+The original asset collection is credited to Dravn.
+
+Purchasing or downloading this pack does not transfer ownership of the original assets.
+
+### 5. DISCLAIMER
+
+These assets are provided "AS IS", without any guarantee of compatibility with every game engine or software.
+
+### 6. CONTACT
+
+For questions about licensing or usage, please contact the asset creator through the itch.io asset page.
+
+Thank you for supporting Dravn!
+
+**Dravn — Dark Fantasy Game Assets**
