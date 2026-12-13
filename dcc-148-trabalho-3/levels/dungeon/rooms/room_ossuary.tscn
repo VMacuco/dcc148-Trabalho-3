@@ -5,9 +5,6 @@
 [ext_resource type="PackedScene" uid="uid://brsx6rwhbwfay" path="res://assets/models/environment/Modular Dungeon/PROP_13_SkeletonRemains.glb" id="3_4eu0u"]
 [ext_resource type="PackedScene" uid="uid://cog3dqs1gq0vc" path="res://assets/models/environment/Modular Dungeon/PROP_14_Skull.glb" id="4_5e8a8"]
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_h0jfm"]
-size = Vector3(1, 0.25, 1)
-
 [sub_resource type="BoxShape3D" id="BoxShape3D_ryepx"]
 size = Vector3(0.5, 0.5, 0.5)
 
@@ -58,191 +55,65 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 6)
 [node name="Bones" parent="Props/BonesNodes" unique_id=1046991030 instance=ExtResource("2_a4cys")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.793342, 0, 2.349362)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Props/BonesNodes/Bones" unique_id=756499621]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Props/BonesNodes/Bones/StaticBody3D" unique_id=844726199]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.125, 0)
-shape = SubResource("BoxShape3D_h0jfm")
-
 [node name="Bones2" parent="Props/BonesNodes" unique_id=2031249714 instance=ExtResource("2_a4cys")]
 transform = Transform3D(0.86185634, 0, 0.50715256, 0, 1, 0, -0.50715256, 0, 0.86185634, 4.441157, 0, 2.6205282)
-
-[node name="StaticBody3D" type="StaticBody3D" parent="Props/BonesNodes/Bones2" unique_id=574728411]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Props/BonesNodes/Bones2/StaticBody3D" unique_id=399565565]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.125, 0)
-shape = SubResource("BoxShape3D_h0jfm")
 
 [node name="Bones3" parent="Props/BonesNodes" unique_id=1764058855 instance=ExtResource("2_a4cys")]
 transform = Transform3D(0.11865545, 0, -0.9929355, 0, 1, 0, 0.9929355, 0, 0.11865545, 3.4166236, 0, 2.724615)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Props/BonesNodes/Bones3" unique_id=1459674096]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Props/BonesNodes/Bones3/StaticBody3D" unique_id=1422736453]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.125, 0)
-shape = SubResource("BoxShape3D_h0jfm")
-
 [node name="Bones4" parent="Props/BonesNodes" unique_id=1466943111 instance=ExtResource("2_a4cys")]
 transform = Transform3D(-0.96662676, 0, 0.2561889, 0, 1, 0, -0.2561889, 0, -0.96662676, 7.106725, 0, 1.3480163)
-
-[node name="StaticBody3D" type="StaticBody3D" parent="Props/BonesNodes/Bones4" unique_id=1188956334]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Props/BonesNodes/Bones4/StaticBody3D" unique_id=659065146]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07467842, 0.125, -0.2817695)
-shape = SubResource("BoxShape3D_h0jfm")
 
 [node name="Bones5" parent="Props/BonesNodes" unique_id=1292445612 instance=ExtResource("2_a4cys")]
 transform = Transform3D(0.88478285, 0, 0.4660035, 0, 1, 0, -0.4660035, 0, 0.88478285, 2.9944272, 0, 3.9048185)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Props/BonesNodes/Bones5" unique_id=507845402]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Props/BonesNodes/Bones5/StaticBody3D" unique_id=2127029283]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.125, 0)
-shape = SubResource("BoxShape3D_h0jfm")
-
 [node name="Bones6" parent="Props/BonesNodes" unique_id=1159113778 instance=ExtResource("2_a4cys")]
 transform = Transform3D(-0.38094887, 0, -0.92459613, 0, 1, 0, 0.92459613, 0, -0.38094887, 2.5523942, 0, 5.0207305)
-
-[node name="StaticBody3D" type="StaticBody3D" parent="Props/BonesNodes/Bones6" unique_id=1966131043]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Props/BonesNodes/Bones6/StaticBody3D" unique_id=962572187]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.125, 0)
-shape = SubResource("BoxShape3D_h0jfm")
 
 [node name="Bones7" parent="Props/BonesNodes" unique_id=1832396271 instance=ExtResource("2_a4cys")]
 transform = Transform3D(0.54087543, 0, -0.8411027, 0, 1, 0, 0.8411027, 0, 0.54087543, 7.082626, 0, -2.0460205)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Props/BonesNodes/Bones7" unique_id=2085213751]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Props/BonesNodes/Bones7/StaticBody3D" unique_id=610437783]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.125, 0)
-shape = SubResource("BoxShape3D_h0jfm")
-
 [node name="Bones8" parent="Props/BonesNodes" unique_id=638998373 instance=ExtResource("2_a4cys")]
 transform = Transform3D(0.7168604, 0, 0.69721675, 0, 1, 0, -0.69721675, 0, 0.7168604, 5.793342, 0, -1.9421306)
-
-[node name="StaticBody3D" type="StaticBody3D" parent="Props/BonesNodes/Bones8" unique_id=2004731479]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Props/BonesNodes/Bones8/StaticBody3D" unique_id=1103728011]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.125, 0)
-shape = SubResource("BoxShape3D_h0jfm")
 
 [node name="Bones9" parent="Props/BonesNodes" unique_id=1273376900 instance=ExtResource("2_a4cys")]
 transform = Transform3D(0.4263, 0, -0.90458184, 0, 1, 0, 0.90458184, 0, 0.4263, 4.3548703, 0, -2.2934952)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Props/BonesNodes/Bones9" unique_id=64163315]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Props/BonesNodes/Bones9/StaticBody3D" unique_id=1366426857]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.125, 0)
-shape = SubResource("BoxShape3D_h0jfm")
-
 [node name="Bones10" parent="Props/BonesNodes" unique_id=288943276 instance=ExtResource("2_a4cys")]
 transform = Transform3D(-0.6217631, 0, -0.7832054, 0, 1, 0, 0.7832054, 0, -0.6217631, 4.055347, 0, -3.2957492)
-
-[node name="StaticBody3D" type="StaticBody3D" parent="Props/BonesNodes/Bones10" unique_id=2119659716]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Props/BonesNodes/Bones10/StaticBody3D" unique_id=1593514969]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.125, 0)
-shape = SubResource("BoxShape3D_h0jfm")
 
 [node name="Bones11" parent="Props/BonesNodes" unique_id=817057451 instance=ExtResource("2_a4cys")]
 transform = Transform3D(-0.41829222, 0, 0.9083125, 0, 1, 0, -0.9083125, 0, -0.41829222, 4.5875897, 0, -4.4050045)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Props/BonesNodes/Bones11" unique_id=906507283]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Props/BonesNodes/Bones11/StaticBody3D" unique_id=1144548427]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.125, 0)
-shape = SubResource("BoxShape3D_h0jfm")
-
 [node name="Bones12" parent="Props/BonesNodes" unique_id=1627228253 instance=ExtResource("2_a4cys")]
 transform = Transform3D(-0.12076765, 0, 0.9926808, 0, 1, 0, -0.9926808, 0, -0.12076765, -2.98704, -0.038145065, 2.349362)
-
-[node name="StaticBody3D" type="StaticBody3D" parent="Props/BonesNodes/Bones12" unique_id=2039658418]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Props/BonesNodes/Bones12/StaticBody3D" unique_id=887889235]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.125, 0)
-shape = SubResource("BoxShape3D_h0jfm")
 
 [node name="Bones13" parent="Props/BonesNodes" unique_id=438722503 instance=ExtResource("2_a4cys")]
 transform = Transform3D(0.36867312, 0, -0.9295591, 0, 1, 0, 0.9295591, 0, 0.36867312, -2.2621012, 0, 3.3744144)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Props/BonesNodes/Bones13" unique_id=1189108115]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Props/BonesNodes/Bones13/StaticBody3D" unique_id=52874757]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.125, 0)
-shape = SubResource("BoxShape3D_h0jfm")
-
 [node name="Bones14" parent="Props/BonesNodes" unique_id=2025192946 instance=ExtResource("2_a4cys")]
 transform = Transform3D(-0.61913794, 0, -0.78528225, 0, 1, 0, 0.78528225, 0, -0.61913794, -5.573822, 0, 1.6284595)
-
-[node name="StaticBody3D" type="StaticBody3D" parent="Props/BonesNodes/Bones14" unique_id=2144351329]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Props/BonesNodes/Bones14/StaticBody3D" unique_id=1149602566]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.125, 0)
-shape = SubResource("BoxShape3D_h0jfm")
 
 [node name="Bones15" parent="Props/BonesNodes" unique_id=1513561138 instance=ExtResource("2_a4cys")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.361794, 0, 2.349362)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Props/BonesNodes/Bones15" unique_id=1959521411]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Props/BonesNodes/Bones15/StaticBody3D" unique_id=19894648]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.125, 0)
-shape = SubResource("BoxShape3D_h0jfm")
-
 [node name="Bones16" parent="Props/BonesNodes" unique_id=1037681459 instance=ExtResource("2_a4cys")]
 transform = Transform3D(0.5771503, 0, 0.816638, 0, 1, 0, -0.816638, 0, 0.5771503, -6.9458623, 0, 1.7360954)
-
-[node name="StaticBody3D" type="StaticBody3D" parent="Props/BonesNodes/Bones16" unique_id=1434958046]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Props/BonesNodes/Bones16/StaticBody3D" unique_id=1441136562]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.125, 0)
-shape = SubResource("BoxShape3D_h0jfm")
 
 [node name="Bones17" parent="Props/BonesNodes" unique_id=61169969 instance=ExtResource("2_a4cys")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.989801, 0, -2.3527565)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Props/BonesNodes/Bones17" unique_id=2034916968]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Props/BonesNodes/Bones17/StaticBody3D" unique_id=2068825341]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.125, 0)
-shape = SubResource("BoxShape3D_h0jfm")
-
 [node name="Bones18" parent="Props/BonesNodes" unique_id=158758918 instance=ExtResource("2_a4cys")]
 transform = Transform3D(0.99719703, -0.01639469, -0.07300383, -0.013885708, 0.9181998, -0.3958747, 0.07352227, 0.39577866, 0.9153981, -1.9445939, 0, -2.9196832)
-
-[node name="StaticBody3D" type="StaticBody3D" parent="Props/BonesNodes/Bones18" unique_id=210978000]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Props/BonesNodes/Bones18/StaticBody3D" unique_id=350707613]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.125, 0)
-shape = SubResource("BoxShape3D_h0jfm")
 
 [node name="Bones19" parent="Props/BonesNodes" unique_id=856268719 instance=ExtResource("2_a4cys")]
 transform = Transform3D(-0.75256383, 0, -0.6585193, 0, 1, 0, 0.6585193, 0, -0.75256383, -4.494624, 0, -2.3527565)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Props/BonesNodes/Bones19" unique_id=602334697]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Props/BonesNodes/Bones19/StaticBody3D" unique_id=1213094240]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.125, 0)
-shape = SubResource("BoxShape3D_h0jfm")
-
 [node name="Bones20" parent="Props/BonesNodes" unique_id=864896614 instance=ExtResource("2_a4cys")]
 transform = Transform3D(-0.32069162, 0, -0.94718367, 0, 1, 0, 0.94718367, 0, -0.32069162, -5.883923, 0, -3.404717)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Props/BonesNodes/Bones20" unique_id=36397020]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Props/BonesNodes/Bones20/StaticBody3D" unique_id=318643274]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.125, 0)
-shape = SubResource("BoxShape3D_h0jfm")
-
 [node name="Bones21" parent="Props/BonesNodes" unique_id=1101743759 instance=ExtResource("2_a4cys")]
 transform = Transform3D(-0.8668331, 0, 0.4985984, 0, 1, 0, -0.4985984, 0, -0.8668331, -6.213186, 0, -4.624836)
-
-[node name="StaticBody3D" type="StaticBody3D" parent="Props/BonesNodes/Bones21" unique_id=65037551]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Props/BonesNodes/Bones21/StaticBody3D" unique_id=1558505784]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.125, 0)
-shape = SubResource("BoxShape3D_h0jfm")
 
 [node name="SkeletonNodes" type="Node3D" parent="Props" unique_id=2008960730]
 

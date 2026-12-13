@@ -59,9 +59,7 @@ func generate(requested_seed: int = -1) -> void:
 	await _nav_region.bake_finished
 	_update_navmesh_debug()
 	await get_tree().physics_frame
-	for id in layout.leaves.size():
-		if id != layout.spawn_id and id != layout.exit_id:
-			_spawn_mobs()
+	_spawn_mobs()
 	dungeon_generated.emit()
 
 
@@ -228,7 +226,7 @@ func _spawn_mobs() -> void:
 		if total >= config.mob_budget:
 			break
 		var id: int = c[0]
-		if per_room.get(id, 0) >= config.max_mobs_per_room:
+		if per_room.get(id, 0) >= config.max_mob_per_room:
 			continue
 		per_room[id] = per_room.get(id, 0) + 1
 		var marker := c[1] as Marker3D
