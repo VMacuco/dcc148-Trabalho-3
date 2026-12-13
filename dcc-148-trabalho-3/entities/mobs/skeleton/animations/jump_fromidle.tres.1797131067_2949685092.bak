@@ -1,0 +1,44 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://c0ot84x6l3jc4"]
+
+[resource]
+animations = [{
+"frames": [],
+"loop": 0,
+"name": &"jump_fromidle_000",
+"speed": 12.0
+}, {
+"frames": [],
+"loop": 0,
+"name": &"jump_fromidle_045",
+"speed": 12.0
+}, {
+"frames": [],
+"loop": 0,
+"name": &"jump_fromidle_090",
+"speed": 12.0
+}, {
+"frames": [],
+"loop": 0,
+"name": &"jump_fromidle_135",
+"speed": 12.0
+}, {
+"frames": [],
+"loop": 0,
+"name": &"jump_fromidle_180",
+"speed": 12.0
+}, {
+"frames": [],
+"loop": 0,
+"name": &"jump_fromidle_225",
+"speed": 12.0
+}, {
+"frames": [],
+"loop": 0,
+"name": &"jump_fromidle_270",
+"speed": 12.0
+}, {
+"frames": [],
+"loop": 0,
+"name": &"jump_fromidle_315",
+"speed": 12.0
+}]

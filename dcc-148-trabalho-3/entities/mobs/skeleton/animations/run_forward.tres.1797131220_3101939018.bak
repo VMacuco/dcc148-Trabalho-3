@@ -1,0 +1,44 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://b5pnc1jurh3x"]
+
+[resource]
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"run_forward_000",
+"speed": 12.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"run_forward_045",
+"speed": 12.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"run_forward_090",
+"speed": 12.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"run_forward_135",
+"speed": 12.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"run_forward_180",
+"speed": 12.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"run_forward_225",
+"speed": 12.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"run_forward_270",
+"speed": 12.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"run_forward_315",
+"speed": 12.0
+}]

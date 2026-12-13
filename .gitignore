@@ -1,0 +1,10 @@
+# Visual Studio local files
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.rsuser
+
+# GitHub Copilot local indexes
+CopilotIndices/

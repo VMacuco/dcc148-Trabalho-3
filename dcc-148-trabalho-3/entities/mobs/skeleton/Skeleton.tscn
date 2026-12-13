@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://b3jyi6e241t18"]
 
 [ext_resource type="Script" uid="uid://d0vaq8s08gph" path="res://entities/mobs/skeleton/skeleton.gd" id="1_8mg5e"]
+[ext_resource type="SpriteFrames" uid="uid://bqqw1lu22xepf" path="res://entities/mobs/skeleton/animations/idle_simple.tres" id="4_sprite"]
 [ext_resource type="Script" uid="uid://d27r5lhrl2838" path="res://comom/Collisions/hitbox.gd" id="2_lhnaq"]
 [ext_resource type="Script" uid="uid://bnnmeim312atm" path="res://entities/player/hurtbox.gd" id="3_xqefl"]
 
@@ -26,6 +27,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("CapsuleShape3D_g6tdp")
 
 [node name="Visual" type="Node3D" parent="." unique_id=1478392896]
+visible = false
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." ]
+billboard = 2
+sprite_frames = ExtResource("4_sprite")
+animation = &"idle_simple_000"
 
 [node name="corpinho" type="MeshInstance3D" parent="Visual" unique_id=454599588]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)

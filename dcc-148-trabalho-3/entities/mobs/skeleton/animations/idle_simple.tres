@@ -1,0 +1,813 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://bqqw1lu22xepf"]
+
+[ext_resource type="Texture2D" uid="uid://djsy4xcha3cm2" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/000/Idle_Simple_000_0001.png" id="1_o3up7"]
+[ext_resource type="Texture2D" uid="uid://c3y4sspveulvb" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/000/Idle_Simple_000_0002.png" id="2_iqlvg"]
+[ext_resource type="Texture2D" uid="uid://io4g4mkq6q2e" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/000/Idle_Simple_000_0003.png" id="3_ecw4q"]
+[ext_resource type="Texture2D" uid="uid://doqmgeh1i0t62" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/000/Idle_Simple_000_0004.png" id="4_y0l7a"]
+[ext_resource type="Texture2D" uid="uid://vq7ef6gs0wiy" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/000/Idle_Simple_000_0005.png" id="5_kd1ke"]
+[ext_resource type="Texture2D" uid="uid://bte26ulsxcaud" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/000/Idle_Simple_000_0006.png" id="6_xb2rk"]
+[ext_resource type="Texture2D" uid="uid://ckdnnat6xc1nm" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/000/Idle_Simple_000_0007.png" id="7_ss7de"]
+[ext_resource type="Texture2D" uid="uid://c8l2a7r5hci7p" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/000/Idle_Simple_000_0008.png" id="8_ei0ck"]
+[ext_resource type="Texture2D" uid="uid://dngxn73i1eelh" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/000/Idle_Simple_000_0009.png" id="9_rd7f3"]
+[ext_resource type="Texture2D" uid="uid://u8qriqo8nw04" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/000/Idle_Simple_000_0010.png" id="10_1qr4w"]
+[ext_resource type="Texture2D" uid="uid://pq2rccmxkfsh" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/000/Idle_Simple_000_0011.png" id="11_qsvh4"]
+[ext_resource type="Texture2D" uid="uid://clgvtdrg6cc8c" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/000/Idle_Simple_000_0012.png" id="12_o01jd"]
+[ext_resource type="Texture2D" uid="uid://btndpdxfwkfe0" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/000/Idle_Simple_000_0013.png" id="13_84nrp"]
+[ext_resource type="Texture2D" uid="uid://jlijf0wv1po4" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/000/Idle_Simple_000_0014.png" id="14_c3n0u"]
+[ext_resource type="Texture2D" uid="uid://cgbovvwl3nmsi" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/000/Idle_Simple_000_0015.png" id="15_u63t6"]
+[ext_resource type="Texture2D" uid="uid://b7ovb72pdqxjd" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/000/Idle_Simple_000_0016.png" id="16_orvqp"]
+[ext_resource type="Texture2D" uid="uid://ccy2q260iff7j" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/000/Idle_Simple_000_0017.png" id="17_rn77o"]
+[ext_resource type="Texture2D" uid="uid://du2uqtcpsjq5j" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/000/Idle_Simple_000_0018.png" id="18_od3o8"]
+[ext_resource type="Texture2D" uid="uid://c543snrvgbt58" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/000/Idle_Simple_000_0019.png" id="19_hsok8"]
+[ext_resource type="Texture2D" uid="uid://ckv7rkh8rtu7q" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/000/Idle_Simple_000_0020.png" id="20_t6fe7"]
+[ext_resource type="Texture2D" uid="uid://dcpxuw6hd5ik4" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/000/Idle_Simple_000_0021.png" id="21_tnulm"]
+[ext_resource type="Texture2D" uid="uid://bgoaaubvq3ebt" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/000/Idle_Simple_000_0022.png" id="22_vhmmu"]
+[ext_resource type="Texture2D" uid="uid://b7djlwi25m15q" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/000/Idle_Simple_000_0023.png" id="23_w01we"]
+[ext_resource type="Texture2D" uid="uid://bme0f68jhf2rq" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/000/Idle_Simple_000_0024.png" id="24_48yei"]
+[ext_resource type="Texture2D" uid="uid://bmphh2gwfm0bj" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/045/Idle_Simple_045_0001.png" id="25_cotdh"]
+[ext_resource type="Texture2D" uid="uid://b7kbyjn25ayfa" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/045/Idle_Simple_045_0002.png" id="26_r5unt"]
+[ext_resource type="Texture2D" uid="uid://be3ivjadchlwf" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/045/Idle_Simple_045_0003.png" id="27_j2sf4"]
+[ext_resource type="Texture2D" uid="uid://b0wl3r86ilv4" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/045/Idle_Simple_045_0004.png" id="28_tvlcs"]
+[ext_resource type="Texture2D" uid="uid://ccgtnagak7x1e" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/045/Idle_Simple_045_0005.png" id="29_2oxnv"]
+[ext_resource type="Texture2D" uid="uid://8um1xjec3oks" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/045/Idle_Simple_045_0006.png" id="30_usqy0"]
+[ext_resource type="Texture2D" uid="uid://blwh1fimtsdj" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/045/Idle_Simple_045_0007.png" id="31_lpjw8"]
+[ext_resource type="Texture2D" uid="uid://dui4hmf1tirn7" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/045/Idle_Simple_045_0008.png" id="32_buwae"]
+[ext_resource type="Texture2D" uid="uid://bvgib443bskv8" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/045/Idle_Simple_045_0009.png" id="33_256es"]
+[ext_resource type="Texture2D" uid="uid://b0aluefolsjyf" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/045/Idle_Simple_045_0010.png" id="34_5p0pn"]
+[ext_resource type="Texture2D" uid="uid://5br6oa5qp704" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/045/Idle_Simple_045_0011.png" id="35_f76l7"]
+[ext_resource type="Texture2D" uid="uid://b0bm4do2l8wsd" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/045/Idle_Simple_045_0012.png" id="36_6uptx"]
+[ext_resource type="Texture2D" uid="uid://bfe6f00upu1d1" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/045/Idle_Simple_045_0013.png" id="37_oukek"]
+[ext_resource type="Texture2D" uid="uid://d2psvlbm2q765" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/045/Idle_Simple_045_0014.png" id="38_uaamk"]
+[ext_resource type="Texture2D" uid="uid://dftu210xo4pid" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/045/Idle_Simple_045_0015.png" id="39_aiyja"]
+[ext_resource type="Texture2D" uid="uid://tim7uw40mbb3" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/045/Idle_Simple_045_0016.png" id="40_pxrs2"]
+[ext_resource type="Texture2D" uid="uid://cap7ycv7q1w76" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/045/Idle_Simple_045_0017.png" id="41_5rnmw"]
+[ext_resource type="Texture2D" uid="uid://omtp0lb7b7he" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/045/Idle_Simple_045_0018.png" id="42_pn744"]
+[ext_resource type="Texture2D" uid="uid://75hpuejmic8j" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/045/Idle_Simple_045_0019.png" id="43_i05uu"]
+[ext_resource type="Texture2D" uid="uid://brw5dugt2xhny" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/045/Idle_Simple_045_0020.png" id="44_rwpnb"]
+[ext_resource type="Texture2D" uid="uid://pu0673t8nusu" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/045/Idle_Simple_045_0021.png" id="45_wa8hr"]
+[ext_resource type="Texture2D" uid="uid://h1pw05nr6p6f" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/045/Idle_Simple_045_0022.png" id="46_51o4w"]
+[ext_resource type="Texture2D" uid="uid://bs6u12mrtxtdp" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/045/Idle_Simple_045_0023.png" id="47_82565"]
+[ext_resource type="Texture2D" uid="uid://mcrucusq6kbj" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/045/Idle_Simple_045_0024.png" id="48_eerco"]
+[ext_resource type="Texture2D" uid="uid://bme8xs1s4bgv8" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/090/Idle_Simple_090_0001.png" id="49_7x18j"]
+[ext_resource type="Texture2D" uid="uid://dpaxh8uy631pc" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/090/Idle_Simple_090_0002.png" id="50_62n8q"]
+[ext_resource type="Texture2D" uid="uid://cuhkffiqffs1p" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/090/Idle_Simple_090_0003.png" id="51_6pg47"]
+[ext_resource type="Texture2D" uid="uid://clg7hwgwm36tt" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/090/Idle_Simple_090_0004.png" id="52_30f0k"]
+[ext_resource type="Texture2D" uid="uid://cd05vtfad4ptr" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/090/Idle_Simple_090_0005.png" id="53_of8j1"]
+[ext_resource type="Texture2D" uid="uid://c5p3pxxi3i4dj" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/090/Idle_Simple_090_0006.png" id="54_06tjs"]
+[ext_resource type="Texture2D" uid="uid://bqaqaf2qeq3q3" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/090/Idle_Simple_090_0007.png" id="55_6vyqo"]
+[ext_resource type="Texture2D" uid="uid://yg647adllb4v" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/090/Idle_Simple_090_0008.png" id="56_g5bmj"]
+[ext_resource type="Texture2D" uid="uid://8728mrt440p8" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/090/Idle_Simple_090_0009.png" id="57_7lhti"]
+[ext_resource type="Texture2D" uid="uid://b2ne12djminhj" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/090/Idle_Simple_090_0010.png" id="58_qrm5o"]
+[ext_resource type="Texture2D" uid="uid://dl4pp8glku3y7" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/090/Idle_Simple_090_0011.png" id="59_j3dwe"]
+[ext_resource type="Texture2D" uid="uid://opo4sqpwh33j" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/090/Idle_Simple_090_0012.png" id="60_m1txa"]
+[ext_resource type="Texture2D" uid="uid://ualbiaj4w2bp" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/090/Idle_Simple_090_0013.png" id="61_lqh54"]
+[ext_resource type="Texture2D" uid="uid://bjcvxgg4imygg" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/090/Idle_Simple_090_0014.png" id="62_mpljh"]
+[ext_resource type="Texture2D" uid="uid://cf7rnqyivddp6" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/090/Idle_Simple_090_0015.png" id="63_yhoyw"]
+[ext_resource type="Texture2D" uid="uid://b8eshubuq4fmd" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/090/Idle_Simple_090_0016.png" id="64_rj1u3"]
+[ext_resource type="Texture2D" uid="uid://dirercw40kwfb" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/090/Idle_Simple_090_0017.png" id="65_j7d56"]
+[ext_resource type="Texture2D" uid="uid://bsqlw3sqjcita" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/090/Idle_Simple_090_0018.png" id="66_oty4o"]
+[ext_resource type="Texture2D" uid="uid://crutr5fogi6f2" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/090/Idle_Simple_090_0019.png" id="67_6j2cw"]
+[ext_resource type="Texture2D" uid="uid://dpus8s64gtpo" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/090/Idle_Simple_090_0020.png" id="68_igqum"]
+[ext_resource type="Texture2D" uid="uid://b7l5olnjhiskm" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/090/Idle_Simple_090_0021.png" id="69_3as11"]
+[ext_resource type="Texture2D" uid="uid://dwbpikaol8fhn" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/090/Idle_Simple_090_0022.png" id="70_j8sos"]
+[ext_resource type="Texture2D" uid="uid://dypua5jifcauk" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/090/Idle_Simple_090_0023.png" id="71_r2am5"]
+[ext_resource type="Texture2D" uid="uid://dy67vqbexjcdo" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/090/Idle_Simple_090_0024.png" id="72_864uv"]
+[ext_resource type="Texture2D" uid="uid://d02cy1svje6ib" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/135/Idle_Simple_135_0001.png" id="73_hf62o"]
+[ext_resource type="Texture2D" uid="uid://u1lla7urxuyy" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/135/Idle_Simple_135_0002.png" id="74_q3hl8"]
+[ext_resource type="Texture2D" uid="uid://cau5jqchywq8d" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/135/Idle_Simple_135_0003.png" id="75_ga65q"]
+[ext_resource type="Texture2D" uid="uid://doigl7tf5qtve" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/135/Idle_Simple_135_0004.png" id="76_ixkxs"]
+[ext_resource type="Texture2D" uid="uid://bmh4k6wleany7" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/135/Idle_Simple_135_0005.png" id="77_ceaw8"]
+[ext_resource type="Texture2D" uid="uid://drflagx5qptvp" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/135/Idle_Simple_135_0006.png" id="78_bppei"]
+[ext_resource type="Texture2D" uid="uid://deu5aald6ialn" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/135/Idle_Simple_135_0007.png" id="79_y0hgg"]
+[ext_resource type="Texture2D" uid="uid://bvrlp7sluaqmq" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/135/Idle_Simple_135_0008.png" id="80_klf3q"]
+[ext_resource type="Texture2D" uid="uid://bk8h36giveb8d" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/135/Idle_Simple_135_0009.png" id="81_8acot"]
+[ext_resource type="Texture2D" uid="uid://bsr82id17efgk" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/135/Idle_Simple_135_0010.png" id="82_g2l74"]
+[ext_resource type="Texture2D" uid="uid://df2pboc41xlu2" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/135/Idle_Simple_135_0011.png" id="83_gjhux"]
+[ext_resource type="Texture2D" uid="uid://b5muvelfbq0js" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/135/Idle_Simple_135_0012.png" id="84_45ayo"]
+[ext_resource type="Texture2D" uid="uid://xux2jj4tjpl5" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/135/Idle_Simple_135_0013.png" id="85_5ovx8"]
+[ext_resource type="Texture2D" uid="uid://cc80ktd2cxidk" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/135/Idle_Simple_135_0014.png" id="86_l53i5"]
+[ext_resource type="Texture2D" uid="uid://cnjkrsqjjdpvm" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/135/Idle_Simple_135_0015.png" id="87_tgoev"]
+[ext_resource type="Texture2D" uid="uid://7gd0ruxv5v84" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/135/Idle_Simple_135_0016.png" id="88_m4b1u"]
+[ext_resource type="Texture2D" uid="uid://d1ym1xj8uvpp7" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/135/Idle_Simple_135_0017.png" id="89_pcqmf"]
+[ext_resource type="Texture2D" uid="uid://dia6guwjajh28" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/135/Idle_Simple_135_0018.png" id="90_3f443"]
+[ext_resource type="Texture2D" uid="uid://vv0rchds7odl" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/135/Idle_Simple_135_0019.png" id="91_f42d0"]
+[ext_resource type="Texture2D" uid="uid://rtcmuithm82o" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/135/Idle_Simple_135_0020.png" id="92_qeqc8"]
+[ext_resource type="Texture2D" uid="uid://q0tcggmcup0w" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/135/Idle_Simple_135_0021.png" id="93_cmg74"]
+[ext_resource type="Texture2D" uid="uid://cnn7rl442852l" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/135/Idle_Simple_135_0022.png" id="94_pu1kp"]
+[ext_resource type="Texture2D" uid="uid://gw8edut54lns" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/135/Idle_Simple_135_0023.png" id="95_d1og8"]
+[ext_resource type="Texture2D" uid="uid://dr8phwf8d1y80" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/135/Idle_Simple_135_0024.png" id="96_3bda2"]
+[ext_resource type="Texture2D" uid="uid://doe5duf3yxqc0" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/180/Idle_Simple_180_0001.png" id="97_7pq5o"]
+[ext_resource type="Texture2D" uid="uid://dwnkhdymvo0b1" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/180/Idle_Simple_180_0002.png" id="98_tmqwc"]
+[ext_resource type="Texture2D" uid="uid://c3hda1v3jvmgp" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/180/Idle_Simple_180_0003.png" id="99_ub518"]
+[ext_resource type="Texture2D" uid="uid://bq74e7ndt0kfd" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/180/Idle_Simple_180_0004.png" id="100_dohq8"]
+[ext_resource type="Texture2D" uid="uid://dejydav41ghgq" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/180/Idle_Simple_180_0005.png" id="101_nnpoq"]
+[ext_resource type="Texture2D" uid="uid://ckigil68eq3bf" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/180/Idle_Simple_180_0006.png" id="102_ysr6f"]
+[ext_resource type="Texture2D" uid="uid://bak4s3a14nb5q" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/180/Idle_Simple_180_0007.png" id="103_q47j0"]
+[ext_resource type="Texture2D" uid="uid://d884buk3i3y6" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/180/Idle_Simple_180_0008.png" id="104_3hal8"]
+[ext_resource type="Texture2D" uid="uid://b0daueaprtg8y" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/180/Idle_Simple_180_0009.png" id="105_w2kjv"]
+[ext_resource type="Texture2D" uid="uid://jd873r7lbue5" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/180/Idle_Simple_180_0010.png" id="106_u5uhi"]
+[ext_resource type="Texture2D" uid="uid://dysad6wtompwe" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/180/Idle_Simple_180_0011.png" id="107_2i37c"]
+[ext_resource type="Texture2D" uid="uid://5nb5d4l6cp11" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/180/Idle_Simple_180_0012.png" id="108_yk6k7"]
+[ext_resource type="Texture2D" uid="uid://cnyl00b7yp02g" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/180/Idle_Simple_180_0013.png" id="109_p3on1"]
+[ext_resource type="Texture2D" uid="uid://crx56s7llmjhw" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/180/Idle_Simple_180_0014.png" id="110_bkmbi"]
+[ext_resource type="Texture2D" uid="uid://d0p6ojqgoefgh" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/180/Idle_Simple_180_0015.png" id="111_1lw1r"]
+[ext_resource type="Texture2D" uid="uid://bod8nikyajwpi" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/180/Idle_Simple_180_0016.png" id="112_v5gkx"]
+[ext_resource type="Texture2D" uid="uid://cpumd1c4h2oci" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/180/Idle_Simple_180_0017.png" id="113_jhmcy"]
+[ext_resource type="Texture2D" uid="uid://dh5b4mkxqw5gj" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/180/Idle_Simple_180_0018.png" id="114_s5a5d"]
+[ext_resource type="Texture2D" uid="uid://b0pgh4mv4bfvf" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/180/Idle_Simple_180_0019.png" id="115_kk5t2"]
+[ext_resource type="Texture2D" uid="uid://beyd65blnv2m6" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/180/Idle_Simple_180_0020.png" id="116_xt3fc"]
+[ext_resource type="Texture2D" uid="uid://ceuccqui8srlr" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/180/Idle_Simple_180_0021.png" id="117_bkm1o"]
+[ext_resource type="Texture2D" uid="uid://bjo1hy5myk8se" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/180/Idle_Simple_180_0022.png" id="118_ipjio"]
+[ext_resource type="Texture2D" uid="uid://cfq84pwvl1bl0" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/180/Idle_Simple_180_0023.png" id="119_182m7"]
+[ext_resource type="Texture2D" uid="uid://cohjnrd6ryd0l" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/180/Idle_Simple_180_0024.png" id="120_1oiau"]
+[ext_resource type="Texture2D" uid="uid://nil5g05vnes2" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/225/Idle_Simple_225_0001.png" id="121_bowic"]
+[ext_resource type="Texture2D" uid="uid://di6tx84llvfia" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/225/Idle_Simple_225_0002.png" id="122_c2our"]
+[ext_resource type="Texture2D" uid="uid://mhlugdoypwv6" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/225/Idle_Simple_225_0003.png" id="123_gsxht"]
+[ext_resource type="Texture2D" uid="uid://by08sy1hq7cmv" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/225/Idle_Simple_225_0004.png" id="124_d4042"]
+[ext_resource type="Texture2D" uid="uid://cwx45uq38ey8t" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/225/Idle_Simple_225_0005.png" id="125_w72nr"]
+[ext_resource type="Texture2D" uid="uid://or2br5esryqe" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/225/Idle_Simple_225_0006.png" id="126_dip3x"]
+[ext_resource type="Texture2D" uid="uid://bys1js5jsjqgo" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/225/Idle_Simple_225_0007.png" id="127_3aw3q"]
+[ext_resource type="Texture2D" uid="uid://drv7cgalyvweg" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/225/Idle_Simple_225_0008.png" id="128_b5xyo"]
+[ext_resource type="Texture2D" uid="uid://cyl65ep84m10u" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/225/Idle_Simple_225_0009.png" id="129_02f55"]
+[ext_resource type="Texture2D" uid="uid://cus3jx26pj5ag" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/225/Idle_Simple_225_0010.png" id="130_n0hla"]
+[ext_resource type="Texture2D" uid="uid://8andu5bcafqe" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/225/Idle_Simple_225_0011.png" id="131_mujjy"]
+[ext_resource type="Texture2D" uid="uid://dhivbutnnarmd" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/225/Idle_Simple_225_0012.png" id="132_kqp5f"]
+[ext_resource type="Texture2D" uid="uid://bcb2nrwqomgxm" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/225/Idle_Simple_225_0013.png" id="133_u0whh"]
+[ext_resource type="Texture2D" uid="uid://bjjslskn6b13i" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/225/Idle_Simple_225_0014.png" id="134_j6ldh"]
+[ext_resource type="Texture2D" uid="uid://c4h77jafyq0vd" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/225/Idle_Simple_225_0015.png" id="135_qn41s"]
+[ext_resource type="Texture2D" uid="uid://da5wbslpy86gh" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/225/Idle_Simple_225_0016.png" id="136_vhkrd"]
+[ext_resource type="Texture2D" uid="uid://c5unt38mrt428" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/225/Idle_Simple_225_0017.png" id="137_qa23t"]
+[ext_resource type="Texture2D" uid="uid://8cycl5y2jp8e" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/225/Idle_Simple_225_0018.png" id="138_ikgcl"]
+[ext_resource type="Texture2D" uid="uid://t3rh7hsn4ax3" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/225/Idle_Simple_225_0019.png" id="139_acgh2"]
+[ext_resource type="Texture2D" uid="uid://c2r3aa53m8ee0" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/225/Idle_Simple_225_0020.png" id="140_jborb"]
+[ext_resource type="Texture2D" uid="uid://8466ueofli2s" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/225/Idle_Simple_225_0021.png" id="141_fbvdl"]
+[ext_resource type="Texture2D" uid="uid://cq3yhc2hynpv4" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/225/Idle_Simple_225_0022.png" id="142_3jedd"]
+[ext_resource type="Texture2D" uid="uid://byo15vem3k8fq" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/225/Idle_Simple_225_0023.png" id="143_sqhkp"]
+[ext_resource type="Texture2D" uid="uid://dgf2w4flvbkkd" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/225/Idle_Simple_225_0024.png" id="144_annwp"]
+[ext_resource type="Texture2D" uid="uid://d0pyxk5kupn00" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/270/Idle_Simple_270_0001.png" id="145_n1quj"]
+[ext_resource type="Texture2D" uid="uid://d2khrcxk6csne" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/270/Idle_Simple_270_0002.png" id="146_fcyo8"]
+[ext_resource type="Texture2D" uid="uid://ckr5q0ka1b73" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/270/Idle_Simple_270_0003.png" id="147_ouhhp"]
+[ext_resource type="Texture2D" uid="uid://bdyg5benut151" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/270/Idle_Simple_270_0004.png" id="148_i5psq"]
+[ext_resource type="Texture2D" uid="uid://dnoxe0i6tp6cv" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/270/Idle_Simple_270_0005.png" id="149_nt0ms"]
+[ext_resource type="Texture2D" uid="uid://bopo7unn866w0" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/270/Idle_Simple_270_0006.png" id="150_j72xo"]
+[ext_resource type="Texture2D" uid="uid://1b0une4e6pnq" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/270/Idle_Simple_270_0007.png" id="151_okld2"]
+[ext_resource type="Texture2D" uid="uid://d282t8v5i3mq1" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/270/Idle_Simple_270_0008.png" id="152_y6mn0"]
+[ext_resource type="Texture2D" uid="uid://boofjqang0nph" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/270/Idle_Simple_270_0009.png" id="153_12qfh"]
+[ext_resource type="Texture2D" uid="uid://dd7oakfn2a4ox" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/270/Idle_Simple_270_0010.png" id="154_3hlbb"]
+[ext_resource type="Texture2D" uid="uid://ckio24ooga5co" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/270/Idle_Simple_270_0011.png" id="155_33xel"]
+[ext_resource type="Texture2D" uid="uid://b6cf5e3g2whw7" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/270/Idle_Simple_270_0012.png" id="156_6xhkj"]
+[ext_resource type="Texture2D" uid="uid://dhpltdcatnt3i" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/270/Idle_Simple_270_0013.png" id="157_iqsjh"]
+[ext_resource type="Texture2D" uid="uid://fnx63cfklci1" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/270/Idle_Simple_270_0014.png" id="158_gmasi"]
+[ext_resource type="Texture2D" uid="uid://blx1eppyneg8b" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/270/Idle_Simple_270_0015.png" id="159_xn6am"]
+[ext_resource type="Texture2D" uid="uid://bccxgar6vkr8x" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/270/Idle_Simple_270_0016.png" id="160_iqbw7"]
+[ext_resource type="Texture2D" uid="uid://b7fqjfbolmnpv" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/270/Idle_Simple_270_0017.png" id="161_fhtwu"]
+[ext_resource type="Texture2D" uid="uid://dtv4tuy475lb3" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/270/Idle_Simple_270_0018.png" id="162_kwwtj"]
+[ext_resource type="Texture2D" uid="uid://cal4yibybeil4" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/270/Idle_Simple_270_0019.png" id="163_d5q01"]
+[ext_resource type="Texture2D" uid="uid://bai54qw8pyxef" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/270/Idle_Simple_270_0020.png" id="164_y0t3q"]
+[ext_resource type="Texture2D" uid="uid://je86rxbaeccv" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/270/Idle_Simple_270_0021.png" id="165_ufbj7"]
+[ext_resource type="Texture2D" uid="uid://5h6rrqit5c3l" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/270/Idle_Simple_270_0022.png" id="166_ye5jt"]
+[ext_resource type="Texture2D" uid="uid://bnm1y0cvrvdmv" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/270/Idle_Simple_270_0023.png" id="167_joxcy"]
+[ext_resource type="Texture2D" uid="uid://cxw0ncri6lk2f" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/270/Idle_Simple_270_0024.png" id="168_nu72d"]
+[ext_resource type="Texture2D" uid="uid://cq41j3b6ph2gf" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/315/Idle_Simple_315_0001.png" id="169_ai11t"]
+[ext_resource type="Texture2D" uid="uid://ciigwtyjnlqfw" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/315/Idle_Simple_315_0002.png" id="170_lgvh8"]
+[ext_resource type="Texture2D" uid="uid://1u6weyqg2p46" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/315/Idle_Simple_315_0003.png" id="171_8aiiu"]
+[ext_resource type="Texture2D" uid="uid://dm0wef6voujd2" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/315/Idle_Simple_315_0004.png" id="172_edglp"]
+[ext_resource type="Texture2D" uid="uid://b06gde7ithmtp" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/315/Idle_Simple_315_0005.png" id="173_8jeb0"]
+[ext_resource type="Texture2D" uid="uid://b5fev6ct72ngu" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/315/Idle_Simple_315_0006.png" id="174_oxdtk"]
+[ext_resource type="Texture2D" uid="uid://dumd6jm6gkq8w" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/315/Idle_Simple_315_0007.png" id="175_ayrap"]
+[ext_resource type="Texture2D" uid="uid://dhch3j4n4tpcg" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/315/Idle_Simple_315_0008.png" id="176_758nh"]
+[ext_resource type="Texture2D" uid="uid://bbshwbcg7afao" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/315/Idle_Simple_315_0009.png" id="177_keikv"]
+[ext_resource type="Texture2D" uid="uid://dlmojy3ekuhl5" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/315/Idle_Simple_315_0010.png" id="178_651p3"]
+[ext_resource type="Texture2D" uid="uid://ck105tv0oq770" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/315/Idle_Simple_315_0011.png" id="179_ku7x2"]
+[ext_resource type="Texture2D" uid="uid://c2bdmrnd4r4q5" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/315/Idle_Simple_315_0012.png" id="180_k4v70"]
+[ext_resource type="Texture2D" uid="uid://6hjm0hau7mou" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/315/Idle_Simple_315_0013.png" id="181_rebya"]
+[ext_resource type="Texture2D" uid="uid://by3ps8cpf3hf3" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/315/Idle_Simple_315_0014.png" id="182_7wkkt"]
+[ext_resource type="Texture2D" uid="uid://7s1t2u8iubwf" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/315/Idle_Simple_315_0015.png" id="183_1wtyc"]
+[ext_resource type="Texture2D" uid="uid://los6pbwefhkh" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/315/Idle_Simple_315_0016.png" id="184_f6g5a"]
+[ext_resource type="Texture2D" uid="uid://bit6c73im3knu" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/315/Idle_Simple_315_0017.png" id="185_8d13o"]
+[ext_resource type="Texture2D" uid="uid://d2k7ehmsxqipl" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/315/Idle_Simple_315_0018.png" id="186_rla7x"]
+[ext_resource type="Texture2D" uid="uid://bm6ippikblp7n" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/315/Idle_Simple_315_0019.png" id="187_nfs3v"]
+[ext_resource type="Texture2D" uid="uid://dfdybpil1scfv" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/315/Idle_Simple_315_0020.png" id="188_0gt0m"]
+[ext_resource type="Texture2D" uid="uid://ceqiluxm8nbcu" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/315/Idle_Simple_315_0021.png" id="189_u8er6"]
+[ext_resource type="Texture2D" uid="uid://desclijebpwhn" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/315/Idle_Simple_315_0022.png" id="190_2pacf"]
+[ext_resource type="Texture2D" uid="uid://dtrjrw2sndcq8" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/315/Idle_Simple_315_0023.png" id="191_s06en"]
+[ext_resource type="Texture2D" uid="uid://b4xkfo4iyyiqb" path="res://assets/enemies/skeleton/Directional_Source_1024x1024/Source_1024x1024/Idle_Simple/315/Idle_Simple_315_0024.png" id="192_fd8h3"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_o3up7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_iqlvg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_ecw4q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_y0l7a")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_kd1ke")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_xb2rk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_ss7de")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_ei0ck")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_rd7f3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_1qr4w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_qsvh4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_o01jd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_84nrp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_c3n0u")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_u63t6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_orvqp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_rn77o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_od3o8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_hsok8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_t6fe7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_tnulm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_vhmmu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_w01we")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_48yei")
+}],
+"loop": 1,
+"name": &"idle_simple_000",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("25_cotdh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_r5unt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_j2sf4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_tvlcs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_2oxnv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_usqy0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_lpjw8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_buwae")
+}, {
+"duration": 1.0,
+"texture": ExtResource("33_256es")
+}, {
+"duration": 1.0,
+"texture": ExtResource("34_5p0pn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("35_f76l7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("36_6uptx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("37_oukek")
+}, {
+"duration": 1.0,
+"texture": ExtResource("38_uaamk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("39_aiyja")
+}, {
+"duration": 1.0,
+"texture": ExtResource("40_pxrs2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("41_5rnmw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("42_pn744")
+}, {
+"duration": 1.0,
+"texture": ExtResource("43_i05uu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("44_rwpnb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("45_wa8hr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("46_51o4w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("47_82565")
+}, {
+"duration": 1.0,
+"texture": ExtResource("48_eerco")
+}],
+"loop": 1,
+"name": &"idle_simple_045",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("49_7x18j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("50_62n8q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("51_6pg47")
+}, {
+"duration": 1.0,
+"texture": ExtResource("52_30f0k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("53_of8j1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("54_06tjs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("55_6vyqo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("56_g5bmj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("57_7lhti")
+}, {
+"duration": 1.0,
+"texture": ExtResource("58_qrm5o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("59_j3dwe")
+}, {
+"duration": 1.0,
+"texture": ExtResource("60_m1txa")
+}, {
+"duration": 1.0,
+"texture": ExtResource("61_lqh54")
+}, {
+"duration": 1.0,
+"texture": ExtResource("62_mpljh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("63_yhoyw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("64_rj1u3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("65_j7d56")
+}, {
+"duration": 1.0,
+"texture": ExtResource("66_oty4o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("67_6j2cw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("68_igqum")
+}, {
+"duration": 1.0,
+"texture": ExtResource("69_3as11")
+}, {
+"duration": 1.0,
+"texture": ExtResource("70_j8sos")
+}, {
+"duration": 1.0,
+"texture": ExtResource("71_r2am5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("72_864uv")
+}],
+"loop": 1,
+"name": &"idle_simple_090",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("73_hf62o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("74_q3hl8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("75_ga65q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("76_ixkxs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("77_ceaw8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("78_bppei")
+}, {
+"duration": 1.0,
+"texture": ExtResource("79_y0hgg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("80_klf3q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("81_8acot")
+}, {
+"duration": 1.0,
+"texture": ExtResource("82_g2l74")
+}, {
+"duration": 1.0,
+"texture": ExtResource("83_gjhux")
+}, {
+"duration": 1.0,
+"texture": ExtResource("84_45ayo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("85_5ovx8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("86_l53i5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("87_tgoev")
+}, {
+"duration": 1.0,
+"texture": ExtResource("88_m4b1u")
+}, {
+"duration": 1.0,
+"texture": ExtResource("89_pcqmf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("90_3f443")
+}, {
+"duration": 1.0,
+"texture": ExtResource("91_f42d0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("92_qeqc8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("93_cmg74")
+}, {
+"duration": 1.0,
+"texture": ExtResource("94_pu1kp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("95_d1og8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("96_3bda2")
+}],
+"loop": 1,
+"name": &"idle_simple_135",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("97_7pq5o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("98_tmqwc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("99_ub518")
+}, {
+"duration": 1.0,
+"texture": ExtResource("100_dohq8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("101_nnpoq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("102_ysr6f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("103_q47j0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("104_3hal8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("105_w2kjv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("106_u5uhi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("107_2i37c")
+}, {
+"duration": 1.0,
+"texture": ExtResource("108_yk6k7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("109_p3on1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("110_bkmbi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("111_1lw1r")
+}, {
+"duration": 1.0,
+"texture": ExtResource("112_v5gkx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("113_jhmcy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("114_s5a5d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("115_kk5t2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("116_xt3fc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("117_bkm1o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("118_ipjio")
+}, {
+"duration": 1.0,
+"texture": ExtResource("119_182m7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("120_1oiau")
+}],
+"loop": 1,
+"name": &"idle_simple_180",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("121_bowic")
+}, {
+"duration": 1.0,
+"texture": ExtResource("122_c2our")
+}, {
+"duration": 1.0,
+"texture": ExtResource("123_gsxht")
+}, {
+"duration": 1.0,
+"texture": ExtResource("124_d4042")
+}, {
+"duration": 1.0,
+"texture": ExtResource("125_w72nr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("126_dip3x")
+}, {
+"duration": 1.0,
+"texture": ExtResource("127_3aw3q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("128_b5xyo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("129_02f55")
+}, {
+"duration": 1.0,
+"texture": ExtResource("130_n0hla")
+}, {
+"duration": 1.0,
+"texture": ExtResource("131_mujjy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("132_kqp5f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("133_u0whh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("134_j6ldh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("135_qn41s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("136_vhkrd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("137_qa23t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("138_ikgcl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("139_acgh2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("140_jborb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("141_fbvdl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("142_3jedd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("143_sqhkp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("144_annwp")
+}],
+"loop": 1,
+"name": &"idle_simple_225",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("145_n1quj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("146_fcyo8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("147_ouhhp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("148_i5psq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("149_nt0ms")
+}, {
+"duration": 1.0,
+"texture": ExtResource("150_j72xo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("151_okld2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("152_y6mn0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("153_12qfh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("154_3hlbb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("155_33xel")
+}, {
+"duration": 1.0,
+"texture": ExtResource("156_6xhkj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("157_iqsjh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("158_gmasi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("159_xn6am")
+}, {
+"duration": 1.0,
+"texture": ExtResource("160_iqbw7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("161_fhtwu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("162_kwwtj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("163_d5q01")
+}, {
+"duration": 1.0,
+"texture": ExtResource("164_y0t3q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("165_ufbj7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("166_ye5jt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("167_joxcy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("168_nu72d")
+}],
+"loop": 1,
+"name": &"idle_simple_270",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("169_ai11t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("170_lgvh8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("171_8aiiu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("172_edglp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("173_8jeb0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("174_oxdtk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("175_ayrap")
+}, {
+"duration": 1.0,
+"texture": ExtResource("176_758nh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("177_keikv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("178_651p3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("179_ku7x2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("180_k4v70")
+}, {
+"duration": 1.0,
+"texture": ExtResource("181_rebya")
+}, {
+"duration": 1.0,
+"texture": ExtResource("182_7wkkt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("183_1wtyc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("184_f6g5a")
+}, {
+"duration": 1.0,
+"texture": ExtResource("185_8d13o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("186_rla7x")
+}, {
+"duration": 1.0,
+"texture": ExtResource("187_nfs3v")
+}, {
+"duration": 1.0,
+"texture": ExtResource("188_0gt0m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("189_u8er6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("190_2pacf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("191_s06en")
+}, {
+"duration": 1.0,
+"texture": ExtResource("192_fd8h3")
+}],
+"loop": 1,
+"name": &"idle_simple_315",
+"speed": 12.0
+}]
