@@ -60,6 +60,7 @@ var _sword_rest_pos: Vector3
 @onready var _camera: Camera3D = $Head/Camera3D
 @onready var _sword_pivot: Node3D = $Head/SwordPivot
 @onready var _hitbox: HitBox = $Head/HitBox
+@onready var _sounds: PlayerAudio = $Sounds
 
 
 func _ready() -> void:
@@ -169,6 +170,7 @@ func _raise_shield() -> void:
 	_shield.auto_free = true            # se apaga sozinho depois do stop()
 	_shield.position.y = shield_height
 	add_child(_shield)
+	_sounds.start_shield()
 
 
 func _lower_shield() -> void:
@@ -176,6 +178,7 @@ func _lower_shield() -> void:
 		return
 	_shield.stop()
 	_shield = null
+	_sounds.stop_shield()
 
 
 func _try_attack() -> void:
@@ -183,6 +186,7 @@ func _try_attack() -> void:
 		return
 	_attack_cd = attack_cooldown
 	noise_emitted.emit(NOISE_ATTACK, global_position)
+	_sounds.play_attack()
 
 	_hitbox.start_attack()
 	if _sword_tween:
@@ -202,6 +206,7 @@ func _try_fireball() -> void:
 		return
 	_fireball_cd = fireball_cooldown
 	noise_emitted.emit(NOISE_FIREBALL, global_position)
+	_sounds.play_fireball()
 
 	var forward := -_camera.global_basis.z
 	var center := _camera.global_position + forward
@@ -273,7 +278,10 @@ func _update_noise(delta: float) -> void:
 	elif Input.is_action_pressed("run"):
 		p = NOISE_RUN
 	noise_emitted.emit(p, global_position)
-
+	
+	if not _crouching:
+		_sounds.play_step()
+	noise_emitted.emit(p, global_position)
 
 # ---------------------------------------------------------------- Dano
 

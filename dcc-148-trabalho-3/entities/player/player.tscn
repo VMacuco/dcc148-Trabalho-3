@@ -4,6 +4,11 @@
 [ext_resource type="PackedScene" uid="uid://b7r3u1qsnjxgg" path="res://assets/models/Espada PS1/Espada PS1.fbx" id="2_bls4j"]
 [ext_resource type="Script" uid="uid://d27r5lhrl2838" path="res://comom/Collisions/hitbox.gd" id="2_sglur"]
 [ext_resource type="Script" uid="uid://bnnmeim312atm" path="res://entities/player/hurtbox.gd" id="3_sglur"]
+[ext_resource type="AudioStream" uid="uid://dpx0kc8xb0skw" path="res://assets/audio/sfx/12_Player_Movement_SFX/56_Attack_03.wav" id="5_26q78"]
+[ext_resource type="Script" uid="uid://di6bgkei2unac" path="res://entities/player/sounds.gd" id="5_bectd"]
+[ext_resource type="AudioStream" uid="uid://cx5fs8oxcj5up" path="res://assets/audio/sfx/8_Atk_Magic_SFX/04_Fire_explosion_04_medium.wav" id="6_bectd"]
+[ext_resource type="AudioStream" uid="uid://bsyuqfuc56pn3" path="res://assets/audio/sfx/12_Player_Movement_SFX/61_Hit_03.wav" id="7_wvtmh"]
+[ext_resource type="AudioStream" uid="uid://op2v6fde0bi2" path="res://assets/audio/sfx/12_Player_Movement_SFX/08_Step_rock_02.wav" id="8_7thud"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_sglur"]
 margin = 0.0
@@ -64,3 +69,25 @@ script = ExtResource("3_sglur")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="HurtBox" unique_id=1561023575]
 shape = SubResource("BoxShape3D_4e15o")
+
+[node name="Sounds" type="Node3D" parent="." unique_id=39777994]
+script = ExtResource("5_bectd")
+
+[node name="AttackAudio" type="AudioStreamPlayer3D" parent="Sounds" unique_id=1384239941]
+stream = ExtResource("5_26q78")
+bus = &"SFX"
+
+[node name="FireballAudio" type="AudioStreamPlayer3D" parent="Sounds" unique_id=139437583]
+stream = ExtResource("6_bectd")
+bus = &"SFX"
+
+[node name="AuraAudio" type="AudioStreamPlayer3D" parent="Sounds" unique_id=317992708]
+bus = &"SFX"
+
+[node name="HurtAudio" type="AudioStreamPlayer3D" parent="Sounds" unique_id=1672948974]
+stream = ExtResource("7_wvtmh")
+bus = &"SFX"
+
+[node name="FootstepAudio" type="AudioStreamPlayer3D" parent="Sounds" unique_id=1778871889]
+stream = ExtResource("8_7thud")
+bus = &"SFX"

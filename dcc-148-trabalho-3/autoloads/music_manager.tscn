@@ -4,4 +4,5 @@
 
 [node name="music_manager" type="AudioStreamPlayer" unique_id=591602180]
 process_mode = 3
+bus = &"Music"
 script = ExtResource("1_ltekc")
