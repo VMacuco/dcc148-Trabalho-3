@@ -65,7 +65,7 @@ func spend_mp(value: float) -> bool:
 
 
 func take_damage(amount: float) -> void:
-	if is_dead or is_god_mode:
+	if is_dead:
 		return
 	HP = maxf(0.0, HP - amount)
 	hp_changed.emit(HP, MAX_HP)
