@@ -1,0 +1,44 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://j2utt0rdsduu"]
+
+[resource]
+animations = [{
+"frames": [],
+"loop": 0,
+"name": &"cast_simple_000",
+"speed": 12.0
+}, {
+"frames": [],
+"loop": 0,
+"name": &"cast_simple_045",
+"speed": 12.0
+}, {
+"frames": [],
+"loop": 0,
+"name": &"cast_simple_090",
+"speed": 12.0
+}, {
+"frames": [],
+"loop": 0,
+"name": &"cast_simple_135",
+"speed": 12.0
+}, {
+"frames": [],
+"loop": 0,
+"name": &"cast_simple_180",
+"speed": 12.0
+}, {
+"frames": [],
+"loop": 0,
+"name": &"cast_simple_225",
+"speed": 12.0
+}, {
+"frames": [],
+"loop": 0,
+"name": &"cast_simple_270",
+"speed": 12.0
+}, {
+"frames": [],
+"loop": 0,
+"name": &"cast_simple_315",
+"speed": 12.0
+}]

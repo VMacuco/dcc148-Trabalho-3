@@ -1,0 +1,44 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://b102nxu8l7ukt"]
+
+[resource]
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"run_backpedal_000",
+"speed": 12.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"run_backpedal_045",
+"speed": 12.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"run_backpedal_090",
+"speed": 12.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"run_backpedal_135",
+"speed": 12.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"run_backpedal_180",
+"speed": 12.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"run_backpedal_225",
+"speed": 12.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"run_backpedal_270",
+"speed": 12.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"run_backpedal_315",
+"speed": 12.0
+}]

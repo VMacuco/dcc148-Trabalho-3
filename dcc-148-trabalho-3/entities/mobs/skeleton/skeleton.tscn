@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://81njdkamc3ij"]
+
+[ext_resource type="Script" uid="uid://g46dgxit0b8" path="res://entities/mobs/skeleton/skeleton.gd" id="1_360e8"]
+[ext_resource type="SpriteFrames" uid="uid://bqqw1lu22xepf" path="res://entities/mobs/skeleton/animations/idle_simple.tres" id="2_oppb0"]
+
+[node name="Skeleton" type="CharacterBody3D" unique_id=1418805966]
+script = ExtResource("1_360e8")
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=358005465]
+billboard = 2
+sprite_frames = ExtResource("2_oppb0")
+animation = &"idle_simple_000"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=389307802]
