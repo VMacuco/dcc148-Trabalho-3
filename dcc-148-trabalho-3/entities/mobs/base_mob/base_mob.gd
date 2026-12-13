@@ -26,6 +26,10 @@ const PLAYER_GROUP := &"Player"
 @export var noise_timeout_ms := 5000
 @export var vision_memory_ms := 1200
 
+@export_group("Patrol")
+@export var patrol_radius := 8.0
+@export var patrol_min_radius := 2.5
+
 var is_alive := true
 var current_health := 100
 var patrol_points: Array[Vector3] = []
@@ -35,6 +39,7 @@ var _bt_root: BTNode
 var _player: Node3D
 var _can_attack := true
 var _door_wait_until_ms := 0
+var _stuck_time := 0.0
 
 @onready var nav_agent: NavigationAgent3D = $NavigationAgent3D
 @onready var hitbox: HitBox = $Hitbox
@@ -58,14 +63,22 @@ func _ready() -> void:
 	hitbox.end_attack()
 	hurtbox.body = self
 
-	# Configura camadas do NavigationAgent3D (1 = piso padrão, 2 = links de portas)
+	# Configura camadas e avoidance do NavigationAgent3D
 	nav_agent.set_navigation_layer_value(1, true)
 	nav_agent.set_navigation_layer_value(DOOR_NAV_LAYER, true)
 	nav_agent.path_desired_distance = 0.6
 	nav_agent.target_desired_distance = 0.8
+	nav_agent.avoidance_enabled = true
+	nav_agent.radius = 0.3
+	nav_agent.time_horizon_agents = 0.5
+	nav_agent.max_neighbors = 4
+	nav_agent.max_speed = move_speed
 	nav_agent.link_reached.connect(_on_nav_link_reached)
+	nav_agent.velocity_computed.connect(_on_nav_velocity_computed)
 
-	_setup_default_patrol()
+	if not patrol_points.is_empty():
+		_bb["patrol_index"] = 0
+
 	_build_behavior_tree()
 	call_deferred("_connect_to_player")
 
@@ -78,8 +91,7 @@ func _physics_process(delta: float) -> void:
 		velocity += get_gravity() * delta
 
 	if Time.get_ticks_msec() < _door_wait_until_ms:
-		velocity.x = 0.0
-		velocity.z = 0.0
+		stop_movement()
 		move_and_slide()
 		return
 
@@ -98,24 +110,27 @@ func _connect_to_player() -> void:
 			_player.noise_emitted.connect(_on_noise_emitted)
 
 
-func _setup_default_patrol() -> void:
-	if not patrol_points.is_empty():
-		_bb["patrol_index"] = 0
-		return
+func pick_random_patrol_point(max_attempts := 10) -> Vector3:
+	var nav_map := nav_agent.get_navigation_map()
+	if not nav_map.is_valid():
+		return global_position
 
-	var parent := get_parent()
-	if parent and parent.get_parent() and parent.get_parent().name == "MobSpawns":
-		var spawns_container := parent.get_parent()
-		for child in spawns_container.get_children():
-			if child is Marker3D:
-				patrol_points.append(child.global_position)
+	var nav_layers := nav_agent.navigation_layers
 
-	if patrol_points.size() < 2:
-		patrol_points = [
-			global_position,
-			global_position + Vector3(2.5, 0.0, 0.0)
-		]
-	_bb["patrol_index"] = 0
+	for _i in range(max_attempts):
+		var angle := randf() * TAU
+		var dist := randf_range(patrol_min_radius, patrol_radius)
+		var candidate := global_position + Vector3(cos(angle) * dist, 0.0, sin(angle) * dist)
+
+		var nav_point := NavigationServer3D.map_get_closest_point(nav_map, candidate)
+		if nav_point.distance_to(global_position) < patrol_min_radius * 0.8:
+			continue
+
+		var path := NavigationServer3D.map_get_path(nav_map, global_position, nav_point, true, nav_layers)
+		if path.size() >= 2 and path[path.size() - 1].distance_to(nav_point) <= 1.0:
+			return nav_point
+
+	return global_position
 
 
 func _build_behavior_tree() -> void:
@@ -209,8 +224,10 @@ func _on_noise_emitted(probability: float, noise_pos: Vector3) -> void:
 func move_towards(target_pos: Vector3) -> BTNode.Status:
 	if nav_agent.target_position.distance_squared_to(target_pos) > 0.16:
 		nav_agent.target_position = target_pos
+		_stuck_time = 0.0
 
 	if nav_agent.is_navigation_finished():
+		_stuck_time = 0.0
 		stop_movement()
 		return BTNode.Status.SUCCESS
 
@@ -220,20 +237,43 @@ func move_towards(target_pos: Vector3) -> BTNode.Status:
 
 	if dir.length_squared() > 0.001:
 		dir = dir.normalized()
-		velocity.x = dir.x * move_speed
-		velocity.z = dir.z * move_speed
+		var desired_velocity := dir * move_speed
+		if nav_agent.avoidance_enabled:
+			nav_agent.set_velocity(desired_velocity)
+		else:
+			velocity.x = desired_velocity.x
+			velocity.z = desired_velocity.z
 		look_at(global_position + dir, Vector3.UP)
 
 	if not _check_door_ahead():
+		_stuck_time = 0.0
 		_abort_current_target()
 		return BTNode.Status.FAILURE
 
+	if get_real_velocity().length_squared() < 0.05:
+		_stuck_time += get_physics_process_delta_time()
+		if _stuck_time >= 1.5:
+			_stuck_time = 0.0
+			_abort_current_target()
+			return BTNode.Status.FAILURE
+	else:
+		_stuck_time = 0.0
+
 	return BTNode.Status.RUNNING
+
+
+func _on_nav_velocity_computed(safe_velocity: Vector3) -> void:
+	if not is_alive or Time.get_ticks_msec() < _door_wait_until_ms:
+		return
+	velocity.x = safe_velocity.x
+	velocity.z = safe_velocity.z
 
 
 func stop_movement() -> void:
 	velocity.x = 0.0
 	velocity.z = 0.0
+	if is_instance_valid(nav_agent) and nav_agent.avoidance_enabled:
+		nav_agent.set_velocity(Vector3.ZERO)
 
 
 func face_player() -> void:
