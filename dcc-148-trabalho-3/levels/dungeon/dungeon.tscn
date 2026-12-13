@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cewhljtddniyo" path="res://levels/dungeon/dungeon_generator.gd" id="1_b571b"]
 [ext_resource type="Resource" uid="uid://c82yxlgi6fhim" path="res://levels/dungeon/data/dungeon_config.tres" id="2_eu48m"]
+[ext_resource type="AudioStream" uid="uid://crbnusp281k2j" path="res://assets/audio/music/FarBeyond Studio - Freebies Vol. 1 - 04 - Tiefsee (CC-BY 4.0).wav" id="4_l1p8w"]
 [ext_resource type="PackedScene" uid="uid://dm4yajknl73lo" path="res://entities/player/player.tscn" id="4_lgh4v"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_h0jfm"]
@@ -12,6 +13,7 @@ geometry_parsed_geometry_type = 1
 [node name="DungeonGenerator" type="Node3D" parent="." unique_id=623556534]
 script = ExtResource("1_b571b")
 config = ExtResource("2_eu48m")
+show_navmesh = true
 
 [node name="NavRegion" type="NavigationRegion3D" parent="DungeonGenerator" unique_id=312092321]
 navigation_mesh = SubResource("NavigationMesh_h0jfm")
@@ -25,3 +27,7 @@ navigation_mesh = SubResource("NavigationMesh_h0jfm")
 [node name="Doors" type="Node3D" parent="DungeonGenerator" unique_id=198850983]
 
 [node name="Player" parent="." unique_id=1039223310 instance=ExtResource("4_lgh4v")]
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=831730625]
+stream = ExtResource("4_l1p8w")
+volume_db = -14.0

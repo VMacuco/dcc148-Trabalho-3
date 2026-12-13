@@ -12,7 +12,9 @@ const PLAYER_GROUP := &"Player"
 @export_group("Stats")
 @export var max_health := 100
 @export var move_speed := 3.5
-@export var attack_damage := 15
+@export var attack_instances := 1
+@export var attack_sides := 6
+@export var attack_bonus := 0
 @export var attack_range := 1.8
 @export var attack_cooldown := 1.2
 @export var attack_active_duration := 0.15
@@ -32,10 +34,11 @@ var _bb: Dictionary = {}
 var _bt_root: BTNode
 var _player: Node3D
 var _can_attack := true
+var _door_wait_until_ms := 0
 
 @onready var nav_agent: NavigationAgent3D = $NavigationAgent3D
-@onready var hitbox: Area3D = $Hitbox
-@onready var hurtbox: Area3D = $Hurtbox
+@onready var hitbox: HitBox = $Hitbox
+@onready var hurtbox: HurtBox = $Hurtbox
 @onready var door_ray: RayCast3D = $RayCast3D
 @onready var _cooldown_timer: Timer = $Timer
 
@@ -47,14 +50,18 @@ func _ready() -> void:
 	_cooldown_timer.wait_time = attack_cooldown
 	_cooldown_timer.timeout.connect(_on_cooldown_timer_timeout)
 
-	hitbox.monitoring = false
-	hitbox.area_entered.connect(_on_hitbox_area_entered)
-	hurtbox.area_entered.connect(_on_hurtbox_area_entered)
+	# Configura HitBox e HurtBox no padrão do projeto (DamageApplier)
+	hitbox.owner_body = self
+	hitbox.instances = attack_instances
+	hitbox.max_per_instance = attack_sides
+	hitbox.bonus = attack_bonus
+	hitbox.end_attack()
+	hurtbox.body = self
 
 	# Configura camadas do NavigationAgent3D (1 = piso padrão, 2 = links de portas)
 	nav_agent.set_navigation_layer_value(1, true)
 	nav_agent.set_navigation_layer_value(DOOR_NAV_LAYER, true)
-	nav_agent.path_desired_distance = 0.5
+	nav_agent.path_desired_distance = 0.6
 	nav_agent.target_desired_distance = 0.8
 	nav_agent.link_reached.connect(_on_nav_link_reached)
 
@@ -69,6 +76,12 @@ func _physics_process(delta: float) -> void:
 
 	if not is_on_floor():
 		velocity += get_gravity() * delta
+
+	if Time.get_ticks_msec() < _door_wait_until_ms:
+		velocity.x = 0.0
+		velocity.z = 0.0
+		move_and_slide()
+		return
 
 	if _bt_root:
 		_bt_root.tick(self, _bb)
@@ -86,7 +99,18 @@ func _connect_to_player() -> void:
 
 
 func _setup_default_patrol() -> void:
-	if patrol_points.is_empty():
+	if not patrol_points.is_empty():
+		_bb["patrol_index"] = 0
+		return
+
+	var parent := get_parent()
+	if parent and parent.get_parent() and parent.get_parent().name == "MobSpawns":
+		var spawns_container := parent.get_parent()
+		for child in spawns_container.get_children():
+			if child is Marker3D:
+				patrol_points.append(child.global_position)
+
+	if patrol_points.size() < 2:
 		patrol_points = [
 			global_position,
 			global_position + Vector3(2.5, 0.0, 0.0)
@@ -95,7 +119,6 @@ func _setup_default_patrol() -> void:
 
 
 func _build_behavior_tree() -> void:
-	# Prioridade: Combate -> Perseguição -> Investigação -> Patrulha (Seção 7.1)
 	var root := BTSelector.new()
 
 	var combat_seq := BTSequence.new()
@@ -147,7 +170,6 @@ func is_player_visible() -> bool:
 	if dist > vision_range:
 		return false
 
-	# Verifica ângulo do cone de visão (-Z é a frente no Godot)
 	var forward := -global_transform.basis.z
 	forward.y = 0.0
 	if forward.length_squared() > 0.001 and dist > 0.01:
@@ -155,7 +177,6 @@ func is_player_visible() -> bool:
 		if angle > vision_angle_deg * 0.5:
 			return false
 
-	# Raycast na camada 1 (world) para checar se há parede ou porta fechada bloqueando
 	var space := get_world_3d().direct_space_state
 	var origin := global_position + Vector3.UP * eye_height
 	var target := _player.global_position + Vector3.UP * eye_height
@@ -168,7 +189,6 @@ func is_player_visible() -> bool:
 		_bb["last_seen_time"] = Time.get_ticks_msec()
 		return true
 
-	# Memória curta: evita o comportamento "piscar" se o player cruzar uma quina por 1s
 	if _bb.has("last_seen_time") and _bb.has("last_known_player_pos"):
 		if Time.get_ticks_msec() - int(_bb["last_seen_time"]) <= vision_memory_ms:
 			return true
@@ -187,7 +207,8 @@ func _on_noise_emitted(probability: float, noise_pos: Vector3) -> void:
 # --- Movimentação e Portas Unilaterais ---
 
 func move_towards(target_pos: Vector3) -> BTNode.Status:
-	nav_agent.target_position = target_pos
+	if nav_agent.target_position.distance_squared_to(target_pos) > 0.16:
+		nav_agent.target_position = target_pos
 
 	if nav_agent.is_navigation_finished():
 		stop_movement()
@@ -203,9 +224,7 @@ func move_towards(target_pos: Vector3) -> BTNode.Status:
 		velocity.z = dir.z * move_speed
 		look_at(global_position + dir, Vector3.UP)
 
-	# Checa se há uma porta fechada logo à frente pelo RayCast3D
 	if not _check_door_ahead():
-		# Porta fechada pelo lado bloqueado: aborta o alvo atual para não ficar preso
 		_abort_current_target()
 		return BTNode.Status.FAILURE
 
@@ -229,7 +248,11 @@ func face_player() -> void:
 func _try_pass_door(door: Door) -> bool:
 	if door.is_open:
 		return true
-	return door.interact(self)
+	if door.interact(self):
+		_door_wait_until_ms = Time.get_ticks_msec() + int(door.open_time * 1000.0)
+		stop_movement()
+		return true
+	return false
 
 
 func _check_door_ahead() -> bool:
@@ -277,16 +300,16 @@ func perform_attack() -> void:
 	_cooldown_timer.start()
 	attacked.emit()
 
-	hitbox.monitoring = true
+	hitbox.start_attack()
 	await get_tree().create_timer(attack_active_duration).timeout
 	if is_instance_valid(hitbox):
-		hitbox.monitoring = false
+		hitbox.end_attack()
 
 
-func take_damage(amount: int) -> void:
+func take_damage(amount: float, _source: Node = null) -> void:
 	if not is_alive:
 		return
-	current_health = max(0, current_health - amount)
+	current_health = max(0, current_health - int(round(amount)))
 	hurt.emit(current_health, max_health)
 	if current_health == 0:
 		_die()
@@ -295,7 +318,7 @@ func take_damage(amount: int) -> void:
 func _die() -> void:
 	is_alive = false
 	stop_movement()
-	hitbox.set_deferred("monitoring", false)
+	hitbox.end_attack()
 	hurtbox.set_deferred("monitorable", false)
 	died.emit(self)
 	queue_free()
@@ -303,18 +326,3 @@ func _die() -> void:
 
 func _on_cooldown_timer_timeout() -> void:
 	_can_attack = true
-
-
-func _on_hitbox_area_entered(area: Area3D) -> void:
-	var target := area.get_parent()
-	if target and target.has_method("take_damage"):
-		target.take_damage(attack_damage)
-
-
-func _on_hurtbox_area_entered(area: Area3D) -> void:
-	var damage := 25
-	if area.has_meta("damage"):
-		damage = int(area.get_meta("damage"))
-	elif "damage" in area:
-		damage = int(area.damage)
-	take_damage(damage)

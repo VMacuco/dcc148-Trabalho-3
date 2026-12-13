@@ -6,7 +6,7 @@ signal dungeon_generated
 
 const MAX_ATTEMPTS := 100
 const DOOR_BLOCK_THICKNESS := 0.4   # espessura do corte no navmesh (m)
-const DOOR_LINK_DISTANCE := 1.2     # distância do link até o centro da porta (m)
+const DOOR_LINK_DISTANCE := 2  # distância do link até o centro da porta (m)
 const DOOR_NAV_LAYER := 2           # bit 2: só agentes que abrem portas usam
 const DOOR_OPENS_FROM_NEGATIVE_Z := false   
 
