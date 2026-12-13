@@ -15,7 +15,6 @@ height = 1.3
 radius = 0.6
 
 [node name="ExplodingBarrel" type="Node3D" unique_id=398016798]
-script = ExtResource("1_yw2xr")
 
 [node name="RigidBody3D" type="RigidBody3D" parent="." unique_id=1699535655]
 collision_layer = 4
@@ -24,10 +23,11 @@ physics_material_override = SubResource("PhysicsMaterial_3pm27")
 continuous_cd = true
 linear_damp = 0.5
 angular_damp = 1.0
+script = ExtResource("1_yw2xr")
 
 [node name="Cenji Dungeon19" parent="RigidBody3D" unique_id=1651661217 instance=ExtResource("2_maqcc")]
 
-[node name="PROP_02_Barrel" parent="RigidBody3D/Cenji Dungeon19" index="0" unique_id=1481055111]
+[node name="PROP_02_Barrel" parent="RigidBody3D/Cenji Dungeon19" index="0" unique_id=1853180638]
 material_override = SubResource("StandardMaterial3D_bl6ij")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D" unique_id=1887294644]

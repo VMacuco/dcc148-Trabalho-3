@@ -12,7 +12,7 @@ const INTERACT_ACTION := &"Interação"   # nome da ação no Mapa de Entrada
 const PLAYER_GROUP := &"Player"
 const NEAR_GROUP := &"door_near_player"
 
-@export_flags_3d_physics var player_mask := 1                # camada física do Player
+@export_flags_3d_physics var player_mask := 2                # camada física do Player
 @export_flags_3d_physics var character_mask := 0xFFFFFFFF    # camadas do Player e dos mobs
 @export var interact_radius := 2.5
 @export var prompt_height := 1.6
@@ -21,6 +21,7 @@ const NEAR_GROUP := &"door_near_player"
 @export var open_time := 0.5
 
 @onready var door_body: Node3D = $Body
+
 
 var is_open := false
 var _player: Node3D

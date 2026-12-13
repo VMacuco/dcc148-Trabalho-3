@@ -1,19 +1,69 @@
 extends Node
+## Estado do jogador (autoload). Não sabe nada de input nem de cena.
+## O player.gd cuida de movimento/ataque/cooldowns e consulta/altera este estado.
 
+signal hp_changed(hp: float, max_hp: float)
+signal mp_changed(mp: float, max_mp: float)
+signal damaged(amount: float)
+signal died
+
+const MAX_HP := 60.0
+const MAX_MP := 30.0
+const MP_REGEN := 0.3          ## PM por segundo
+const MP_REGEN_DELAY := 2.0    ## depois de gastar PM, espera isso antes de regenerar
+
+var HP := MAX_HP
+var MP := MAX_MP
 var is_blocking := false
-var HP: float
-var MP: float
-var regen_cd: float
-var MAX_HP := 60
-var MAX_MP := 30
-var MP_REGEN := 0.3 # tem que ajustar, a ideia é ser 0.3/s
-var MP_REGEN_DALAY := 2.0 #depois de gastar MP, demora 2s pra regenerar de novo 
+var block_reduction := 0.5     ## usado pelo DamageApplier (bloqueio = -50%)
+var is_dead := false
 
-func _ready()->void:
+var _regen_cd := 0.0
+
+
+func _ready() -> void:
+	reset()
+
+
+func _process(delta: float) -> void:
+	if is_dead:
+		return
+	if _regen_cd > 0.0:
+		_regen_cd -= delta
+	elif MP < MAX_MP and not is_blocking:   # escudo ativo não regenera
+		MP = minf(MAX_MP, MP + MP_REGEN * delta)
+		mp_changed.emit(MP, MAX_MP)
+
+
+## Gasta PM. Retorna false (sem gastar) se não houver PM suficiente.
+## Chamada pelo DamageApplier (bloqueio) e pelo player (magias).
+func spend_mp(value: float) -> bool:
+	if MP < value:
+		return false
+	MP -= value
+	_regen_cd = MP_REGEN_DELAY
+	mp_changed.emit(MP, MAX_MP)
+	return true
+
+
+func take_damage(amount: float) -> void:
+	if is_dead:
+		return
+	HP = maxf(0.0, HP - amount)
+	hp_changed.emit(HP, MAX_HP)
+	damaged.emit(amount)
+	if HP <= 0.0:
+		is_dead = true
+		is_blocking = false
+		died.emit()
+
+
+## Chamar ao reiniciar a run.
+func reset() -> void:
 	HP = MAX_HP
 	MP = MAX_MP
-	regen_cd = 0.0
-
-
-func spend_MP(value: float)->void:
-	pass
+	is_blocking = false
+	is_dead = false
+	_regen_cd = 0.0
+	hp_changed.emit(HP, MAX_HP)
+	mp_changed.emit(MP, MAX_MP)

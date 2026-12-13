@@ -3,6 +3,8 @@
 [ext_resource type="PackedScene" uid="uid://g81jqjqsygyy" path="res://assets/models/environment/Modular Dungeon/MOD_09_Floor_Standard.glb" id="1_ro5jb"]
 [ext_resource type="PackedScene" uid="uid://cjwfd7ppuhf1v" path="res://assets/models/environment/Modular Dungeon/MOD_04_Wall_Doorway.glb" id="2_85de0"]
 [ext_resource type="PackedScene" uid="uid://bcpv1vsxchch0" path="res://assets/models/environment/Modular Dungeon/MOD_01_Wall_Straight.glb" id="3_bh28o"]
+[ext_resource type="PackedScene" uid="uid://byna26camt0y6" path="res://entities/projectiles/exploding_barrel.tscn" id="4_5yxub"]
+[ext_resource type="PackedScene" uid="uid://dm4yajknl73lo" path="res://entities/player/player.tscn" id="4_bk4mm"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_h0jfm"]
 vertices = PackedVector3Array(5.160351, 0.5, -5.031637, 5.410351, 0.5, -4.031637, 6.660351, 0.5, -4.281637, 6.910351, 0.5, -5.281637, 11.410351, 0.5, -11.531637, -3.8396492, 0.5, -11.531637, -3.8396492, 0.5, -5.031637, 11.410351, 0.5, -5.281637, 6.910351, 0.5, -3.2816372, 5.160351, 0.5, -3.2816372, 11.410351, 0.5, 3.7183628, 11.410351, 0.5, -3.2816372, -3.8396492, 0.5, -3.2816372, -3.8396492, 0.5, 3.7183628)
@@ -103,3 +105,8 @@ shape = SubResource("BoxShape3D_ryepx")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=858141553]
 transform = Transform3D(1, 0, 0, 0, 0.054078843, 0.99853665, 0, -0.99853665, 0.054078843, 0, 23.980139, 0)
+
+[node name="Player" parent="." unique_id=1039223310 instance=ExtResource("4_bk4mm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+
+[node name="ExplodingBarrel" parent="." unique_id=398016798 instance=ExtResource("4_5yxub")]
