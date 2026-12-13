@@ -180,7 +180,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("16_4jtrq")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"run_180_reverse_000",
 "speed": 12.0
 }, {
@@ -233,7 +233,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("32_dosj2")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"run_180_reverse_045",
 "speed": 12.0
 }, {
@@ -286,7 +286,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("48_0ak7e")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"run_180_reverse_090",
 "speed": 12.0
 }, {
@@ -339,7 +339,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("64_nfytj")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"run_180_reverse_135",
 "speed": 12.0
 }, {
@@ -392,7 +392,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("80_8785k")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"run_180_reverse_180",
 "speed": 12.0
 }, {
@@ -445,7 +445,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("96_r7d67")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"run_180_reverse_225",
 "speed": 12.0
 }, {
@@ -498,7 +498,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("112_hweat")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"run_180_reverse_270",
 "speed": 12.0
 }, {
@@ -551,7 +551,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("128_nlpn6")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"run_180_reverse_315",
 "speed": 12.0
 }]

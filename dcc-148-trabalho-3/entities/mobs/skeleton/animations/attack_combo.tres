@@ -466,7 +466,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("42_e05r6")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"attack_combo_000",
 "speed": 12.0
 }, {
@@ -597,7 +597,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("84_qtq5d")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"attack_combo_045",
 "speed": 12.0
 }, {
@@ -728,7 +728,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("126_e1568")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"attack_combo_090",
 "speed": 12.0
 }, {
@@ -859,7 +859,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("168_87mu8")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"attack_combo_135",
 "speed": 12.0
 }, {
@@ -990,7 +990,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("210_1ehoh")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"attack_combo_180",
 "speed": 12.0
 }, {
@@ -1121,7 +1121,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("252_s0kgj")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"attack_combo_225",
 "speed": 12.0
 }, {
@@ -1252,7 +1252,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("294_7xk6c")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"attack_combo_270",
 "speed": 12.0
 }, {
@@ -1383,7 +1383,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("336_ef708")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"attack_combo_315",
 "speed": 12.0
 }]

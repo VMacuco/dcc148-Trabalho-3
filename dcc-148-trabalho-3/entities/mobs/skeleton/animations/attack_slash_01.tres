@@ -224,7 +224,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("20_w2cv7")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"attack_slash_01_000",
 "speed": 12.0
 }, {
@@ -289,7 +289,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("40_hwr7u")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"attack_slash_01_045",
 "speed": 12.0
 }, {
@@ -354,7 +354,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("60_rd37p")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"attack_slash_01_090",
 "speed": 12.0
 }, {
@@ -419,7 +419,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("80_th1c2")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"attack_slash_01_135",
 "speed": 12.0
 }, {
@@ -484,7 +484,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("100_ympdq")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"attack_slash_01_180",
 "speed": 12.0
 }, {
@@ -549,7 +549,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("120_i6tcd")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"attack_slash_01_225",
 "speed": 12.0
 }, {
@@ -614,7 +614,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("140_6g3e2")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"attack_slash_01_270",
 "speed": 12.0
 }, {
@@ -679,7 +679,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("160_a0lmc")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"attack_slash_01_315",
 "speed": 12.0
 }]

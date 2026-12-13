@@ -1,237 +1,166 @@
 @tool
 extends EditorScript
 
-# Primeiro rode com true: só mostra a comparação, sem gravar nada.
-# Depois de conferir a Saída, troque para false e rode de novo.
 const SIMULAR := false
-# Deixe somente uma linha ACAO sem #.
-#const ACAO := "attack_slash_02"
-#const ACAO := "attack_combo"
-#const ACAO := "attack_powerful_injump"
-#const ACAO := "attack_slash_01"
-#const ACAO := "attack_turn_injump"
-#const ACAO := "attack_turn_onground"
-#const ACAO := "block_blocking"
-#const ACAO := "block_hit"
-#const ACAO := "block_transition"
-#const ACAO := "cast_powerful"
-#const ACAO := "cast_powerup"
-#const ACAO := "cast_simple"
-#const ACAO := "death_backward"
-#const ACAO := "death_forward"
-#const ACAO := "idle_lookup"
-#const ACAO := "idle_simple"
-#const ACAO := "impact_body"
-#const ACAO := "impact_head"
-#const ACAO := "jump_fromidle"
-#const ACAO := "jump_fromrun"
-#const ACAO := "kick"
-#const ACAO := "run_180_reverse"
-#const ACAO := "run_backpedal"
-#const ACAO := "run_forward"
-const ACAO := "walk_forward"
-const ASSETS := "res://assets/enemies/skeleton"
-const DESTINO := "res://entities/mobs/skeleton/animations"
+const PASTA := "res://entities/mobs/skeleton/animations"
 const ANGULOS := ["000", "045", "090", "135", "180", "225", "270", "315"]
 
+# Ações que continuam enquanto o estado estiver ativo.
+const CONTINUAS := [
+	"idle_simple", "walk_forward", "run_forward", "run_backpedal", "block_blocking",
+]
+
+# Ações que precisam terminar. Ações fora das listas ficam intactas.
+const UMA_VEZ := [
+	"attack_combo", "attack_powerful_injump", "attack_slash_01",
+	"attack_slash_02", "attack_turn_injump", "attack_turn_onground",
+	"block_hit", "block_transition", "cast_simple", "cast_powerful",
+	"death_backward", "death_forward", "idle_lookup", "impact_body",
+	"impact_head", "jump_fromidle", "jump_fromrun", "kick", "run_180_reverse",
+]
+
+
 func _run() -> void:
-	var fonte := _achar_fonte(ASSETS)
-	if fonte.is_empty() or not DirAccess.dir_exists_absolute(DESTINO):
-		push_error("ABORTADO: não achei Source_1024x1024 ou a pasta de saída. Nenhum original foi alterado.")
+	var pasta_absoluta := ProjectSettings.globalize_path(PASTA)
+	if not DirAccess.dir_exists_absolute(pasta_absoluta):
+		push_error("ABORTADO: não achei " + PASTA)
 		return
 
-	var pastas: Dictionary = {}
-	for pasta in DirAccess.get_directories_at(fonte):
-		pastas[pasta.to_lower()] = fonte.path_join(pasta)
+	var par := RegEx.new()
+	var campo := RegEx.new()
+	if par.compile("(?m)^[ \t]*\"loop\"[ \t]*:[ \t]*(true|false|[012])[ \t]*,[ \t]*\r?\n[ \t]*\"name\"[ \t]*:[ \t]*&?\"([^\"\r\n]+)\"") != OK:
+		push_error("ABORTADO: padrão de leitura inválido.")
+		return
+	if campo.compile("(?m)^[ \t]*\"loop\"[ \t]*:") != OK:
+		push_error("ABORTADO: padrão de conferência inválido.")
+		return
 
-	var plano: Array[Dictionary] = []
-	var total := 0
-	var encontrou := false
-	var lote := str(int(Time.get_unix_time_from_system())) + "_" + str(Time.get_ticks_usec())
-	for arquivo in DirAccess.get_files_at(DESTINO):
-		if arquivo.begins_with(".") or arquivo.get_extension().to_lower() != "tres":
+	var planos: Array[Dictionary] = []
+	var arquivos := DirAccess.get_files_at(pasta_absoluta)
+	arquivos.sort()
+
+	# Confere o lote inteiro antes de fazer qualquer alteração no disco.
+	for arquivo in arquivos:
+		if not arquivo.ends_with(".tres"):
 			continue
 		var acao := arquivo.get_basename().to_lower()
-		if acao != ACAO.to_lower():
+		var repetir := CONTINUAS.has(acao)
+		if not repetir and not UMA_VEZ.has(acao):
+			print("Mantido sem revisão automática: ", arquivo)
 			continue
-		encontrou = true
-		if not pastas.has(acao):
-			push_error("ABORTADO: " + arquivo + " não tem pasta correspondente. Nenhum original foi alterado.")
+
+		var caminho := PASTA.path_join(arquivo)
+		var entrada := FileAccess.open(caminho, FileAccess.READ)
+		if entrada == null:
+			push_error("ABORTADO: não consegui ler " + caminho)
 			return
-		var caminho := DESTINO.path_join(arquivo)
-		var frames := ResourceLoader.load(caminho, "SpriteFrames", ResourceLoader.CACHE_MODE_IGNORE) as SpriteFrames
-		if frames == null:
-			push_error("ABORTADO: não consegui abrir " + caminho + ". Nenhum original foi alterado.")
+		var original := entrada.get_as_text()
+		entrada.close()
+		if not original.get_slice("\n", 0).contains("type=\"SpriteFrames\""):
+			push_error("ABORTADO: não parece ser um SpriteFrames: " + caminho)
 			return
 
-		var novos := _preencher_acao(frames, acao, str(pastas[acao]), false)
-		if novos < 0:
-			push_error("ABORTADO na conferência. Nenhum original foi alterado.")
+		var pares := par.search_all(original)
+		if pares.size() != ANGULOS.size() or campo.search_all(original).size() != pares.size():
+			push_error("ABORTADO: esperava oito campos de loop reconhecíveis em " + caminho)
 			return
-		if novos > 0:
-			plano.append({
-				"caminho": caminho,
-				"acao": acao,
-				"fonte": str(pastas[acao]),
-				"novos": novos,
-				"hash": FileAccess.get_sha256(caminho),
-				"temporario": DESTINO.path_join(".tmp_" + lote + "_" + arquivo),
-				"backup": caminho + "." + lote + ".bak",
-			})
-			total += novos
 
-	if not encontrou:
-		push_error("ABORTADO: não achei " + ACAO + ".tres em " + DESTINO)
+		var vistos := {}
+		var partes := PackedStringArray()
+		var inicio := 0
+		var alterados := 0
+		for m in pares:
+			var nome := m.get_string(2).to_lower()
+			var angulo := nome.right(3)
+			if nome != acao + "_" + angulo or not ANGULOS.has(angulo) or vistos.has(angulo):
+				push_error("ABORTADO: animação inesperada ou duplicada em " + caminho + ": " + nome)
+				return
+			vistos[angulo] = true
+
+			var atual := m.get_string(1)
+			var booleano := atual == "true" or atual == "false"
+			var novo := ""
+			if booleano:
+				novo = "true" if repetir else "false"
+			else:
+				novo = "1" if repetir else "0"
+
+			if novo != atual:
+				partes.append(original.substr(inicio, m.get_start(1) - inicio))
+				partes.append(novo)
+				inicio = m.get_end(1)
+				alterados += 1
+
+		if alterados == 0:
+			print(arquivo, ": já estava correto.")
+			continue
+
+		partes.append(original.substr(inicio))
+		print(arquivo, ": ", alterados, " de 8 ângulos para ajustar; loop ", "ligado" if repetir else "desligado")
+		planos.append({"caminho": caminho, "novo": "".join(partes)})
+
+	if SIMULAR or planos.is_empty():
+		print("Conferência OK: ", planos.size(), " arquivos para ajustar. Nenhum original alterado.")
 		return
 
-	print("Conferência OK: ", total, " quadros faltantes em ", plano.size(), " arquivos.")
-	if SIMULAR or plano.is_empty():
-		print("Nenhum original foi alterado.")
-		return
+	var lote := str(Time.get_ticks_usec())
+	var temporarios: Array[String] = []
+	var originais_movidos: Array[Dictionary] = []
 
-	# Primeiro monta e salva cópias temporárias. Não toca nos originais.
-	for item in plano:
-		var frames := ResourceLoader.load(item["caminho"], "SpriteFrames", ResourceLoader.CACHE_MODE_IGNORE) as SpriteFrames
-		if frames == null or _preencher_acao(frames, item["acao"], item["fonte"], true) != item["novos"]:
-			_limpar_temporarios(plano)
-			push_error("ABORTADO ao montar as cópias. Nenhum original foi alterado.")
+	# Prepara e relê todas as cópias antes de tocar nos originais.
+	for plano in planos:
+		var caminho := ProjectSettings.globalize_path(str(plano["caminho"]))
+		var temp := caminho + "." + lote + ".loop_tmp"
+		var backup := caminho + "." + lote + ".loop.bak"
+		if FileAccess.file_exists(temp) or FileAccess.file_exists(backup):
+			_limpar(temporarios)
+			push_error("ABORTADO: já existe um temporário ou backup com o mesmo nome.")
 			return
-		if ResourceSaver.save(frames, item["temporario"]) != OK:
-			_limpar_temporarios(plano)
-			push_error("ABORTADO ao salvar uma cópia. Nenhum original foi alterado.")
+		temporarios.append(temp)
+		var saida := FileAccess.open(temp, FileAccess.WRITE)
+		if saida == null:
+			_limpar(temporarios)
+			push_error("ABORTADO: não consegui preparar " + caminho)
+			return
+		var novo_texto := str(plano["novo"])
+		saida.store_string(novo_texto)
+		saida.close()
+		if FileAccess.get_file_as_string(temp) != novo_texto:
+			_limpar(temporarios)
+			push_error("ABORTADO: cópia não conferiu para " + caminho)
+			return
+		plano["absoluto"] = caminho
+		plano["temp"] = temp
+		plano["backup"] = backup
+
+	for plano in planos:
+		var caminho := str(plano["absoluto"])
+		var backup := str(plano["backup"])
+		if DirAccess.rename_absolute(caminho, backup) != OK:
+			_restaurar(originais_movidos)
+			_limpar(temporarios)
+			push_error("ABORTADO: não consegui criar backup de " + caminho)
+			return
+		originais_movidos.append(plano)
+		if DirAccess.rename_absolute(str(plano["temp"]), caminho) != OK:
+			_restaurar(originais_movidos)
+			_limpar(temporarios)
+			push_error("ABORTADO: não consegui publicar " + caminho)
 			return
 
-	# Confere que ninguém salvou um original enquanto o lote era preparado.
-	for item in plano:
-		if FileAccess.get_sha256(item["caminho"]) != item["hash"] or FileAccess.file_exists(item["backup"]):
-			_limpar_temporarios(plano)
-			push_error("ABORTADO: arquivo alterado ou backup já existente. Nenhum original foi alterado.")
-			return
+	print("Fim: ", planos.size(), " arquivos ajustados. Backups .loop.bak guardados.")
+	EditorInterface.get_resource_filesystem().scan()
 
-	# Só troca os arquivos depois que o lote inteiro está pronto.
-	var movidos: Array[Dictionary] = []
-	for item in plano:
-		if DirAccess.rename_absolute(item["caminho"], item["backup"]) != OK:
-			_desfazer(movidos)
-			_limpar_temporarios(plano)
-			push_error("ABORTADO: não consegui guardar o original " + str(item["caminho"]))
-			return
-		movidos.append(item)
-		if DirAccess.rename_absolute(item["temporario"], item["caminho"]) != OK:
-			_desfazer(movidos)
-			_limpar_temporarios(plano)
-			push_error("ABORTADO: não consegui instalar " + str(item["caminho"]))
-			return
 
-	print("Fim: ", total, " quadros acrescentados. Os originais ficaram como .bak ao lado dos .tres.")
-
-func _desfazer(movidos: Array[Dictionary]) -> void:
-	for i in range(movidos.size() - 1, -1, -1):
-		var item := movidos[i]
-		var caminho: String = item["caminho"]
-		var backup: String = item["backup"]
-		# Se houver uma versão nova instalada, tira do caminho antes de restaurar.
-		if FileAccess.file_exists(caminho) and DirAccess.rename_absolute(caminho, item["temporario"]) != OK:
-			push_error("RESTAURE MANUALMENTE o original em: " + backup)
-			continue
+func _restaurar(movidos: Array[Dictionary]) -> void:
+	for plano in movidos:
+		var backup := str(plano["backup"])
+		var caminho := str(plano["absoluto"])
 		if DirAccess.rename_absolute(backup, caminho) != OK:
-			push_error("RESTAURE MANUALMENTE o original em: " + backup)
+			push_error("Não consegui restaurar automaticamente. Preserve o backup: " + backup)
 
-func _limpar_temporarios(plano: Array[Dictionary]) -> void:
-	for item in plano:
-		if FileAccess.file_exists(item["temporario"]):
-			DirAccess.remove_absolute(item["temporario"])
 
-func _preencher_acao(frames: SpriteFrames, acao: String, pasta: String, aplicar: bool) -> int:
-	var total := 0
-	for angulo in ANGULOS:
-		var nome := StringName(acao + "_" + angulo)
-		# Mantém o nome antigo do idle frontal, caso seja o único cadastrado.
-		if acao == "idle_simple" and angulo == "000" and frames.has_animation(&"front_idle_simple"):
-			if frames.has_animation(nome):
-				push_error(acao + "/000: dois nomes de frente; não sei qual preencher.")
-				return -1
-			nome = &"front_idle_simple"
-
-		var pngs := Array(_listar_pngs(pasta.path_join(angulo)))
-		pngs.sort_custom(func(a: String, b: String) -> bool:
-			return a.naturalnocasecmp_to(b) < 0
-		)
-		var tem_anim := frames.has_animation(nome)
-		var atual := frames.get_frame_count(nome) if tem_anim else 0
-		var esperado := pngs.size()
-		var rotulo := str(nome) + " | " + str(atual) + "/" + str(esperado)
-		if esperado == 0:
-			push_error(rotulo + " sem PNGs na pasta.")
-			return -1
-		if atual > esperado:
-			push_error(rotulo + " há mais quadros cadastrados do que PNGs.")
-			return -1
-		if atual == esperado:
-			print(rotulo, " mantido; não adiciona nem substitui quadros")
-			continue
-
-		# Em animação parcial, só completa se os quadros atuais forem um
-		# subconjunto em ordem dos PNGs esperados, com os mesmos caminhos.
-		var presentes: Dictionary = {}
-		var ultimo := -1
-		var compativel := true
-		for i in range(atual):
-			var textura := frames.get_frame_texture(nome, i)
-			var pos := pngs.find(textura.resource_path) if textura != null else -1
-			if pos <= ultimo:
-				compativel = false
-				break
-			presentes[pos] = true
-			ultimo = pos
-		if not compativel:
-			push_error(rotulo + " conflito de caminho ou ordem.")
-			return -1
-
-		if aplicar:
-			# Confere todos os PNGs faltantes antes de alterar esta animação.
-			var texturas: Dictionary = {}
-			for i in range(esperado):
-				if presentes.has(i):
-					continue
-				var nova := ResourceLoader.load(str(pngs[i]), "Texture2D") as Texture2D
-				if nova == null:
-					push_error(rotulo + " falha ao abrir " + str(pngs[i]))
-					return -1
-				texturas[i] = nova
-
-			if not tem_anim:
-				frames.add_animation(nome)
-				frames.set_animation_speed(nome, 12.0)
-				frames.set_animation_loop(nome, acao.begins_with("idle_") or acao.begins_with("walk_") or acao.begins_with("run_"))
-			# Inserir nos índices finais preserva os quadros e durações existentes.
-			for i in range(esperado):
-				if texturas.has(i):
-					frames.add_frame(nome, texturas[i] as Texture2D, 1.0, i)
-		var faltam := esperado - atual
-		total += faltam
-		print(rotulo, " +", faltam, " quadros")
-	return total
-
-func _achar_fonte(pasta: String) -> String:
-	if not DirAccess.dir_exists_absolute(pasta):
-		return ""
-	if pasta.get_file().to_lower() == "source_1024x1024":
-		return pasta
-	for subpasta in DirAccess.get_directories_at(pasta):
-		var achado := _achar_fonte(pasta.path_join(subpasta))
-		if not achado.is_empty():
-			return achado
-	return ""
-
-func _listar_pngs(pasta: String) -> PackedStringArray:
-	var arquivos := PackedStringArray()
-	if not DirAccess.dir_exists_absolute(pasta):
-		return arquivos
-	for arquivo in DirAccess.get_files_at(pasta):
-		if arquivo.get_extension().to_lower() == "png" and not arquivo.to_lower().contains("shadow"):
-			arquivos.append(pasta.path_join(arquivo))
-	for subpasta in DirAccess.get_directories_at(pasta):
-		if not subpasta.to_lower().contains("shadow"):
-			arquivos.append_array(_listar_pngs(pasta.path_join(subpasta)))
-	return arquivos
+func _limpar(caminhos: Array[String]) -> void:
+	for caminho in caminhos:
+		if FileAccess.file_exists(caminho):
+			DirAccess.remove_absolute(caminho)

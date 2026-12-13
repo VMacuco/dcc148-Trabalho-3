@@ -334,7 +334,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("30_bip0d")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"idle_lookup_000",
 "speed": 12.0
 }, {
@@ -429,7 +429,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("60_p0vfu")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"idle_lookup_045",
 "speed": 12.0
 }, {
@@ -524,7 +524,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("90_ejmtg")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"idle_lookup_090",
 "speed": 12.0
 }, {
@@ -619,7 +619,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("120_1so7i")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"idle_lookup_135",
 "speed": 12.0
 }, {
@@ -714,7 +714,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("150_heg0m")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"idle_lookup_180",
 "speed": 12.0
 }, {
@@ -809,7 +809,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("180_fw3op")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"idle_lookup_225",
 "speed": 12.0
 }, {
@@ -904,7 +904,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("210_fxbgg")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"idle_lookup_270",
 "speed": 12.0
 }, {
@@ -999,7 +999,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("240_ggses")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"idle_lookup_315",
 "speed": 12.0
 }]

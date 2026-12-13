@@ -36,6 +36,11 @@ var _player: Node3D
 var _can_attack := true
 var _door_wait_until_ms := 0
 
+# Impede a árvore de comportamento de iniciar outra ação durante uma animação de ataque.
+var attack_animation_active := false
+# Permite pausar as decisões da IA sem desligar a física.
+var behavior_enabled := true
+
 @onready var nav_agent: NavigationAgent3D = $NavigationAgent3D
 @onready var hitbox: HitBox = $Hitbox
 @onready var hurtbox: HurtBox = $Hurtbox
@@ -83,9 +88,16 @@ func _physics_process(delta: float) -> void:
 		move_and_slide()
 		return
 
-	if _bt_root:
+	#if _bt_root:
+		#_bt_root.tick(self, _bb)
+		
+	# Mantém o mob parado até a animação do golpe liberar suas ações.
+	if attack_animation_active:
+		stop_movement()
+	#elif _bt_root:
+	elif behavior_enabled and _bt_root: # Só roda a árvore quando a IA estiver liberada.
 		_bt_root.tick(self, _bb)
-
+		
 	move_and_slide()
 
 
@@ -321,6 +333,12 @@ func _die() -> void:
 	hitbox.end_attack()
 	hurtbox.set_deferred("monitorable", false)
 	died.emit(self)
+	#queue_free()
+	_on_death_started() # Deixa cada mob decidir quando remover o próprio nó.
+
+
+# Por padrão, os mobs continuam sumindo imediatamente.
+func _on_death_started() -> void:
 	queue_free()
 
 
