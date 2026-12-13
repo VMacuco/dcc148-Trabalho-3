@@ -1,0 +1,44 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://dq181htxh7oe7"]
+
+[resource]
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"idle_lookup_000",
+"speed": 12.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"idle_lookup_045",
+"speed": 12.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"idle_lookup_090",
+"speed": 12.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"idle_lookup_135",
+"speed": 12.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"idle_lookup_180",
+"speed": 12.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"idle_lookup_225",
+"speed": 12.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"idle_lookup_270",
+"speed": 12.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"idle_lookup_315",
+"speed": 12.0
+}]

@@ -1,0 +1,44 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://dj3tdu4wntwrk"]
+
+[resource]
+animations = [{
+"frames": [],
+"loop": 0,
+"name": &"block_transition_000",
+"speed": 12.0
+}, {
+"frames": [],
+"loop": 0,
+"name": &"block_transition_045",
+"speed": 12.0
+}, {
+"frames": [],
+"loop": 0,
+"name": &"block_transition_090",
+"speed": 12.0
+}, {
+"frames": [],
+"loop": 0,
+"name": &"block_transition_135",
+"speed": 12.0
+}, {
+"frames": [],
+"loop": 0,
+"name": &"block_transition_180",
+"speed": 12.0
+}, {
+"frames": [],
+"loop": 0,
+"name": &"block_transition_225",
+"speed": 12.0
+}, {
+"frames": [],
+"loop": 0,
+"name": &"block_transition_270",
+"speed": 12.0
+}, {
+"frames": [],
+"loop": 0,
+"name": &"block_transition_315",
+"speed": 12.0
+}]
