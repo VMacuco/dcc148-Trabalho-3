@@ -23,6 +23,7 @@ GameManager="*uid://blsy3ttw8om5q"
 MusicManager="*uid://ob58s1nn1owv"
 MenuInGame="*uid://cruybrjorx561"
 Hud="*uid://cfb6no3fhjbs0"
+Settings="*uid://drarrfjw0x72n"
 
 [display]
 

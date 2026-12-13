@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://cc3na8mbdd2sf" path="res://ui/menu.gd" id="2_ckl0d"]
 
 [node name="ScreenBase" unique_id=1597799954 instance=ExtResource("1_ud5bk")]
+process_mode = 3
 script = ExtResource("2_ckl0d")
 
 [node name="TextureRect" parent="." index="0" unique_id=1118951675]
