@@ -14,28 +14,17 @@ func _ready() -> void:
 	vision_range = 20.0
 	vision_angle_deg = 85.0
 	behavior_enabled = false # O esqueleto nasce com a IA pausada, mas a física continua.
+	attack_hitbox_controlled_by_animation = true # O Slash define quando a hitbox causa dano.
 	super._ready()
 	attacked.connect(_on_attacked_visual) # Escolhe o Slash quando a IA dispara um golpe.
 	body_sprite.animation_finished.connect(_on_attack_animation_finished) # Volta ao idle/walk quando o Slash termina.
+	body_sprite.frame_changed.connect(_on_attack_frame_changed) # Abre a hitbox na segunda metade do Slash.
 	#ResourceLoader.load_threaded_request(ANIMATIONS_DIR + "walk_forward.tres")
 	var idle_frames := body_sprite.sprite_frames # Aproveita o idle que já está na cena.
 	if idle_frames != null and idle_frames.has_animation(&"idle_simple_000"):
 		_shared_frames["idle_simple"] = idle_frames # Compartilha esse recurso sem pedir outra carga.
 	_request_action("walk_forward") # Começa pela caminhada; os Slashes entram depois.
 @onready var body_sprite: AnimatedSprite3D = $AnimatedSprite3D
-
-#func _process(_delta: float) -> void:
-	#var camera := get_viewport().get_camera_3d()
-	#if camera == null:
-		#return
-	#var camera_local := to_local(camera.global_position)
-	#if Vector2(camera_local.x, camera_local.z).length_squared() < 0.0001:
-		#return
-	#var angle := rad_to_deg(atan2(camera_local.x, -camera_local.z))
-	#var sector := posmod(roundi(angle / 45.0), 8)
-	#var anim := StringName("idle_simple_%03d" % (sector * 45))
-	#if body_sprite.animation != anim or not body_sprite.is_playing():
-		#body_sprite.play(anim)
 		
 const ANIMATIONS_DIR := "res://entities/mobs/skeleton/animations/"
 const MIN_WALK_SPEED_SQUARED := 0.01
@@ -54,6 +43,7 @@ static var _requested_actions: Dictionary = {} # Guarda pedidos em andamento pra
 var _attack_action := ""
 var _restart_attack := false
 var _last_attack_action := ""
+var _attack_hitbox_started := false
 
 # Marca quando o ataque começou a esperar por um .tres ainda não disponível.
 var _attack_wait_started_ms := -1
@@ -85,9 +75,7 @@ func _process(_delta: float) -> void:
 
 	_request_action(action) # A ação que o esqueleto precisa agora tem prioridade.
 	var frames := _get_ready_frames(action) # Só entrega o recurso se estiver pronto.
-	#for warm_action in WARM_ACTIONS:
-		#_request_action(warm_action) # Prepara só as quatro ações usadas, uma por vez.
-
+	
 	if frames == null:
 		if attacking:
 			var now := Time.get_ticks_msec() # Mede só a espera pelo arquivo, não o golpe inteiro.
@@ -95,6 +83,8 @@ func _process(_delta: float) -> void:
 				_attack_wait_started_ms = now # Marca o primeiro quadro em que o recurso faltou.
 			var failed := int(_requested_actions.get(action, -1)) > 0 # O loader já avisou de uma falha.
 			if failed or now - _attack_wait_started_ms >= 350:
+				hitbox.end_attack() # Um Slash indisponível nunca deixa a hitbox ativa.
+				_attack_hitbox_started = false
 				_attack_action = "" # Pula apenas o visual indisponível.
 				_restart_attack = false # Descarta o reinício visual pendente.
 				attack_animation_active = false # Não deixa a IA presa esperando o arquivo.
@@ -116,6 +106,8 @@ func _process(_delta: float) -> void:
 	if not frames.has_animation(anim) or frames.get_frame_count(anim) == 0:
 		if attacking:
 			push_warning("Slash sem animação: " + String(anim))
+			hitbox.end_attack() # Fecha a janela de dano se faltar o ângulo.
+			_attack_hitbox_started = false
 			_attack_action = ""
 			_restart_attack = false
 			attack_animation_active = false
@@ -148,6 +140,8 @@ func _process(_delta: float) -> void:
 		
 # Escolhe a animação visual quando a IA confirma um novo golpe.
 func _on_attacked_visual() -> void:
+	hitbox.end_attack() # Cada golpe começa sem dano até chegar à metade dos quadros.
+	_attack_hitbox_started = false
 	if _last_attack_action.is_empty(): # Ainda não houve nenhum golpe.
 		_attack_action = "attack_slash_01" if randi_range(0, 1) == 0 else "attack_slash_02" # Sorteia só o primeiro.
 	elif _last_attack_action == "attack_slash_01": # Se o anterior foi o Slash 1...
@@ -157,11 +151,27 @@ func _on_attacked_visual() -> void:
 	
 	_last_attack_action = _attack_action # Guarda a escolha pra alternar no próximo golpe.
 	
-	print("Golpe disparado: ", _attack_action, " | sprite pronto: ", _shared_frames.has(_attack_action)) # Separa o ataque da IA da animação.
-	
 	# Impede a perseguição enquanto a animação do golpe estiver ativa.
 	attack_animation_active = true
 	_restart_attack = true # Manda o visual começar o novo golpe no quadro zero.
+
+
+# Ativa o dano uma única vez, a partir do décimo quadro em um Slash de 20 quadros.
+func _on_attack_frame_changed() -> void:
+	if not is_alive or _attack_action.is_empty() or _restart_attack or _attack_hitbox_started:
+		return
+	if not String(body_sprite.animation).begins_with(_attack_action + "_"):
+		return
+	var frames := body_sprite.sprite_frames
+	if frames == null:
+		return
+	var frame_count := frames.get_frame_count(body_sprite.animation)
+	if frame_count == 0:
+		return
+	var first_damage_frame := ceili(frame_count / 2.0) - 1
+	if body_sprite.frame >= first_damage_frame:
+		hitbox.start_attack() # A HitBox registra cada alvo e impede segundo dano no mesmo Slash.
+		_attack_hitbox_started = true
 
 
 # Libera idle ou caminhada quando a animação do golpe termina.
@@ -169,6 +179,8 @@ func _on_attack_animation_finished() -> void:
 	if _attack_action.is_empty() or _restart_attack: # Ignora fins de animação fora do golpe ativo.
 		return
 	if String(body_sprite.animation).begins_with(_attack_action + "_"): # Aceita qualquer ângulo do Slash atual.
+		hitbox.end_attack() # A janela de dano termina junto com o Slash.
+		_attack_hitbox_started = false
 		_attack_action = "" # Limpa o golpe e devolve a escolha ao idle/walk.
 		# Devolve o controle à IA quando o Slash termina.
 		attack_animation_active = false
@@ -219,13 +231,13 @@ func _get_ready_frames(action: String) -> SpriteFrames:
 	push_warning("Não consegui carregar " + path) # Mostra qual recurso falhou na aba Saída.
 	return null
 	
-	
 # Marca o início da espera pelo recurso de morte.
 var _death_wait_started_ms := -1
 
 # O esqueleto pede a animação antes de remover o próprio nó.
 func _on_death_started() -> void:
-	print("Morte do esqueleto iniciada. Remoção já pedida? ", is_queued_for_deletion()) # Detecta se outro código já mandou remover o nó.
+	hitbox.end_attack() # A morte interrompe qualquer janela de dano restante.
+	_attack_hitbox_started = false
 	_attack_action = "" # A morte interrompe o visual do ataque.
 	_restart_attack = false # Descarta o reinício de golpe que estiver pendente.
 	attack_animation_active = false # Encerra o estado visual do golpe.
@@ -245,7 +257,6 @@ func _process_death() -> void:
 	if frames == null:
 		var failed := int(_requested_actions.get(DEATH_ACTION, -1)) > 0
 		if failed or Time.get_ticks_msec() - _death_wait_started_ms >= 1500:
-			print("MORTE: ", "falha de carga" if failed else "tempo de espera esgotado") # Mostra qual motivo fez o nó sumir antes da animação.
 			queue_free() # Se o recurso falhou, não deixa o esqueleto morto preso na sala.
 		return
 
@@ -266,7 +277,6 @@ func _process_death() -> void:
 	body_sprite.sprite_frames = frames # Usa o recurso de morte já pronto.
 	body_sprite.animation_finished.connect(queue_free, CONNECT_ONE_SHOT) # Remove só quando terminar.
 	body_sprite.play(anim) # Toca o ângulo escolhido uma vez, com o loop desligado no .tres.
-	print("Animação de morte: ", anim, " | quadros: ", frames.get_frame_count(anim)) # Confirma que chegou ao ponto de tocar a morte.
 
 # Só permite que o esqueleto comece a andar com o walk pronto.
 func move_towards(target_pos: Vector3) -> BTNode.Status:
@@ -305,4 +315,3 @@ func _update_warmup() -> void:
 		return # A fila continua no próximo quadro, sem bloquear.
 
 	behavior_enabled = true # As cinco ações estão prontas para o primeiro combate.
-	print("Esqueleto pronto: animações carregadas.") # Permite saber quando começar o teste.
