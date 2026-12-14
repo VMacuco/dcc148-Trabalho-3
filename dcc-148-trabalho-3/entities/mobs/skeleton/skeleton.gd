@@ -5,13 +5,13 @@ extends BaseMob
 func _ready() -> void:
 	add_to_group(&"Skeleton")
 	max_health = 10
-	move_speed = 3.8
+	move_speed = 2.8
 	attack_instances = 1
 	attack_sides = 8
 	attack_bonus = 5
 	attack_range = 1.8
 	attack_cooldown = 1.5
-	vision_range = 12.0
+	vision_range = 20.0
 	vision_angle_deg = 85.0
 	behavior_enabled = false # O esqueleto nasce com a IA pausada, mas a física continua.
 	super._ready()
@@ -48,7 +48,6 @@ const WARM_ACTIONS := [
 	"death_backward",
 ]
 
-var _frames_by_action: Dictionary = {}
 static var _shared_frames: Dictionary = {} # Guarda os .tres prontos para todos os esqueletos.
 static var _requested_actions: Dictionary = {} # Guarda pedidos em andamento pra não pedir duas vezes.
 
@@ -86,8 +85,8 @@ func _process(_delta: float) -> void:
 
 	_request_action(action) # A ação que o esqueleto precisa agora tem prioridade.
 	var frames := _get_ready_frames(action) # Só entrega o recurso se estiver pronto.
-	for warm_action in WARM_ACTIONS:
-		_request_action(warm_action) # Prepara só as quatro ações usadas, uma por vez.
+	#for warm_action in WARM_ACTIONS:
+		#_request_action(warm_action) # Prepara só as quatro ações usadas, uma por vez.
 
 	if frames == null:
 		if attacking:

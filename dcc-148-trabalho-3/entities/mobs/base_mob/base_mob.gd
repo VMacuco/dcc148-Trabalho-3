@@ -20,7 +20,7 @@ const PLAYER_GROUP := &"Player"
 @export var attack_active_duration := 0.15
 
 @export_group("Perception")
-@export var vision_range := 12.0
+@export var vision_range := 20.0
 @export_range(0.0, 180.0) var vision_angle_deg := 80.0
 @export var eye_height := 1.65
 @export var noise_timeout_ms := 5000

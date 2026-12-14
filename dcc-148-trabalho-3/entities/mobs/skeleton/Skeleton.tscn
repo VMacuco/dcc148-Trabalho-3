@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b3jyi6e241t18"]
 
 [ext_resource type="Script" uid="uid://d0vaq8s08gph" path="res://entities/mobs/skeleton/skeleton.gd" id="1_8mg5e"]
-[ext_resource type="SpriteFrames" uid="uid://cuaoj4a603261" path="res://entities/mobs/skeleton/animations/idle_lookup.tres" id="2_17rph"]
+[ext_resource type="SpriteFrames" uid="uid://bqqw1lu22xepf" path="res://entities/mobs/skeleton/animations/idle_simple.tres" id="2_17rph"]
 [ext_resource type="Script" uid="uid://d27r5lhrl2838" path="res://comom/Collisions/hitbox.gd" id="2_lhnaq"]
 [ext_resource type="Script" uid="uid://bnnmeim312atm" path="res://entities/player/hurtbox.gd" id="3_xqefl"]
 
@@ -21,21 +21,6 @@ size = Vector3(1, 1.4, 1.2)
 
 [node name="Skeleton" type="CharacterBody3D" unique_id=807765202]
 script = ExtResource("1_8mg5e")
-max_health = null
-move_speed = null
-attack_instances = null
-attack_sides = null
-attack_bonus = null
-attack_range = null
-attack_cooldown = null
-attack_active_duration = null
-vision_range = null
-vision_angle_deg = null
-eye_height = null
-noise_timeout_ms = null
-vision_memory_ms = null
-patrol_radius = null
-patrol_min_radius = null
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=254252290]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
@@ -57,8 +42,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.59, 0)
 pixel_size = 0.0036
 billboard = 2
 sprite_frames = ExtResource("2_17rph")
-animation = &"idle_lookup_000"
-frame_progress = 0.65216863
+animation = &"idle_simple_000"
+autoplay = "idle_simple_000"
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=564005349]
 avoidance_enabled = true

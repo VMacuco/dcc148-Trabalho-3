@@ -6,9 +6,9 @@ extends CharacterBody3D
 signal noise_emitted(probability: float, global_position: Vector3)
 
 # --- Movimento ---
-const WALK_SPEED := 5.0
-const RUN_SPEED := 8.0
-const CROUCH_SPEED := 2.5
+const WALK_SPEED := 4.0
+const RUN_SPEED := 7.0
+const CROUCH_SPEED := 1.5
 const BLOCK_SPEED_MULT := 0.5
 const GRAVITY := 20.0
 const MOUSE_SENS := 0.003
