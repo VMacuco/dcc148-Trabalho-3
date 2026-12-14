@@ -17,7 +17,7 @@ signal noise_emitted(probability: float, global_position: Vector3)
 @export var shout_force := 50.0
 @export_flags_3d_physics var shout_mask := 1 | (1 << 2)
 @export var shout_debug := true 
-@export var shout_dice := 4
+@export var shout_dice := 2
 @export var shout_sides := 6
 
 var _shout_cd := 0.0
@@ -59,7 +59,7 @@ const BLOCK_RAISE_TIME := 0.2   ## segundos segurando o botão até o escudo ati
 @export var shield_height := 1.2    ## altura do centro, a partir dos pés
 
 @export_group("Magia")
-@export var fireball_cost := 5.0
+@export var fireball_cost := 10.0
 @export var fireball_cooldown := 1.0
 
 var _attack_cd := 0.0
