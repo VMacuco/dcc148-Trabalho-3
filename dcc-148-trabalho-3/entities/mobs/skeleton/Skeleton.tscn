@@ -9,9 +9,11 @@
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_g6tdp"]
 radius = 0.4
+height = 2.5
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_g6tdp"]
 radius = 0.4
+height = 2.5
 
 [sub_resource type="BoxMesh" id="BoxMesh_b0ua7"]
 size = Vector3(0.3, 0.15, 0.2)
@@ -20,19 +22,20 @@ size = Vector3(0.3, 0.15, 0.2)
 size = Vector3(1, 1.4, 1.2)
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_b0ua7"]
+height = 2.5
 
 [node name="Skeleton" type="CharacterBody3D" unique_id=807765202]
 script = ExtResource("1_8mg5e")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=254252290]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
 shape = SubResource("CapsuleShape3D_g6tdp")
 
 [node name="Visual" type="Node3D" parent="." unique_id=1478392896]
 visible = false
 
 [node name="corpinho" type="MeshInstance3D" parent="Visual" unique_id=454599588]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
 mesh = SubResource("CapsuleMesh_g6tdp")
 
 [node name="cabecinha" type="MeshInstance3D" parent="Visual" unique_id=1948767347]
@@ -40,8 +43,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, -0.35)
 mesh = SubResource("BoxMesh_b0ua7")
 
 [node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=2099835316]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.59, 0)
-pixel_size = 0.0036
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.985, 0)
+pixel_size = 0.0045
 billboard = 2
 sprite_frames = ExtResource("2_17rph")
 animation = &"idle_simple_315"
@@ -73,7 +76,7 @@ collision_mask = 16
 script = ExtResource("3_xqefl")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Hurtbox" unique_id=728261644]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
 shape = SubResource("CapsuleShape3D_b0ua7")
 
 [node name="Timer" type="Timer" parent="." unique_id=1302805582]
