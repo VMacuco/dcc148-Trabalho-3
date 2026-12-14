@@ -18,6 +18,7 @@ const PLAYER_GROUP := &"Player"
 @export var attack_range := 1.8
 @export var attack_cooldown := 1.2
 @export var attack_active_duration := 0.15
+var _knockback := Vector3.ZERO
 
 @export_group("Perception")
 @export var vision_range := 20.0
@@ -30,6 +31,9 @@ const PLAYER_GROUP := &"Player"
 @export var patrol_radius := 8.0
 @export var patrol_min_radius := 2.5
 
+@export_group("Audio")
+@export var step_interval := 0.55
+
 var is_alive := true
 var current_health := 100
 var patrol_points: Array[Vector3] = []
@@ -40,6 +44,7 @@ var _player: Node3D
 var _can_attack := true
 var _door_wait_until_ms := 0
 var _stuck_time := 0.0
+var _step_timer := 0.0
 
 # Impede a árvore de comportamento de iniciar outra ação durante uma animação de ataque.
 var attack_animation_active := false
@@ -51,6 +56,8 @@ var behavior_enabled := true
 @onready var hurtbox: HurtBox = $Hurtbox
 @onready var door_ray: RayCast3D = $RayCast3D
 @onready var _cooldown_timer: Timer = $Timer
+@onready var _footstep_audio: AudioStreamPlayer3D = get_node_or_null("Node3D/FootstepAudio")
+@onready var _hurt_audio: AudioStreamPlayer3D = get_node_or_null("Node3D/HurtAudio")
 
 
 func _ready() -> void:
@@ -97,6 +104,7 @@ func _physics_process(delta: float) -> void:
 
 	if Time.get_ticks_msec() < _door_wait_until_ms:
 		stop_movement()
+		
 		move_and_slide()
 		return
 
@@ -110,11 +118,18 @@ func _physics_process(delta: float) -> void:
 	elif behavior_enabled and _bt_root: # Só roda a árvore quando a IA estiver liberada.
 		_bt_root.tick(self, _bb)
 		
+	velocity += _knockback
+	_knockback = _knockback.move_toward(Vector3.ZERO, 60.0 * delta)
 	move_and_slide()
+	_update_footsteps(delta)
 
 
 # --- Inicialização ---
 
+func apply_knockback(v: Vector3) -> void:
+	_knockback = v
+	
+	
 func _connect_to_player() -> void:
 	_player = get_tree().get_first_node_in_group(PLAYER_GROUP) as Node3D
 	if _player and _player.has_signal("noise_emitted"):
@@ -363,6 +378,9 @@ func take_damage(amount: float, _source: Node = null) -> void:
 		return
 	current_health = max(0, current_health - int(round(amount)))
 	hurt.emit(current_health, max_health)
+	if _hurt_audio:
+		_hurt_audio.pitch_scale = randf_range(0.92, 1.08)
+		_hurt_audio.play()
 	if current_health == 0:
 		_die()
 
@@ -384,3 +402,20 @@ func _on_death_started() -> void:
 
 func _on_cooldown_timer_timeout() -> void:
 	_can_attack = true
+
+
+# --- Áudio ---
+
+func _update_footsteps(delta: float) -> void:
+	if _footstep_audio == null:
+		return
+	var speed := Vector2(velocity.x, velocity.z).length()
+	if not is_on_floor() or speed < 0.2:
+		_step_timer = 0.0
+		return
+
+	_step_timer -= delta
+	if _step_timer <= 0.0:
+		_footstep_audio.pitch_scale = randf_range(0.88, 1.12)
+		_footstep_audio.play()
+		_step_timer = step_interval * (0.7 if speed > 3.5 else 1.0)

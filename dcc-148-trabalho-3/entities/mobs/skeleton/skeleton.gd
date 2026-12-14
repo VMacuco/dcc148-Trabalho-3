@@ -1,5 +1,6 @@
 class_name Skeleton
 extends BaseMob
+
 ## Mob padrão: Esqueleto com 10 PV, ataque 1d8+5 e cooldown de 1,5s.
 
 func _ready() -> void:
