@@ -49,6 +49,7 @@ var _step_timer := 0.0
 
 # Impede a árvore de comportamento de iniciar outra ação durante uma animação de ataque.
 var attack_animation_active := false
+var attack_hitbox_controlled_by_animation := false
 # Permite pausar as decisões da IA sem desligar a física.
 var behavior_enabled := true
 
@@ -369,6 +370,10 @@ func perform_attack() -> void:
 	_can_attack = false
 	_cooldown_timer.start()
 	attacked.emit()
+
+	# Mobs com golpe animado abrem e fecham a hitbox pelos quadros do sprite.
+	if attack_hitbox_controlled_by_animation:
+		return
 
 	hitbox.start_attack()
 	await get_tree().create_timer(attack_active_duration).timeout
