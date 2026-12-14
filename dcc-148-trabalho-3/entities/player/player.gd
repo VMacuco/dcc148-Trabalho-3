@@ -11,12 +11,14 @@ signal noise_emitted(probability: float, global_position: Vector3)
 #---Modo TODD HOWARD APPROVED
 @export_group("Thu'um")
 @export var shout_cost := 0.0
-@export var shout_cooldown := 8.0
-@export var shout_range := 12.0
+@export var shout_cooldown := 2.0
+@export var shout_range := 16.0
 @export var shout_angle := 50.0
-@export var shout_force := 22.0
+@export var shout_force := 50.0
 @export_flags_3d_physics var shout_mask := 1 | (1 << 2)
 @export var shout_debug := true 
+@export var shout_dice := 4
+@export var shout_sides := 6
 
 var _shout_cd := 0.0
 
@@ -283,6 +285,7 @@ func _try_shout() -> void:
 				body.take_hit(0.0, global_position)   # barril: também fica armado
 		else:
 			body.apply_knockback(push * shout_force * falloff)
+			DamageApplier.apply(body, shout_dice, shout_sides, false, self)
 		pushed += 1
 		if shout_debug:
 			print("[shout] 4 empurrou: ", body.name, " a ", snappedf(dist, 0.1), " m")

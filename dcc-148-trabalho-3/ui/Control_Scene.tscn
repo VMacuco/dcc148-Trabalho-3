@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://dm57j3lkhnsdd"]
+
+[ext_resource type="PackedScene" uid="uid://cuq0qiauh6fjw" path="res://ui/screen_base.tscn" id="1_3jcws"]
+[ext_resource type="Script" uid="uid://4op7636ed8hb" path="res://control_scene.gd" id="2_2wrng"]
+
+[node name="ScreenBase" unique_id=1597799954 instance=ExtResource("1_3jcws")]
+script = ExtResource("2_2wrng")
+
+[node name="Title" parent="CenterContainer/Panel/Content" parent_id_path=PackedInt32Array(1914580275) index="0" unique_id=938463734]
+theme_override_colors/font_color = Color(0.47843137, 0.101960786, 0.078431375, 1)
+theme_override_font_sizes/font_size = 40
+text = "Como Jogar"
+horizontal_alignment = 1
+
+[node name="Body" parent="CenterContainer/Panel/Content" parent_id_path=PackedInt32Array(1914580275) index="1" unique_id=2099774977]
+custom_minimum_size = Vector2(0, 300)
+bbcode_enabled = true
+text = "[color=#7a1a14][b]W, A, S, D[/b][/color] — [b]Movimentação[/b]
+
+
+[color=#7a1a14][b]Mouse[/b][/color] — [b]Controle da câmera[/b]
+
+
+[color=#7a1a14][b]Shift[/b][/color] — [b]Correr[/b]
+Mantenha pressionado para aumentar a velocidade de deslocamento do personagem. Você faz mais barulho desse jeito
+
+[color=#7a1a14][b]Ctrl[/b][/color] — [b]Agachar[/b]
+Mantenha pressionado para reduzir a altura do personagem, abaixando o corpo junto ao chão. Você faz menos barulho
+
+[color=#7a1a14][b]C[/b][/color] — [b]Conjurar magia[/b]
+Pressione para lançar uma Bola de Fogo. Causa dano conideravel em área, mas faz muito barulho.
+
+[color=#7a1a14][b]Clique Esquerdo do Mouse[/b][/color] — [b]Atacar com a espada[/b]
+Cada clique desfere um golpe corpo a corpo.
+
+[color=#7a1a14][b]Segurar Botão Direito do Mouse[/b][/color] — [b]Empunhar o escudo[/b]
+Mantenha o botão pressionado para erguer o escudo mágico que reduz o dano recebido. Demanda concentração e impede a maioria das outras ações"
+horizontal_alignment = 1
+
+[node name="Voltar" type="Button" parent="CenterContainer/Panel/Content/Buttons" parent_id_path=PackedInt32Array(455898495) index="0" unique_id=1823792911]
+layout_mode = 2
+text = "Voltar"

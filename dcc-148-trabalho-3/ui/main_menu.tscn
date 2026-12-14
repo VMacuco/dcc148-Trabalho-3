@@ -15,17 +15,21 @@ horizontal_alignment = 1
 layout_mode = 2
 text = "Assinar Contrato"
 
-[node name="Credits" type="Button" parent="CenterContainer/Panel/Content/Buttons" parent_id_path=PackedInt32Array(455898495) index="1" unique_id=1703492468]
-layout_mode = 2
-text = "Créditos
-"
-
-[node name="Options" type="Button" parent="CenterContainer/Panel/Content/Buttons" parent_id_path=PackedInt32Array(455898495) index="2" unique_id=1805350306]
+[node name="Options" type="Button" parent="CenterContainer/Panel/Content/Buttons" parent_id_path=PackedInt32Array(455898495) index="1" unique_id=1805350306]
 layout_mode = 2
 text = "Opções
 "
 
-[node name="Quit" type="Button" parent="CenterContainer/Panel/Content/Buttons" parent_id_path=PackedInt32Array(455898495) index="3" unique_id=1387638251]
+[node name="Credits" type="Button" parent="CenterContainer/Panel/Content/Buttons" parent_id_path=PackedInt32Array(455898495) index="2" unique_id=1703492468]
+layout_mode = 2
+text = "Créditos
+"
+
+[node name="Controles" type="Button" parent="CenterContainer/Panel/Content/Buttons" parent_id_path=PackedInt32Array(455898495) index="3" unique_id=991937634]
+layout_mode = 2
+text = "Controles"
+
+[node name="Quit" type="Button" parent="CenterContainer/Panel/Content/Buttons" parent_id_path=PackedInt32Array(455898495) index="4" unique_id=1387638251]
 layout_mode = 2
 text = "Sair do Jogo"
 

@@ -13,7 +13,55 @@ horizontal_alignment = 1
 
 [node name="Body" parent="CenterContainer/Panel/Content" parent_id_path=PackedInt32Array(1914580275) index="1" unique_id=2099774977]
 custom_minimum_size = Vector2(640, 300)
-text = "Lorem Ipsum Dollor"
+bbcode_enabled = true
+text = "[b][color=#7a1a14]Criadores[/color][/b]
+• Guilherme Monteiro de Souza — 202165562C
+• Pablo Rachid de Bem — 202365126AC
+• Ryan Carlos dos Reis Moreira — 202265089AB
+• Vinicius Macuco Leite Carvalhaes — 202365213AC
+
+[b][color=#7a1a14]Assets criados por[/color][/b]
+• CrimsongCat — [url=https://crimsongcat.itch.io/]https://crimsongcat.itch.io/[/url]
+• jv18creator — [url=https://jv18creator.itch.io/]https://jv18creator.itch.io/[/url]
+• Draven — [url=https://dravn.itch.io/]https://dravn.itch.io/[/url]
+• Cenji — [url=https://cenjiyt.itch.io/]https://cenjiyt.itch.io/[/url]
+• Blueberry Assets — [url=https://blueberry-assets.itch.io/]https://blueberry-assets.itch.io/[/url]
+• Engvee — [url=https://engvee.itch.io/]https://engvee.itch.io/[/url]
+• Google Fonts
+
+[b][color=#7a1a14]Músicas e Sound Effects[/color][/b]
+• FarBeyond Studio — [url=https://farbeyond-studio.itch.io/]https://farbeyond-studio.itch.io/[/url]
+• Leohpaz — [url=https://leohpaz.itch.io/]https://leohpaz.itch.io/[/url]
+
+[i]LLMs foram utilizadas no código para correção de bugs, auxílio e refatoração.[/i]
+
+[center]──────────────────────[/center]
+[center][font_size=20][b][color=#7a1a14]— Assets —[/color][/b][/font_size][/center]
+
+[b][color=#7a1a14]Player[/color][/b]
+• [b]Espada:[/b] [url=https://crimsongcat.itch.io/psx-sword-espada-ps1]PSX Sword — CrimsongCat[/url]
+• [b]Magias:[/b] [url=https://jv18creator.itch.io/emberset-combat]Emberset Combat — jv18creator[/url]
+
+[b][color=#7a1a14]HUD[/color][/b]
+• [url=https://dravn.itch.io/dark-fantasy-rpg-ui-kit]Dark Fantasy RPG UI Kit — Draven[/url]
+
+[b][color=#7a1a14]Mapa[/color][/b]
+• [url=https://cenjiyt.itch.io/modular-dungeon-set-and-props]Modular Dungeon Set and Props — Cenji[/url]
+
+[b][color=#7a1a14]Interface[/color][/b]
+• [url=https://blueberry-assets.itch.io/fantasy-backgrounds-free]Fantasy Backgrounds (Free) — Blueberry Assets[/url]
+
+[b][color=#7a1a14]Models[/color][/b]
+• [b]Esqueleto:[/b] [url=https://engvee.itch.io/free-2d-side-skeleton]Free 2D Side Skeleton — Engvee[/url]
+
+[b][color=#7a1a14]Músicas[/color][/b]
+• [url=https://farbeyond-studio.itch.io/fantasy-music-loops]Fantasy Music Loops — FarBeyond Studio[/url]
+
+[b][color=#7a1a14]SFX[/color][/b]
+• [url=https://leohpaz.itch.io/rpg-essentials-sfx-free]RPG Essentials SFX (Free) — Leohpaz[/url]
+
+[b][color=#7a1a14]Fontes[/color][/b]
+• Google Fonts"
 horizontal_alignment = 1
 
 [node name="MenuButton" type="Button" parent="CenterContainer/Panel/Content/Buttons" parent_id_path=PackedInt32Array(455898495) index="0" unique_id=1693976294]
