@@ -10,6 +10,7 @@
 [ext_resource type="AudioStream" uid="uid://bsyuqfuc56pn3" path="res://assets/audio/sfx/12_Player_Movement_SFX/61_Hit_03.wav" id="7_wvtmh"]
 [ext_resource type="AudioStream" uid="uid://op2v6fde0bi2" path="res://assets/audio/sfx/12_Player_Movement_SFX/08_Step_rock_02.wav" id="8_7thud"]
 [ext_resource type="AudioStream" uid="uid://cyw3fosqh3n8i" path="res://assets/audio/sfx/8_Atk_Magic_SFX/45_Charge_05.wav" id="8_wvtmh"]
+[ext_resource type="AudioStream" uid="uid://bm6xgkcetxrqh" path="res://assets/audio/sfx/fus_ro_dah.mp3" id="11_7thud"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_sglur"]
 margin = 0.0
@@ -94,4 +95,8 @@ bus = &"SFX"
 
 [node name="FootstepAudio" type="AudioStreamPlayer3D" parent="Sounds" unique_id=1778871889]
 stream = ExtResource("8_7thud")
+bus = &"SFX"
+
+[node name="ToddAPPROVEDAudio" type="AudioStreamPlayer3D" parent="Sounds" unique_id=1095646450]
+stream = ExtResource("11_7thud")
 bus = &"SFX"

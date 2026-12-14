@@ -5,6 +5,21 @@ extends CharacterBody3D
 
 signal noise_emitted(probability: float, global_position: Vector3)
 
+
+
+
+#---Modo TODD HOWARD APPROVED
+@export_group("Thu'um")
+@export var shout_cost := 0.0
+@export var shout_cooldown := 8.0
+@export var shout_range := 12.0
+@export var shout_angle := 50.0
+@export var shout_force := 22.0
+@export_flags_3d_physics var shout_mask := 1 | (1 << 2)
+@export var shout_debug := true 
+
+var _shout_cd := 0.0
+
 # --- Movimento ---
 const WALK_SPEED := 4.0
 const RUN_SPEED := 7.0
@@ -101,6 +116,7 @@ func _physics_process(delta: float) -> void:
 
 	_attack_cd = maxf(0.0, _attack_cd - delta)
 	_fireball_cd = maxf(0.0, _fireball_cd - delta)
+	_shout_cd = maxf(0.0, _shout_cd - delta)
 
 	_update_block(delta)
 	_update_movement(delta)
@@ -147,6 +163,8 @@ func _update_actions() -> void:
 		_try_attack()
 	if Input.is_action_just_pressed("fireball"):
 		_try_fireball()
+	if Input.is_action_just_pressed("shout"):
+		_try_shout()
 
 
 func _update_block(delta: float) -> void:
@@ -197,6 +215,80 @@ func _try_attack() -> void:
 	_sword_tween.tween_callback(_hitbox.end_attack)
 	_sword_tween.tween_property(_sword_pivot, "rotation_degrees",
 			Vector3.ZERO, recover_time)
+
+func _try_shout() -> void:
+	if shout_debug:
+		print("[shout] 1 tentou | aprovado=", PlayerManager.is_todd_howard_approved,
+				" cd=", snappedf(_shout_cd, 0.1), " bloqueando=", PlayerManager.is_blocking)
+	if not PlayerManager.is_todd_howard_approved or _shout_cd > 0.0 or PlayerManager.is_blocking:
+		return
+	if shout_cost > 0.0 and not PlayerManager.spend_mp(shout_cost):
+		return
+	_shout_cd = shout_cooldown
+	_sounds.play_shout()
+	noise_emitted.emit(1.0, global_position)   # o grito acorda a masmorra toda
+
+	var origin := _camera.global_position
+	var forward := -_camera.global_basis.z
+	forward.y = 0.0
+	forward = forward.normalized()
+
+	var shape := SphereShape3D.new()
+	shape.radius = shout_range
+	var q := PhysicsShapeQueryParameters3D.new()
+	q.shape = shape
+	q.transform = Transform3D(Basis(), origin)
+	q.collision_mask = shout_mask
+	q.collide_with_bodies = true
+	q.collide_with_areas = false
+	q.exclude = [get_rid()]
+
+	var hits := get_world_3d().direct_space_state.intersect_shape(q, 512)
+	if shout_debug:
+		print("[shout] 2 colisões brutas: ", hits.size())
+
+	var pushed := 0
+	var seen := {}
+	for hit in hits:
+		var body := hit.collider as Node3D
+		if body == null or seen.has(body):
+			continue
+		seen[body] = true
+
+		# só o que pode ser empurrado (descarta paredes, pisos e portas)
+		var is_rigid := body is RigidBody3D
+		var has_kb := body.has_method("apply_knockback")
+		if not (is_rigid or has_kb):
+			continue
+		if shout_debug:
+			print("[shout] 3 candidato: ", body.name, " | ", body.get_class())
+
+		var to := body.global_position - global_position
+		to.y = 0.0
+		var dist := to.length()
+		if dist < 0.01:
+			continue
+		var angle := rad_to_deg(forward.angle_to(to / dist))
+		if angle > shout_angle:
+			if shout_debug:
+				print("[shout]    fora do cone: ", snappedf(angle, 0.1), "° > ", shout_angle)
+			continue
+
+		var push := (to / dist + Vector3.UP * 0.25).normalized()
+		var falloff := 1.0 - clampf(dist / shout_range, 0.0, 1.0) * 0.5
+
+		if is_rigid:
+			(body as RigidBody3D).apply_central_impulse(push * shout_force * falloff * body.mass)
+			if body.has_method("take_hit"):
+				body.take_hit(0.0, global_position)   # barril: também fica armado
+		else:
+			body.apply_knockback(push * shout_force * falloff)
+		pushed += 1
+		if shout_debug:
+			print("[shout] 4 empurrou: ", body.name, " a ", snappedf(dist, 0.1), " m")
+
+	if shout_debug:
+		print("[shout] 5 total empurrados: ", pushed)
 
 
 func _try_fireball() -> void:
@@ -309,7 +401,7 @@ func _ensure_input_actions() -> void:
 	var keys := {
 		"move_forward": KEY_W, "move_back": KEY_S,
 		"move_left": KEY_A, "move_right": KEY_D,
-		"run": KEY_SHIFT, "crouch": KEY_CTRL, "fireball": KEY_C,
+		"run": KEY_SHIFT, "crouch": KEY_CTRL, "fireball": KEY_C, "shout": KEY_Z
 	}
 	for action: String in keys:
 		if not InputMap.has_action(action):

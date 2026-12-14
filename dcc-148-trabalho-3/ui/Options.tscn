@@ -1,0 +1,150 @@
+[gd_scene format=3 uid="uid://cuyq6p1jt1g3s"]
+
+[ext_resource type="Theme" uid="uid://cadwdt8lxgkrs" path="res://ui/ui_theme.tres" id="1_47ttr"]
+[ext_resource type="Script" uid="uid://davwq7nn12fqv" path="res://ui/options.gd" id="2_gtaiy"]
+[ext_resource type="Texture2D" uid="uid://dtseusj08oqpg" path="res://assets/texture/1280x640/dungeon_corridor.png" id="2_t2not"]
+
+[node name="Options" type="Control" unique_id=355928802]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_47ttr")
+script = ExtResource("2_gtaiy")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=986481798]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_t2not")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Dim" type="ColorRect" parent="." unique_id=1530098466]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+color = Color(0, 0, 0, 0)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1628737811]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="CenterContainer" unique_id=1606223790]
+custom_minimum_size = Vector2(640, 0)
+layout_mode = 2
+
+[node name="Content" type="VBoxContainer" parent="CenterContainer/PanelContainer" unique_id=1694370392]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="CenterContainer/PanelContainer/Content" unique_id=1625424198]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.47843137, 0.101960786, 0.078431375, 1)
+theme_override_constants/outline_size = 0
+theme_override_font_sizes/font_size = 40
+text = "Opções"
+horizontal_alignment = 1
+
+[node name="Rows" type="VBoxContainer" parent="CenterContainer/PanelContainer/Content" unique_id=560625441]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="LightRow" type="HBoxContainer" parent="CenterContainer/PanelContainer/Content/Rows" unique_id=960507096]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CenterContainer/PanelContainer/Content/Rows/LightRow" unique_id=1881386498]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+text = "Luz do Jogador"
+
+[node name="HSlider" type="HSlider" parent="CenterContainer/PanelContainer/Content/Rows/LightRow" unique_id=1947212559]
+custom_minimum_size = Vector2(24, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Value" type="Label" parent="CenterContainer/PanelContainer/Content/Rows/LightRow" unique_id=1718620602]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
+
+[node name="BrightRow" type="HBoxContainer" parent="CenterContainer/PanelContainer/Content/Rows" unique_id=2104924264]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CenterContainer/PanelContainer/Content/Rows/BrightRow" unique_id=299126170]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+text = "Brilho Geral"
+
+[node name="HSlider" type="HSlider" parent="CenterContainer/PanelContainer/Content/Rows/BrightRow" unique_id=179611051]
+custom_minimum_size = Vector2(24, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+value = 0.8
+
+[node name="value" type="Label" parent="CenterContainer/PanelContainer/Content/Rows/BrightRow" unique_id=1084633851]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
+
+[node name="MasterRow" type="HBoxContainer" parent="CenterContainer/PanelContainer/Content/Rows" unique_id=76202087]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CenterContainer/PanelContainer/Content/Rows/MasterRow" unique_id=826310342]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+text = "Volume Geral"
+
+[node name="HSlider" type="HSlider" parent="CenterContainer/PanelContainer/Content/Rows/MasterRow" unique_id=1573525818]
+custom_minimum_size = Vector2(24, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="value" type="Label" parent="CenterContainer/PanelContainer/Content/Rows/MasterRow" unique_id=1747041682]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
+
+[node name="MusicRow" type="HBoxContainer" parent="CenterContainer/PanelContainer/Content/Rows" unique_id=528790551]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CenterContainer/PanelContainer/Content/Rows/MusicRow" unique_id=988162232]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+text = "Volume da Musica"
+
+[node name="HSlider" type="HSlider" parent="CenterContainer/PanelContainer/Content/Rows/MusicRow" unique_id=108160578]
+custom_minimum_size = Vector2(24, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="value" type="Label" parent="CenterContainer/PanelContainer/Content/Rows/MusicRow" unique_id=1106800834]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
+
+[node name="SFXRow" type="HBoxContainer" parent="CenterContainer/PanelContainer/Content/Rows" unique_id=1778250279]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CenterContainer/PanelContainer/Content/Rows/SFXRow" unique_id=930742350]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+text = "Volume do SFX"
+
+[node name="HSlider" type="HSlider" parent="CenterContainer/PanelContainer/Content/Rows/SFXRow" unique_id=1363938378]
+custom_minimum_size = Vector2(24, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="value" type="Label" parent="CenterContainer/PanelContainer/Content/Rows/SFXRow" unique_id=2133899762]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
+
+[node name="BackButton" type="Button" parent="CenterContainer/PanelContainer/Content/Rows" unique_id=17756099]
+layout_mode = 2
+text = "Voltar"

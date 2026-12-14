@@ -23,10 +23,15 @@ var _regen_cd := 0.0
 
 const DEFAULT_NAME := "Pária"
 const GOD_MODE_CODE := "IDDQ"
+const TODD_HOWARD_APPROVED_CODE := "DOVAHKIIN"
 
 var is_god_mode: bool:
 	get:
 		return player_name.to_upper() == GOD_MODE_CODE
+
+var is_todd_howard_approved: bool:
+	get:
+		return player_name.to_upper() == TODD_HOWARD_APPROVED_CODE
 
 var player_name := DEFAULT_NAME:
 	set(v):
@@ -36,13 +41,18 @@ var player_name := DEFAULT_NAME:
 			MP = MAX_MP
 			hp_changed.emit(HP, MAX_HP)
 			mp_changed.emit(MP, MAX_MP)
-			
+		if is_todd_howard_approved:
+			HP = MAX_HP
+			MP = MAX_MP
+			hp_changed.emit(HP, MAX_HP)
+			mp_changed.emit(MP, MAX_MP)
 
 func _ready() -> void:
 	reset()
 
 
 func _process(delta: float) -> void:
+	
 	if is_dead:
 		return
 	if _regen_cd > 0.0:

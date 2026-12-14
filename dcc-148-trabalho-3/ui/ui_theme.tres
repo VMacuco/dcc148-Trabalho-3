@@ -11,12 +11,17 @@ border_width_bottom = 2
 border_color = Color(0.47843137, 0.101960786, 0.078431375, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vuqvt"]
-content_margin_left = 16.0
-content_margin_top = 12.0
-content_margin_right = 16.0
-content_margin_bottom = 12.0
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 3.0
+content_margin_bottom = 3.0
+bg_color = Color(0.7058824, 0.6039216, 0.42352942, 1)
 draw_center = false
-border_color = Color(0.7882353, 0.63529414, 0.15294118, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.47843137, 0.101960786, 0.078431375, 1)
 expand_margin_left = 2.0
 expand_margin_top = 2.0
 expand_margin_right = 2.0
@@ -54,6 +59,19 @@ border_width_right = 2
 border_width_bottom = 2
 border_color = Color(0.47843137, 0.101960786, 0.078431375, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3pm27"]
+content_margin_left = 2.0
+content_margin_top = 3.0
+content_margin_right = 3.0
+content_margin_bottom = 2.0
+bg_color = Color(0.47843137, 0.101960786, 0.078431375, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h0jfm"]
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1eq05"]
 content_margin_left = 28.0
 content_margin_top = 28.0
@@ -82,6 +100,8 @@ Button/styles/focus = SubResource("StyleBoxFlat_vuqvt")
 Button/styles/hover = SubResource("StyleBoxFlat_bp0j3")
 Button/styles/normal = SubResource("StyleBoxFlat_udl1o")
 Button/styles/pressed = SubResource("StyleBoxFlat_cnyj1")
+HSlider/styles/grabber_area = SubResource("StyleBoxFlat_3pm27")
+HSlider/styles/slider = SubResource("StyleBoxFlat_h0jfm")
 Label/colors/font_color = Color(0.22745098, 0.15686275, 0.09019608, 1)
 Label/font_sizes/font_size = 22
 PanelContainer/styles/panel = SubResource("StyleBoxFlat_1eq05")
