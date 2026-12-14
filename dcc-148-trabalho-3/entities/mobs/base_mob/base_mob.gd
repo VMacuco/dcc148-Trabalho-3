@@ -20,6 +20,7 @@ const PLAYER_GROUP := &"Player"
 @export var attack_active_duration := 0.15
 var _knockback := Vector3.ZERO
 
+@export var hearing_range := 24.0
 @export_group("Perception")
 @export var vision_range := 20.0
 @export_range(0.0, 180.0) var vision_angle_deg := 80.0
@@ -240,6 +241,8 @@ func is_player_visible() -> bool:
 
 func _on_noise_emitted(probability: float, noise_pos: Vector3) -> void:
 	if not is_alive:
+		return
+	if global_position.distance_to(noise_pos) > hearing_range:
 		return
 	if randf() < probability:
 		_bb["last_noise_position"] = noise_pos
