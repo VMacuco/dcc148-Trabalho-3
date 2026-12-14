@@ -37,4 +37,5 @@ extra_loops = 3
 mob_scene = ExtResource("8_e4x5i")
 mob_budget = 24
 max_mob_per_room = 8
+corridor_min_spacing = 4.0
 metadata/_custom_type_script = "uid://b8ejfwrjh884j"
