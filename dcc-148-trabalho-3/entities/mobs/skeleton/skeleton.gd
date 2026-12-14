@@ -5,7 +5,7 @@ extends BaseMob
 
 func _ready() -> void:
 	add_to_group(&"Skeleton")
-	max_health = 10
+	max_health = 15
 	move_speed = 2.8
 	attack_instances = 1
 	attack_sides = 8
