@@ -29,6 +29,9 @@ size = Vector3(2.536, 3, 0.5)
 height = 1.5
 radius = 0.6
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_tc6ws"]
+size = Vector3(2, 2.3, 2)
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_3pm27"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_bl6ij"]
@@ -354,6 +357,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.9977713, 1.8427784, -2.207
 
 [node name="Cenji Dungeon15" parent="Props" unique_id=1465066115 instance=ExtResource("9_5hq5x")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -9.918918, 0, 1.7564478)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Props/Cenji Dungeon15" unique_id=478685732]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Props/Cenji Dungeon15/StaticBody3D" unique_id=1375038968]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+shape = SubResource("BoxShape3D_tc6ws")
 
 [node name="Cenji Dungeon16" parent="Props" unique_id=1215180323 instance=ExtResource("10_p3rjs")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.414659, 0, 5.9963145)
