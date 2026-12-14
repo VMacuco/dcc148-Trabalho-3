@@ -246,11 +246,6 @@ func _clear() -> void:
 			child.queue_free()
 
 
-## TEMPORÁRIO para testar: Enter regenera com seed nova.
-func _unhandled_input(event: InputEvent) -> void:
-	if OS.is_debug_build() and event.is_action_pressed("ui_accept"):
-		generate(-1)
-
 func _bounds_of(node: Node3D) -> AABB:
 	## Caixa envolvente das malhas, no espaço local do nó. O nó precisa estar na árvore.
 	var box := AABB()

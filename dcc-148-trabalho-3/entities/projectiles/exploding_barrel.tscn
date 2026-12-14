@@ -34,7 +34,7 @@ script = ExtResource("1_yw2xr")
 
 [node name="Cenji Dungeon19" parent="RigidBody3D" unique_id=1651661217 instance=ExtResource("2_maqcc")]
 
-[node name="PROP_02_Barrel" parent="RigidBody3D/Cenji Dungeon19" index="0" unique_id=68026034]
+[node name="PROP_02_Barrel" parent="RigidBody3D/Cenji Dungeon19" index="0" unique_id=1481055111]
 material_override = SubResource("StandardMaterial3D_bl6ij")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D" unique_id=1887294644]
