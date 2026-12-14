@@ -339,3 +339,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6405807, 1, 4.0647573)
 
 [node name="Marker3D7" type="Marker3D" parent="MobSpawns" unique_id=69753979]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8900394, 1, 4.74806)
+
+[node name="Marker3D8" type="Marker3D" parent="MobSpawns" unique_id=930218095]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5240517, 1, -0.34215045)

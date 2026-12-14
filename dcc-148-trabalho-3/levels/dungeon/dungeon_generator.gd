@@ -203,7 +203,8 @@ func _edge_transform(key: Vector3i) -> Transform3D:
 func _spawn_mobs() -> void:
 	if config.mob_scene == null:
 		return
-	# todos os marcadores das salas comuns
+
+	# 1. marcadores das salas comuns (sem spawn e sem saída)
 	var candidates: Array = []   # [id, marker]
 	for id in layout.leaves.size():
 		if id == layout.spawn_id or id == layout.exit_id:
@@ -223,6 +224,7 @@ func _spawn_mobs() -> void:
 
 	var per_room := {}
 	var total := 0
+	var from_rooms := 0
 	for c in candidates:
 		if total >= config.mob_budget:
 			break
@@ -235,7 +237,46 @@ func _spawn_mobs() -> void:
 		marker.add_child(mob)
 		mob.global_position = marker.global_position
 		total += 1
-	print("Mobs: %d de %d marcadores (orçamento %d)" % [total, candidates.size(), config.mob_budget])
+		from_rooms += 1
+
+	# 2. completa o orçamento com mobs nos corredores
+	var corridor: Array = layout.cells.keys()
+	for i in range(corridor.size() - 1, 0, -1):
+		var j := layout.rng.randi_range(0, i)
+		var tmp = corridor[i]
+		corridor[i] = corridor[j]
+		corridor[j] = tmp
+
+	var map := _nav_region.get_navigation_map()
+	var u := config.unit_meters
+	var spawn_pos := _room_nodes[layout.spawn_id].global_position
+	var used: Array[Vector3] = []
+	var from_corridors := 0
+	for c: Vector2i in corridor:
+		if total >= config.mob_budget:
+			break
+		var p := Vector3((c.x + 0.5) * u, 0.0, (c.y + 0.5) * u)
+		p = NavigationServer3D.map_get_closest_point(map, p)
+		# longe do spawn do jogador
+		if p.distance_to(spawn_pos) < config.corridor_min_spawn_distance:
+			continue
+		# longe dos outros mobs de corredor
+		var too_close := false
+		for q in used:
+			if p.distance_to(q) < config.corridor_min_spacing:
+				too_close = true
+				break
+		if too_close:
+			continue
+		var mob := config.mob_scene.instantiate() as Node3D
+		_rooms.add_child(mob)
+		mob.global_position = p
+		used.append(p)
+		total += 1
+		from_corridors += 1
+
+	print("Mobs: %d (salas %d + corredores %d) | orçamento %d | marcadores %d | células de corredor %d"
+		% [total, from_rooms, from_corridors, config.mob_budget, candidates.size(), corridor.size()])
 
 
 func _clear() -> void:

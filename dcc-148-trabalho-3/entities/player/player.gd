@@ -16,7 +16,7 @@ signal noise_emitted(probability: float, global_position: Vector3)
 @export var shout_angle := 50.0
 @export var shout_force := 50.0
 @export_flags_3d_physics var shout_mask := 1 | (1 << 2)
-@export var shout_debug := true 
+@export var shout_debug := false
 @export var shout_dice := 2
 @export var shout_sides := 6
 

@@ -26,3 +26,5 @@ extends Resource
 @export var mob_scene: PackedScene
 @export var mob_budget := 12
 @export var max_mob_per_room := 3
+@export var corridor_min_spawn_distance := 16.0
+@export var corridor_min_spacing := 6.0
